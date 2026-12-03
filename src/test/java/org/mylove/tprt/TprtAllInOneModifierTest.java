@@ -355,4 +355,41 @@ public class TprtAllInOneModifierTest {
         assertSame(ext, map.getOrNull(LazyOptionalApiHolder.DYNAMIC_EXTERNAL_HOOK));
         assertEquals("hello:pong", map.getOrDefault(LazyOptionalApiHolder.DYNAMIC_EXTERNAL_HOOK).ping("hello"));
     }
+
+    @Test
+    @Order(4)
+    @DisplayName("Fallback paths cover defaultInstance interface discovery, manual registerFallbackHooks, and broken-plan isolation")
+    void testFallbackMechanisms() throws Exception {
+        // 1. Public-API defaultInstance fallback works without touching ModuleHook.filter
+        ModuleHook<PureProxyContractHook> lambdaHook = new ModuleHook<>(
+                ResourceLocation.fromNamespaceAndPath(Tprt.MODID, "test_default_instance_fallback"),
+                PureProxyContractHook.class,
+                hooks -> (b, e) -> b,
+                (b, e) -> b
+        );
+        assertEquals(PureProxyContractHook.class,
+                TprtAllInOneModifier.resolveHookInterfaceViaDefaultInstance(lambdaHook));
+
+        // 2. Broken binding plan is isolated without preventing subsequent valid hooks or registerFallbackHooks
+        ProxyBoundModifier mod = new ProxyBoundModifier();
+        ModuleHookMap.Builder builder = ModuleHookMap.builder();
+        HookBindingPlan brokenPlan = new HookBindingPlan(
+                lambdaHook,
+                PureProxyContractHook.class,
+                true, // forces addHookChecked(mod, lambdaHook) to fail since ProxyBoundModifier doesn't implement PureProxyContractHook
+                java.util.Collections.emptyMap()
+        );
+        List<HookBindingPlan> validPlans = TprtAllInOneModifier.planHooksForClass(
+                ProxyBoundModifier.class,
+                List.of(lambdaHook)
+        );
+        List<HookBindingPlan> combined = new ArrayList<>();
+        combined.add(brokenPlan);
+        combined.addAll(validPlans);
+
+        assertDoesNotThrow(() -> TprtAllInOneModifier.bindResolvedHooks(mod, combined, builder));
+        ModuleHookMap built = builder.build();
+        assertTrue(built.hasHook(lambdaHook));
+        assertEquals(25.0f, built.getOrDefault(lambdaHook).computeBonus(10.0f, 5.0f), 1e-4f);
+    }
 }

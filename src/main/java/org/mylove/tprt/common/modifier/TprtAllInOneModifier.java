@@ -1,9 +1,11 @@
 package org.mylove.tprt.common.modifier;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
@@ -32,6 +34,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.Enumeration;
@@ -65,6 +68,8 @@ import java.util.jar.JarFile;
  */
 public abstract class TprtAllInOneModifier extends Modifier {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private static final String MODULE_HOOK_DESCRIPTOR = "Lslimeknights/tconstruct/library/module/ModuleHook;";
 
     /**
@@ -90,7 +95,19 @@ public abstract class TprtAllInOneModifier extends Modifier {
         protected List<HookBindingPlan> computeValue(Class<?> modifierClass) {
             ModifierHooks.init();
             reverseLookupAndInitHookApis(modifierClass, true);
-            return planHooksForClass(modifierClass, ModifierHooks.LOADER.getValues(), hook -> true);
+            Collection<ModuleHook<?>> registered = ModifierHooks.LOADER.getValues();
+            List<HookBindingPlan> plans = planHooksForClass(modifierClass, registered, hook -> true);
+
+            Map<MethodSignature, Method> candidateMethods = collectCandidateMethodsBelowBase(modifierClass);
+            if (plans.isEmpty() && !candidateMethods.isEmpty()) {
+                // Fallback for exotic Jar-in-Jar / custom URL classloaders where bytecode scanning found no package URLs:
+                // probe TPRT's own hook holders lazily and retry once.
+                if (tryInitializeKnownTprtFallbackHolders(modifierClass.getClassLoader())) {
+                    plans = planHooksForClass(modifierClass, ModifierHooks.LOADER.getValues(), hook -> true);
+                }
+            }
+            warnOnNearMissHookMethods(modifierClass, ModifierHooks.LOADER.getValues(), candidateMethods, plans);
+            return plans;
         }
     };
 
@@ -114,10 +131,24 @@ public abstract class TprtAllInOneModifier extends Modifier {
         return !SECONDARY_SHARED_HOOK_IDS.contains(hook.getId());
     }
 
+    /**
+     * Explicit manual fallback hook registration called after dynamic auto-binding.
+     * Subclasses rarely need this, but can override it as a deterministic safety net for custom hooks
+     * or if dynamic resolution needs supplemental registrations.
+     */
+    protected void registerFallbackHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
+    }
+
     @Override
     protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        bindResolvedHooks(this, BINDING_PLAN_CACHE.get(this.getClass()), hookBuilder);
+        try {
+            bindResolvedHooks(this, BINDING_PLAN_CACHE.get(this.getClass()), hookBuilder);
+        } catch (Throwable t) {
+            LOGGER.error("[TPRT AllInOne] Dynamic hook resolution failed for {}, falling back to registerFallbackHooks",
+                    this.getClass().getName(), t);
+        }
+        registerFallbackHooks(hookBuilder);
     }
 
     /**
@@ -142,8 +173,13 @@ public abstract class TprtAllInOneModifier extends Modifier {
             if (!modifier.shouldRegisterHook(plan.hook())) {
                 continue;
             }
-            Object target = plan.createHookTarget(modifier);
-            hookBuilder.addHookChecked(target, plan.hook());
+            try {
+                Object target = plan.createHookTarget(modifier);
+                hookBuilder.addHookChecked(target, plan.hook());
+            } catch (Throwable t) {
+                LOGGER.error("[TPRT AllInOne] Failed to bind hook {} on {}; skipping this hook cleanly",
+                        plan.hook().getId(), modifier.getClass().getName(), t);
+            }
         }
     }
 
@@ -184,6 +220,7 @@ public abstract class TprtAllInOneModifier extends Modifier {
         }
 
         Map<MethodSignature, Method> declaredMethods = collectCandidateMethodsBelowBase(modifierClass);
+        Set<Class<?>> subclassInterfaces = collectInterfacesBelowBase(modifierClass);
         List<HookBindingPlan> plans = new ArrayList<>();
 
         for (ModuleHook<?> hook : availableHooks) {
@@ -191,7 +228,7 @@ public abstract class TprtAllInOneModifier extends Modifier {
                 continue;
             }
 
-            Class<?> hookInterface = getRawFilter(hook);
+            Class<?> hookInterface = resolveHookInterface(hook, subclassInterfaces);
             if (hookInterface == null || !hookInterface.isInterface()) {
                 continue;
             }
@@ -338,6 +375,64 @@ public abstract class TprtAllInOneModifier extends Modifier {
             Class.forName(className, true, loader);
         } catch (Throwable ignored) {
             // Optional API absent or not applicable in this runtime environment.
+        }
+    }
+
+    private static boolean tryInitializeKnownTprtFallbackHolders(ClassLoader cl) {
+        int before = ModifierHooks.LOADER.getValues().size();
+        tryInitializeClass("org.mylove.tprt.hooks.TprtHooks", cl);
+        tryInitializeClass("org.mylove.tprt.hooks.curio.TprtCurioHooks", cl);
+        try {
+            if (org.mylove.tprt.utils.ModListUtil.ISSLoaded) {
+                tryInitializeClass("org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks", cl);
+            }
+        } catch (Throwable ignored) {
+        }
+        return ModifierHooks.LOADER.getValues().size() > before;
+    }
+
+    private static void warnOnNearMissHookMethods(
+            Class<?> modifierClass,
+            Iterable<? extends ModuleHook<?>> availableHooks,
+            Map<MethodSignature, Method> declaredMethods,
+            List<HookBindingPlan> matchedPlans
+    ) {
+        if (declaredMethods.isEmpty()) {
+            return;
+        }
+        Set<MethodSignature> boundUserSigs = new HashSet<>();
+        for (HookBindingPlan plan : matchedPlans) {
+            for (Method boundImpl : plan.methodBindings().values()) {
+                boundUserSigs.add(new MethodSignature(boundImpl.getName(), boundImpl.getParameterTypes()));
+            }
+        }
+
+        // Index known hook method names -> candidate interfaces only for methods NOT already bound.
+        Map<String, List<String>> knownHookMethods = new HashMap<>();
+        for (ModuleHook<?> hook : availableHooks) {
+            Class<?> hookIface = resolveHookInterface(hook, Collections.emptySet());
+            if (hookIface == null || !hookIface.isInterface()) {
+                continue;
+            }
+            for (Method m : getOwnVirtualMethods(hookIface)) {
+                knownHookMethods.computeIfAbsent(m.getName(), k -> new ArrayList<>(1))
+                        .add(hook.getId() + " (" + hookIface.getSimpleName() + ")");
+            }
+        }
+
+        for (Method candidate : declaredMethods.values()) {
+            MethodSignature sig = new MethodSignature(candidate.getName(), candidate.getParameterTypes());
+            if (boundUserSigs.contains(sig)) {
+                continue;
+            }
+            List<String> expectedHooks = knownHookMethods.get(candidate.getName());
+            if (expectedHooks != null && !expectedHooks.isEmpty()) {
+                LOGGER.warn(
+                        "[TPRT AllInOne] Modifier {} declares method '{}{}' matching known hook name(s) {} "
+                                + "but with incompatible parameter/return types; check signature or use registerFallbackHooks.",
+                        modifierClass.getName(), candidate.getName(), buildParameterDescriptor(candidate), expectedHooks
+                );
+            }
         }
     }
 
@@ -690,7 +785,15 @@ public abstract class TprtAllInOneModifier extends Modifier {
         for (Class<?> c = modifierClass;
              c != null && c != TprtAllInOneModifier.class && c != Modifier.class && c != Object.class;
              c = c.getSuperclass()) {
-            for (Method m : c.getDeclaredMethods()) {
+            Method[] declared;
+            try {
+                declared = c.getDeclaredMethods();
+            } catch (LinkageError | SecurityException ex) {
+                LOGGER.warn("[TPRT AllInOne] Could not inspect declared methods on {} cleanly: {}",
+                        c.getName(), ex.toString());
+                continue;
+            }
+            for (Method m : declared) {
                 int mod = m.getModifiers();
                 if (java.lang.reflect.Modifier.isStatic(mod)
                         || java.lang.reflect.Modifier.isPrivate(mod)
@@ -772,6 +875,60 @@ public abstract class TprtAllInOneModifier extends Modifier {
             }
         }
         return result;
+    }
+
+    /**
+     * Resolves the Java contract interface of a {@link ModuleHook} with a 3-layer fallback:
+     * 1) reflection on {@code ModuleHook.filter},
+     * 2) public-API inspection of {@code hook.getDefaultInstance()} interfaces validated by {@link ModuleHook#supportsHook(Class)},
+     * 3) candidate interfaces from the modifier class validated by {@link ModuleHook#supportsHook(Class)}.
+     */
+    @Nullable
+    public static Class<?> resolveHookInterface(ModuleHook<?> hook, Set<Class<?>> candidateInterfaces) {
+        Class<?> raw = getRawFilter(hook);
+        if (raw != null) {
+            return raw;
+        }
+        Class<?> viaDefault = resolveHookInterfaceViaDefaultInstance(hook);
+        if (viaDefault != null) {
+            return viaDefault;
+        }
+        Class<?> best = null;
+        for (Class<?> iface : candidateInterfaces) {
+            if (iface.isInterface() && hook.supportsHook(iface)) {
+                if (best == null || best.isAssignableFrom(iface)) {
+                    best = iface;
+                }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Public-API fallback resolving a {@link ModuleHook}'s interface without touching private fields.
+     */
+    @Nullable
+    public static Class<?> resolveHookInterfaceViaDefaultInstance(ModuleHook<?> hook) {
+        Object defaultInstance = hook.getDefaultInstance();
+        if (defaultInstance == null) {
+            return null;
+        }
+        Class<?> best = null;
+        Deque<Class<?>> queue = new ArrayDeque<>(Arrays.asList(defaultInstance.getClass().getInterfaces()));
+        Set<Class<?>> visited = new HashSet<>();
+        while (!queue.isEmpty()) {
+            Class<?> iface = queue.poll();
+            if (!visited.add(iface)) {
+                continue;
+            }
+            if (iface.isInterface() && hook.supportsHook(iface)) {
+                if (best == null || best.isAssignableFrom(iface)) {
+                    best = iface;
+                }
+            }
+            Collections.addAll(queue, iface.getInterfaces());
+        }
+        return best;
     }
 
     @Nullable
