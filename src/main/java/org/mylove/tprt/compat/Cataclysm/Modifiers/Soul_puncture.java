@@ -12,6 +12,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.mylove.tprt.hooks.Arrowmodifier;
+import org.mylove.tprt.perf.ops.TprtNativeOps;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
@@ -23,6 +24,7 @@ import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -301,41 +303,32 @@ public class Soul_puncture extends Arrowmodifier implements InventoryTickModifie
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
         AABB area = player.getBoundingBox().inflate(TRACK_RANGE);
-        LivingEntity best = null;
-        double bestScore = Double.MAX_VALUE;
-        for (LivingEntity candidate : player.level().getEntitiesOfClass(LivingEntity.class, area,
-                e -> e != player && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(player) && !hitEntities.contains(e.getUUID()))) {
-            Vec3 point = candidate.position().add(0.0D, candidate.getBbHeight() * 0.5D, 0.0D);
-
-            // 1) 必须落在准心周围的锥形里
-            Vec3 toTarget = point.subtract(eye);
-            double toTargetLength = toTarget.length();
-            if (toTargetLength < 1.0E-4D) {
-                continue;
-            }
-            double aimAngle = angleBetween(toTarget.scale(1.0D / toTargetLength), look);
-            if (aimAngle > AIM_CONE) {
-                continue;
-            }
-
-            // 2) 必须在箭的前方, 否则会出现“掉头追人”的怪动作
-            Vec3 fromArrow = point.subtract(arrowPos);
-            double fromArrowLength = fromArrow.length();
-            if (fromArrowLength < 1.0E-4D || fromArrowLength > TRACK_RANGE) {
-                continue;
-            }
-            if (angleBetween(fromArrow.scale(1.0D / fromArrowLength), flightDir) > MAX_FLIGHT_ANGLE) {
-                continue;
-            }
-
-            // 3) 打分: 越贴近准心越好, 稍微偏好近一点的目标
-            double score = aimAngle + fromArrowLength * 0.25D;
-            if (score < bestScore) {
-                bestScore = score;
-                best = candidate;
-            }
+        List<LivingEntity> candidates = player.level().getEntitiesOfClass(LivingEntity.class, area,
+                e -> e != player && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(player) && !hitEntities.contains(e.getUUID()));
+        int n = candidates.size();
+        if (n == 0) {
+            return null;
         }
-        return best;
+
+        TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
+        for (int i = 0; i < n; i++) {
+            LivingEntity candidate = candidates.get(i);
+            scratch.px[i] = candidate.getX();
+            scratch.py[i] = candidate.getY() + candidate.getBbHeight() * 0.5D;
+            scratch.pz[i] = candidate.getZ();
+        }
+        int bestIdx = TprtNativeOps.aimConeBest(
+                n,
+                scratch.px, scratch.py, scratch.pz,
+                eye.x, eye.y, eye.z,
+                look.x, look.y, look.z,
+                Math.cos(Math.toRadians(AIM_CONE)),
+                arrowPos.x, arrowPos.y, arrowPos.z,
+                flightDir.x, flightDir.y, flightDir.z,
+                Math.cos(Math.toRadians(MAX_FLIGHT_ANGLE)),
+                TRACK_RANGE
+        );
+        return bestIdx >= 0 ? candidates.get(bestIdx) : null;
     }
 
     /** 两个单位向量的夹角 (度) */

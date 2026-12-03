@@ -39,6 +39,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -784,18 +785,11 @@ public class happiest_girl_in_the_world extends NoLevelsModifier implements Tool
         if (hasHappiestGirlModifier(player.getMainHandItem()) || hasHappiestGirlModifier(player.getOffhandItem())) {
             return true;
         }
-        var inventory = CuriosApi.getCuriosInventory(player).resolve();
-        if (inventory.isEmpty()) return false;
-        for (var entry : inventory.get().getCurios().entrySet()) {
-            String slotId = entry.getKey().toLowerCase(Locale.ROOT);
-            if (slotId.contains("cosmetic")) {
-                continue;
-            }
-            var stacks = entry.getValue().getStacks();
-            for (int i = 0; i < stacks.getSlots(); i++) {
-                if (hasHappiestGirlModifier(stacks.getStackInSlot(i))) {
-                    return true;
-                }
+        var curioSlots = TprtEntityStateCache.getCurioSlots(player, false);
+        for (int i = 0, size = curioSlots.size(); i < size; i++) {
+            var rec = curioSlots.get(i);
+            if (!rec.isCosmetic && hasHappiestGirlModifier(rec.stack)) {
+                return true;
             }
         }
         return false;

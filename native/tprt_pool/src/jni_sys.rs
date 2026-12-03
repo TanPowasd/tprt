@@ -20,6 +20,7 @@ pub type jarray = jobject;
 pub type jintArray = jarray;
 pub type jlongArray = jarray;
 pub type jfloatArray = jarray;
+pub type jdoubleArray = jarray;
 pub type jbooleanArray = jarray;
 
 pub const JNI_FALSE: jboolean = 0;
@@ -242,7 +243,13 @@ pub struct JNINativeInterface {
     pub get_byte_array_region: *const c_void,
     pub get_char_array_region: *const c_void,
     pub get_short_array_region: *const c_void,
-    pub get_int_array_region: *const c_void,
+    pub get_int_array_region: unsafe extern "system" fn(
+        env: *mut JNIEnv,
+        array: jintArray,
+        start: jsize,
+        len: jsize,
+        buf: *mut jint,
+    ),
     pub get_long_array_region: unsafe extern "system" fn(
         env: *mut JNIEnv,
         array: jlongArray,
@@ -257,12 +264,24 @@ pub struct JNINativeInterface {
         len: jsize,
         buf: *mut jfloat,
     ),
-    pub get_double_array_region: *const c_void,
+    pub get_double_array_region: unsafe extern "system" fn(
+        env: *mut JNIEnv,
+        array: jdoubleArray,
+        start: jsize,
+        len: jsize,
+        buf: *mut jdouble,
+    ),
     pub set_boolean_array_region: *const c_void,
     pub set_byte_array_region: *const c_void,
     pub set_char_array_region: *const c_void,
     pub set_short_array_region: *const c_void,
-    pub set_int_array_region: *const c_void,
+    pub set_int_array_region: unsafe extern "system" fn(
+        env: *mut JNIEnv,
+        array: jintArray,
+        start: jsize,
+        len: jsize,
+        buf: *const jint,
+    ),
     pub set_long_array_region: unsafe extern "system" fn(
         env: *mut JNIEnv,
         array: jlongArray,
@@ -277,7 +296,13 @@ pub struct JNINativeInterface {
         len: jsize,
         buf: *const jfloat,
     ),
-    pub set_double_array_region: *const c_void,
+    pub set_double_array_region: unsafe extern "system" fn(
+        env: *mut JNIEnv,
+        array: jdoubleArray,
+        start: jsize,
+        len: jsize,
+        buf: *const jdouble,
+    ),
     pub register_natives: *const c_void,
     pub unregister_natives: *const c_void,
     pub monitor_enter: *const c_void,
@@ -367,6 +392,46 @@ pub unsafe fn read_boolean_array(env: *mut JNIEnv, arr: jbooleanArray, len: usiz
         (funcs.get_boolean_array_region)(env, arr, 0, actual as jsize, raw.as_mut_ptr());
     }
     raw.into_iter().map(|b| b != 0).collect()
+}
+
+pub unsafe fn read_double_array_into(env: *mut JNIEnv, arr: jdoubleArray, len: usize, out: &mut Vec<f64>) -> usize {
+    out.clear();
+    if env.is_null() || arr.is_null() || len == 0 {
+        return 0;
+    }
+    let funcs = &*(*env).functions;
+    let actual = get_array_len(env, arr).min(len);
+    if actual > 0 {
+        out.resize(actual, 0.0f64);
+        (funcs.get_double_array_region)(env, arr, 0, actual as jsize, out.as_mut_ptr());
+    }
+    actual
+}
+
+pub unsafe fn read_float_array_into(env: *mut JNIEnv, arr: jfloatArray, len: usize, out: &mut Vec<f32>) -> usize {
+    out.clear();
+    if env.is_null() || arr.is_null() || len == 0 {
+        return 0;
+    }
+    let funcs = &*(*env).functions;
+    let actual = get_array_len(env, arr).min(len);
+    if actual > 0 {
+        out.resize(actual, 0.0f32);
+        (funcs.get_float_array_region)(env, arr, 0, actual as jsize, out.as_mut_ptr());
+    }
+    actual
+}
+
+pub unsafe fn write_int_array(env: *mut JNIEnv, arr: jintArray, data: &[i32]) {
+    if env.is_null() || arr.is_null() || data.is_empty() {
+        return;
+    }
+    let funcs = &*(*env).functions;
+    let cap = get_array_len(env, arr);
+    let count = cap.min(data.len());
+    if count > 0 {
+        (funcs.set_int_array_region)(env, arr, 0, count as jsize, data.as_ptr());
+    }
 }
 
 pub unsafe fn write_float_array(env: *mut JNIEnv, arr: jfloatArray, data: &[f32]) {

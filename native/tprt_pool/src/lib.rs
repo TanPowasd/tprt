@@ -1,5 +1,6 @@
 mod jni_sys;
 pub mod ledger;
+pub mod ops;
 pub mod rules;
 
 use std::panic::{catch_unwind, AssertUnwindSafe};

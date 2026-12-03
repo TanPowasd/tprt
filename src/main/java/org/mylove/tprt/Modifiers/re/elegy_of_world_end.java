@@ -30,6 +30,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModListUtil;
 import slimeknights.mantle.client.TooltipKey;
@@ -372,15 +373,11 @@ public class elegy_of_world_end extends NoLevelsModifier implements TooltipModif
         if (isHoldingElegyInHands(player)) {
             return true;
         }
-        var inventory = CuriosApi.getCuriosInventory(player).resolve();
-        if (inventory.isEmpty()) return false;
-        for (var entry : inventory.get().getCurios().entrySet()) {
-            if (entry.getKey().toLowerCase(Locale.ROOT).contains("cosmetic")) continue;
-            var stacks = entry.getValue().getStacks();
-            for (int i = 0; i < stacks.getSlots(); i++) {
-                if (hasElegyModifier(stacks.getStackInSlot(i))) {
-                    return true;
-                }
+        var curioSlots = TprtEntityStateCache.getCurioSlots(player, false);
+        for (int i = 0, size = curioSlots.size(); i < size; i++) {
+            var rec = curioSlots.get(i);
+            if (!rec.isCosmetic && hasElegyModifier(rec.stack)) {
+                return true;
             }
         }
         return false;

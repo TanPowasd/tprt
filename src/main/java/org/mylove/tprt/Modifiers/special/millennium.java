@@ -383,8 +383,6 @@ public class millennium extends NoLevelsModifier implements
     // 死神, 来收人了...
     private static void reapTime(IToolStackView tool, float time) {
         float time0 = tool.getPersistentData().getFloat(MILLENNIUM_TIME);
-        System.out.println("reapTime: " + time0 + " += " + time);
-
         tool.getPersistentData().putFloat(MILLENNIUM_TIME, time0 + time);
     }
 

@@ -69,7 +69,6 @@ public class EventTinkerHook {
                     newSource = hook.redirectDamageSource(tinkerTool, attacker, target, entry.getLevel(), oldSource);
                     // 只有优先级最高的钩子会生效
                     if (newSource != null && !newSource.is(DamageTypes.PLAYER_ATTACK)) {
-                        System.out.println("RedirectDamageSource: " + oldSource + " --> " + newSource + "( " + event.getAmount());
                         // 重定向伤害
                         event.setCanceled(true);
                         target.invulnerableTime = 0;

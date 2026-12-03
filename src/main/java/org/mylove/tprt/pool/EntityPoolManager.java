@@ -23,12 +23,12 @@ import org.mylove.tprt.Modifiers.re.happiest_girl_in_the_world;
 import org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world;
 import org.mylove.tprt.hooks.PoolModifierHook;
 import org.mylove.tprt.hooks.TprtHooks;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModDamageSource;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
-import top.theillusivec4.curios.api.CuriosApi;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -68,6 +68,7 @@ public final class EntityPoolManager {
         float lastTrackedHealth = -1.0f;
         float lastTrackedMaxHealth = -1.0f;
         long lastPolicyTick = Long.MIN_VALUE;
+        volatile boolean policyDirty = true;
         int localTokenDepth = 0;
 
         EntityRuntimeMeta(LivingEntity entity) {
@@ -197,16 +198,26 @@ public final class EntityPoolManager {
         if (entity == null || entity.level().isClientSide) {
             return;
         }
-        EntityRuntimeMeta meta = ensureTracked(entity);
-        long gameTime = entity.level().getGameTime();
-        aggregateAndPushPolicy(entity, meta, gameTime);
+        EntityRuntimeMeta meta = TRACKED.computeIfAbsent(entity.getUUID(), id -> new EntityRuntimeMeta(entity));
+        meta.ref = new WeakReference<>(entity);
+        aggregateAndPushPolicy(entity, meta, entity.level().getGameTime());
+    }
+
+    public static void markPolicyDirty(LivingEntity entity) {
+        if (entity == null || entity.level().isClientSide) {
+            return;
+        }
+        EntityRuntimeMeta meta = TRACKED.get(entity.getUUID());
+        if (meta != null) {
+            meta.policyDirty = true;
+        }
     }
 
     private static EntityRuntimeMeta ensureTracked(LivingEntity entity) {
         EntityRuntimeMeta meta = TRACKED.computeIfAbsent(entity.getUUID(), id -> new EntityRuntimeMeta(entity));
         meta.ref = new WeakReference<>(entity);
         long gameTime = entity.level().getGameTime();
-        if (meta.lastPolicyTick == Long.MIN_VALUE || Math.abs(gameTime - meta.lastPolicyTick) >= 10L) {
+        if (meta.policyDirty || meta.lastPolicyTick == Long.MIN_VALUE || Math.abs(gameTime - meta.lastPolicyTick) >= 100L) {
             aggregateAndPushPolicy(entity, meta, gameTime);
         }
         return meta;
@@ -214,33 +225,31 @@ public final class EntityPoolManager {
 
     private static void aggregateAndPushPolicy(LivingEntity entity, EntityRuntimeMeta meta, long gameTime) {
         meta.lastPolicyTick = gameTime;
+        meta.policyDirty = false;
         PoolModifierHook.PoolAggregationContext ctx = new PoolModifierHook.PoolAggregationContext();
-        List<ItemStack> scanned = new ArrayList<>(10);
 
         for (EquipmentSlot slot : POLICY_SLOTS) {
             ItemStack stack = entity.getItemBySlot(slot);
-            if (!stack.isEmpty()) {
-                scanned.add(stack);
+            if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
+                continue;
+            }
+            ToolStack tool = ToolStack.from(stack);
+            if (tool.isBroken()) {
+                continue;
+            }
+            for (ModifierEntry mod : tool.getModifierList()) {
+                mod.getHook(TprtHooks.POOL_HOOK).contributePoolPolicy(tool, mod, entity, ctx);
             }
         }
 
-        CuriosApi.getCuriosInventory(entity).resolve().ifPresent(handler -> {
-            for (var entry : handler.getCurios().entrySet()) {
-                if (entry.getKey().toLowerCase(Locale.ROOT).contains("cosmetic")) {
-                    continue;
-                }
-                var stacks = entry.getValue().getStacks();
-                for (int i = 0; i < stacks.getSlots(); i++) {
-                    ItemStack s = stacks.getStackInSlot(i);
-                    if (!s.isEmpty()) {
-                        scanned.add(s);
-                    }
-                }
+        List<TprtEntityStateCache.CurioSlotRecord> curioSlots = TprtEntityStateCache.getCurioSlots(entity, false);
+        for (int i = 0, size = curioSlots.size(); i < size; i++) {
+            TprtEntityStateCache.CurioSlotRecord rec = curioSlots.get(i);
+            if (rec.isCosmetic) {
+                continue;
             }
-        });
-
-        for (ItemStack stack : scanned) {
-            if (!(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
+            ItemStack stack = rec.stack;
+            if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
                 continue;
             }
             ToolStack tool = ToolStack.from(stack);

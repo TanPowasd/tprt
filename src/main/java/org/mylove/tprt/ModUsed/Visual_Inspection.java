@@ -6,6 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
+import org.mylove.tprt.perf.ops.TprtNativeOps;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -112,8 +113,6 @@ public class Visual_Inspection {
                 coneTip.x + maxDistance, coneTip.y + maxDistance, coneTip.z + maxDistance
         );
 
-        List<LivingEntity> entitiesInCone = new ArrayList<>();
-
         // 获取球形区域内的所有活着的生物实体，排除玩家自身和旁观者
         List<Entity> nearbyEntities = level.getEntities(Pplayer, searchArea,
                 entity -> entity instanceof LivingEntity &&
@@ -121,11 +120,31 @@ public class Visual_Inspection {
                         !entity.isSpectator() &&
                         entity != Pplayer); // 排除玩家自己
 
-        // 对每个实体进行圆锥区域判断
-        for (Entity entity : nearbyEntities) {
-            if (isInCone(coneTip, coneDirection, entity.position(), maxDistance, maxRadius)) {
-                entitiesInCone.add((LivingEntity) entity);
-            }
+        int n = nearbyEntities.size();
+        if (n == 0) {
+            return new ArrayList<>();
+        }
+
+        TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
+        for (int i = 0; i < n; i++) {
+            Entity entity = nearbyEntities.get(i);
+            scratch.px[i] = entity.getX();
+            scratch.py[i] = entity.getY();
+            scratch.pz[i] = entity.getZ();
+        }
+        double cosLimit = Math.cos(Math.atan2(maxRadius, maxDistance));
+        int matched = TprtNativeOps.coneFilterIndices(
+                n,
+                scratch.px, scratch.py, scratch.pz,
+                coneTip.x, coneTip.y, coneTip.z,
+                coneDirection.x, coneDirection.y, coneDirection.z,
+                0.5D, maxDistance, cosLimit,
+                scratch.indices
+        );
+
+        List<LivingEntity> entitiesInCone = new ArrayList<>(matched);
+        for (int i = 0; i < matched; i++) {
+            entitiesInCone.add((LivingEntity) nearbyEntities.get(scratch.indices[i]));
         }
 
         return entitiesInCone;
@@ -197,52 +216,7 @@ public class Visual_Inspection {
      * @return 最接近光标方向的实体，如果没有符合条件的实体则返回null
      */
     public static LivingEntity getClosestEntityToCursor(LivingEntity player, float distance, float coneRadius) {
-        Level level = player.level();
-
-        // 只在服务端执行
-        if (level.isClientSide) {
-            return null;
-        }
-
-        Vec3 startPos = player.getEyePosition(); // 圆锥顶点：玩家眼睛位置
-        Vec3 lookVec = player.getLookAngle().normalize(); // 圆锥方向：玩家视线方向
-
-        // 获取圆锥范围内的所有实体
-        List<LivingEntity> entitiesInCone = getEntitiesInCone(player, startPos, lookVec, distance, coneRadius);
-
-        // 如果没有实体，直接返回null
-        if (entitiesInCone.isEmpty()) {
-            return null;
-        }
-
-        // 如果只有一个实体，直接返回
-        if (entitiesInCone.size() == 1) {
-            DeBug.Logger.log("CETC: " + entitiesInCone.get(0).getName().getString());
-            return entitiesInCone.get(0);
-        }
-
-        // 寻找最接近视线方向的实体
-        LivingEntity closestEntity = null;
-        double smallestAngle = Double.MAX_VALUE; // 初始化最小角度为最大值
-
-        for (LivingEntity entity : entitiesInCone) {
-            // 计算从玩家到实体的向量
-            Vec3 toEntity = entity.getEyePosition().subtract(startPos).normalize();
-
-            // 计算实体方向与视线方向的点积（余弦值）
-            double dotProduct = toEntity.dot(lookVec);
-
-            // 将点积转换为角度（弧度），点积越大角度越小
-            double angle = Math.acos(Math.min(1.0, Math.max(-1.0, dotProduct)));
-
-            // 如果这个实体角度更小，更新最接近的实体
-            if (angle < smallestAngle) {
-                smallestAngle = angle;
-                closestEntity = entity;
-            }
-        }
-        DeBug.Logger.log("CETC: " + closestEntity.getName().getString());
-        return closestEntity;
+        return getPrioritizedEntityInCone(player, distance, coneRadius, 1.0D, 0.0D);
     }
 
     /**
@@ -266,44 +240,39 @@ public class Visual_Inspection {
         Vec3 startPos = player.getEyePosition();
         Vec3 lookVec = player.getLookAngle().normalize();
 
-        // 获取圆锥范围内的所有实体
-        List<LivingEntity> entitiesInCone = getEntitiesInCone(player, startPos, lookVec, distance, coneRadius);
+        AABB searchArea = new AABB(
+                startPos.x - distance, startPos.y - distance, startPos.z - distance,
+                startPos.x + distance, startPos.y + distance, startPos.z + distance
+        );
+        List<Entity> nearbyEntities = level.getEntities(player, searchArea,
+                entity -> entity instanceof LivingEntity &&
+                        entity.isAlive() &&
+                        !entity.isSpectator() &&
+                        entity != player);
 
-        // 如果没有实体，直接返回null
-        if (entitiesInCone.isEmpty()) {
+        int n = nearbyEntities.size();
+        if (n == 0) {
             return null;
         }
 
-        // 如果只有一个实体，直接返回
-        if (entitiesInCone.size() == 1) {
-            return entitiesInCone.get(0);
+        TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
+        for (int i = 0; i < n; i++) {
+            Entity entity = nearbyEntities.get(i);
+            scratch.px[i] = entity.getX();
+            scratch.py[i] = entity.getY();
+            scratch.pz[i] = entity.getZ();
+            scratch.ey[i] = entity.getEyeY();
         }
-
-        // 计算每个实体的权重，选择权重最高的
-        LivingEntity bestEntity = null;
-        double bestScore = Double.MAX_VALUE; // 权重越高越好
-
-        for (LivingEntity entity : entitiesInCone) {
-            // 计算角度偏差分数
-            Vec3 toEntity = entity.getEyePosition().subtract(startPos).normalize();
-            double dotProduct = toEntity.dot(lookVec);
-            double angleScore = 1.0 - dotProduct; // 角度偏差（0表示完全对准）
-
-            // 计算距离分数（标准化到0-1范围）
-            double distanceToEntity = startPos.distanceTo(entity.position());
-            double normalizedDistance = distanceToEntity / distance;
-
-            // 计算权重
-            double totalScore = (angleScore * angleWeight) + (normalizedDistance * distanceWeight);
-
-            // 如果这个实体权重更高，更新最佳实体
-            if (totalScore < bestScore) {
-                bestScore = totalScore;
-                bestEntity = entity;
-            }
-        }
-
-        return bestEntity;
+        double cosLimit = Math.cos(Math.atan2(coneRadius, distance));
+        int bestIdx = TprtNativeOps.coneBestPrioritized(
+                n,
+                scratch.px, scratch.py, scratch.pz, scratch.ey,
+                startPos.x, startPos.y, startPos.z,
+                lookVec.x, lookVec.y, lookVec.z,
+                0.5D, distance, cosLimit,
+                angleWeight, distanceWeight
+        );
+        return bestIdx >= 0 ? (LivingEntity) nearbyEntities.get(bestIdx) : null;
     }
 
 }

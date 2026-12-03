@@ -41,6 +41,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
@@ -971,16 +972,8 @@ public class what_do_you_do_at_the_end_of_the_world extends Modifier implements 
     // ============================================================
 
     public static int getTotalLevel(Player player) {
-        int total = 0;
-        for (EquipmentSlot slot : ARMOR_SLOTS) {
-            ItemStack stack = player.getItemBySlot(slot);
-            if (!stack.isEmpty() && stack.getItem() instanceof IModifiable && ToolStack.isInitialized(stack)) {
-                ToolStack tool = ToolStack.from(stack);
-                if (!tool.isBroken()) {
-                    total += tool.getModifierLevel(ModifierIds.what_do_you_do_at_the_end_of_the_world);
-                }
-            }
-        }
+        if (player == null) return 0;
+        int total = TprtEntityStateCache.getArmorModifierLevel(player, ModifierIds.what_do_you_do_at_the_end_of_the_world);
         ItemStack offhand = player.getItemBySlot(EquipmentSlot.OFFHAND);
         if (!offhand.isEmpty() && offhand.getItem() instanceof IModifiable && ToolStack.isInitialized(offhand)) {
             ToolStack tool = ToolStack.from(offhand);

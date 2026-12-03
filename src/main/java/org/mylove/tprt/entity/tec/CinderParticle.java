@@ -36,7 +36,6 @@ public class CinderParticle extends TecEntity {
 
     @Override
     public void tick() {
-        System.out.println("CinderParticle" + tickCount + "   client?:" + level().isClientSide);
         //particleProvider.runPerTick(level(), tickCount, entityData.get(DATA_REMAIN_TICK)); //方法同步不到客户端
         doCinderParticle();
         super.tick();

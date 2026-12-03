@@ -13,16 +13,15 @@ import net.minecraftforge.event.entity.living.LootingLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.mylove.tprt.Tprt;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
-import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.event.CurioAttributeModifierEvent;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
-import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
-import java.util.Map;
+import java.util.List;
 
 /**
  * Forge + CuriosApi event bridge that drives TPRT Curio modifier hooks
@@ -37,26 +36,29 @@ public final class TprtCurioEvents {
         void accept(SlotContext context, ItemStack stack, ToolStack tool, ModifierEntry entry);
     }
 
-    private static void forEachCurioModifier(LivingEntity entity, CurioVisitor visitor) {
-        if (entity == null) return;
-        CuriosApi.getCuriosInventory(entity).ifPresent(handler -> {
-            for (Map.Entry<String, ICurioStacksHandler> slotEntry : handler.getCurios().entrySet()) {
-                String id = slotEntry.getKey();
-                ICurioStacksHandler stacks = slotEntry.getValue();
-                for (int i = 0; i < stacks.getSlots(); i++) {
-                    ItemStack stack = stacks.getStacks().getStackInSlot(i);
-                    if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-                        continue;
-                    }
-                    ToolStack tool = ToolStack.from(stack);
-                    if (tool.isBroken()) continue;
-                    SlotContext ctx = new SlotContext(id, entity, i, false, true);
-                    for (ModifierEntry entry : tool.getModifierList()) {
-                        visitor.accept(ctx, stack, tool, entry);
-                    }
-                }
+    private static void forEachCurioModifier(LivingEntity entity, boolean tickOnly, CurioVisitor visitor) {
+        if (entity == null || !entity.isAlive()) return;
+        List<TprtEntityStateCache.CurioSlotRecord> slots = TprtEntityStateCache.getCurioSlots(entity, tickOnly);
+        if (slots.isEmpty()) return;
+
+        for (int s = 0, size = slots.size(); s < size; s++) {
+            TprtEntityStateCache.CurioSlotRecord rec = slots.get(s);
+            if (tickOnly && !rec.hasCurioTick) continue;
+            ItemStack stack = rec.stack;
+            if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
+                continue;
             }
-        });
+            ToolStack tool = ToolStack.from(stack);
+            if (tool.isBroken()) continue;
+            SlotContext ctx = new SlotContext(rec.identifier, entity, rec.index, rec.isCosmetic, true);
+            for (ModifierEntry entry : tool.getModifierList()) {
+                visitor.accept(ctx, stack, tool, entry);
+            }
+        }
+    }
+
+    private static void forEachCurioModifier(LivingEntity entity, CurioVisitor visitor) {
+        forEachCurioModifier(entity, false, visitor);
     }
 
     @SubscribeEvent
@@ -98,7 +100,7 @@ public final class TprtCurioEvents {
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        forEachCurioModifier(event.getEntity(), (ctx, stack, tool, entry) ->
+        forEachCurioModifier(event.getEntity(), true, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_TICK)
                         .onCurioTick(tool, entry, ctx, event.getEntity(), stack));
     }

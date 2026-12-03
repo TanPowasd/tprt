@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -116,7 +117,16 @@ public class ModifierLEVEL {
     }
 
     public static int getTotalArmorModifierlevel(LivingEntity entity, ModifierId modifierId) {
-        return ModifierLEVEL.getHeadModifierlevel(entity, modifierId) + ModifierLEVEL.getChestModifierlevel(entity, modifierId) + ModifierLEVEL.getLegsModifierlevel(entity, modifierId) + ModifierLEVEL.getFeetsModifierlevel(entity, modifierId);
+        if (entity == null || modifierId == null) {
+            return 0;
+        }
+        if (!entity.level().isClientSide) {
+            return TprtEntityStateCache.getArmorModifierLevel(entity, modifierId);
+        }
+        return ModifierLEVEL.getHeadModifierlevel(entity, modifierId)
+                + ModifierLEVEL.getChestModifierlevel(entity, modifierId)
+                + ModifierLEVEL.getLegsModifierlevel(entity, modifierId)
+                + ModifierLEVEL.getFeetsModifierlevel(entity, modifierId);
     }
 
     public static boolean EachaArmorHasModifierlevel(LivingEntity entity, ModifierId modifierId) {

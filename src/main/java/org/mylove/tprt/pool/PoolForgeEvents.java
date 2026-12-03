@@ -14,6 +14,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.mylove.tprt.Tprt;
+import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
 /**
  * Forge event bus wiring for {@link EntityPoolManager}.
@@ -53,7 +54,16 @@ public final class PoolForgeEvents {
 
     @SubscribeEvent
     public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
+        EntityPoolManager.markPolicyDirty(event.getEntity());
         EntityPoolManager.refreshPolicyNow(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onCurioChange(CurioChangeEvent event) {
+        if (event.getEntity() != null) {
+            EntityPoolManager.markPolicyDirty(event.getEntity());
+            EntityPoolManager.refreshPolicyNow(event.getEntity());
+        }
     }
 
     @SubscribeEvent
