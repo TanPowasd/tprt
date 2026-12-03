@@ -229,6 +229,21 @@ public class TprtAllInOneModifierTest {
         }
     }
 
+    /**
+     * Method-only external API consumer: does NOT implement DynamicExternalHook or mention LazyOptionalApiHolder.
+     * Bytecode API reverse lookup must discover LazyOptionalApiHolder solely from ping(String) -> String.
+     */
+    private static class MethodOnlyExternalModifier extends TprtAllInOneModifier {
+        @Override
+        protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+            // Skip ModifierHooks.LOADER in offline JUnit; test invokes bindResolvedHooks explicitly.
+        }
+
+        public String ping(String value) {
+            return "reverse:" + value;
+        }
+    }
+
     @Test
     @Order(1)
     @DisplayName("Modifiers discover matching interfaces purely from declared methods without base hardcoding")
@@ -297,14 +312,41 @@ public class TprtAllInOneModifierTest {
 
     @Test
     @Order(3)
-    @DisplayName("Optional explicit interface initializes enclosing holder dynamically and binds directly")
-    void testOptionalInterfaceDirectBind() throws IOException {
-        ExplicitExternalModifier ext = new ExplicitExternalModifier();
-        TprtAllInOneModifier.planHooksForClass(ExplicitExternalModifier.class, discoverClasspathHookInterfaces());
+    @DisplayName("API reverse lookup identifies unloaded holders from method signatures alone and lazy-loads only what is used")
+    void testApiReverseLookupAndOnDemandInit() throws IOException {
+        // oxidation uses only TConstruct hooks -> no TPRT/ISS/optional holder matched
+        assertFalse(TprtAllInOneModifier.reverseLookupHookApiHolders(oxidation.class, false)
+                .contains("org.mylove.tprt.hooks.TprtHooks"));
+        assertFalse(TprtAllInOneModifier.reverseLookupHookApiHolders(oxidation.class, false)
+                .contains(LazyOptionalApiHolder.class.getName()));
+
+        // Ancient_Spear uses onLeftClickEmpty without implements -> reverse lookup discovers TprtHooks
+        assertTrue(TprtAllInOneModifier.reverseLookupHookApiHolders(Ancient_Spear.class, false)
+                .contains("org.mylove.tprt.hooks.TprtHooks"));
+
+        // Still not initialized before a consumer actually requests LazyOptionalApiHolder!
+        assertFalse(LAZY_HOLDER_INITIALIZED.get());
+
+        // MethodOnlyExternalModifier declares only ping(String) without implements -> reverse lookup finds & initializes holder!
+        Set<String> matchedForMethodOnly = TprtAllInOneModifier.reverseLookupHookApiHolders(MethodOnlyExternalModifier.class, true);
+        assertTrue(matchedForMethodOnly.contains(LazyOptionalApiHolder.class.getName()));
         assertTrue(LAZY_HOLDER_INITIALIZED.get());
 
-        List<ModuleHook<?>> scannedWithExternal = discoverClasspathHookInterfaces();
-        List<HookBindingPlan> plans = TprtAllInOneModifier.planHooksForClass(ExplicitExternalModifier.class, scannedWithExternal);
+        MethodOnlyExternalModifier methodOnlyMod = new MethodOnlyExternalModifier();
+        List<HookBindingPlan> methodOnlyPlans = TprtAllInOneModifier.planHooksForClass(
+                MethodOnlyExternalModifier.class, discoverClasspathHookInterfaces());
+        ModuleHookMap.Builder methodOnlyBuilder = ModuleHookMap.builder();
+        TprtAllInOneModifier.bindResolvedHooks(methodOnlyMod, methodOnlyPlans, methodOnlyBuilder);
+        ModuleHookMap methodOnlyMap = methodOnlyBuilder.build();
+
+        assertTrue(methodOnlyMap.hasHook(LazyOptionalApiHolder.DYNAMIC_EXTERNAL_HOOK));
+        assertEquals("reverse:hello",
+                methodOnlyMap.getOrDefault(LazyOptionalApiHolder.DYNAMIC_EXTERNAL_HOOK).ping("hello"));
+
+        // Explicit implements path still binds directly without a proxy
+        ExplicitExternalModifier ext = new ExplicitExternalModifier();
+        List<HookBindingPlan> plans = TprtAllInOneModifier.planHooksForClass(
+                ExplicitExternalModifier.class, discoverClasspathHookInterfaces());
         ModuleHookMap.Builder builder = ModuleHookMap.builder();
         TprtAllInOneModifier.bindResolvedHooks(ext, plans, builder);
         ModuleHookMap map = builder.build();
