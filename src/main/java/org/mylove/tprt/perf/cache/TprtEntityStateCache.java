@@ -51,19 +51,45 @@ public final class TprtEntityStateCache {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
 
+    public static final int CURIO_MASK_ANY = -1;
+    public static final int CURIO_MASK_TICK = 1 << 0;
+    public static final int CURIO_MASK_PROJ_LAUNCH = 1 << 1;
+    public static final int CURIO_MASK_PROJ_DAMAGE = 1 << 2;
+    public static final int CURIO_MASK_DMG_TARGET_PRE = 1 << 3;
+    public static final int CURIO_MASK_TAKE_DMG_PRE = 1 << 4;
+    public static final int CURIO_MASK_DMG_TARGET_POST = 1 << 5;
+    public static final int CURIO_MASK_TAKE_DMG_POST = 1 << 6;
+    public static final int CURIO_MASK_TAKE_HEAL = 1 << 7;
+    public static final int CURIO_MASK_LOOTING = 1 << 8;
+
     public static final class CurioSlotRecord {
         public final String identifier;
         public final int index;
         public final ItemStack stack;
         public final boolean hasCurioTick;
         public final boolean isCosmetic;
+        public final int hookMask;
+        public final SlotContext slotContext;
+        @Nullable
+        final Tag lastModifiersTag;
 
-        CurioSlotRecord(String identifier, int index, ItemStack stack, boolean hasCurioTick, boolean isCosmetic) {
+        CurioSlotRecord(
+                LivingEntity owner,
+                String identifier,
+                int index,
+                ItemStack stack,
+                int hookMask,
+                boolean isCosmetic,
+                @Nullable Tag lastModifiersTag
+        ) {
             this.identifier = identifier;
             this.index = index;
             this.stack = stack;
-            this.hasCurioTick = hasCurioTick;
+            this.hookMask = hookMask;
+            this.hasCurioTick = (hookMask & CURIO_MASK_TICK) != 0;
             this.isCosmetic = isCosmetic;
+            this.slotContext = new SlotContext(identifier, owner, index, isCosmetic, true);
+            this.lastModifiersTag = lastModifiersTag;
         }
     }
 
@@ -72,6 +98,7 @@ public final class TprtEntityStateCache {
         volatile boolean dirty = true;
         volatile boolean hasAnyModifiableCurio = false;
         volatile boolean hasTickCurio = false;
+        volatile int combinedHookMask = 0;
         volatile List<CurioSlotRecord> slots = List.of();
         long lastRebuildTick = Long.MIN_VALUE;
 
@@ -208,7 +235,15 @@ public final class TprtEntityStateCache {
      * modifiable curios are short-circuited in O(1) without calling {@code CuriosApi.getCuriosInventory}.
      */
     public static List<CurioSlotRecord> getCurioSlots(LivingEntity entity, boolean tickOnly) {
-        if (entity == null || !entity.isAlive()) {
+        return getCurioSlotsForMask(entity, tickOnly ? CURIO_MASK_TICK : CURIO_MASK_ANY);
+    }
+
+    /**
+     * Hook-bitmask filtered query: returns cached curio records only if at least one slot carries
+     * a hook matching {@code requiredHookMask}, short-circuiting unrelated combat/heal/tick events in O(1).
+     */
+    public static List<CurioSlotRecord> getCurioSlotsForMask(LivingEntity entity, int requiredHookMask) {
+        if (entity == null || !entity.isAlive() || requiredHookMask == 0) {
             return List.of();
         }
         Map<UUID, CurioEntityEntry> cache = curioCacheFor(entity);
@@ -220,15 +255,15 @@ public final class TprtEntityStateCache {
             cache.put(entity.getUUID(), entry);
         }
 
+        boolean isTick = requiredHookMask == CURIO_MASK_TICK;
         if (entry.dirty) {
             rebuildCurioEntry(entity, entry, now);
-        } else if (tickOnly && !entry.hasTickCurio) {
-            CURIO_TICK_SKIPS.increment();
-            return List.of();
-        } else if (!tickOnly && !entry.hasAnyModifiableCurio) {
+        } else if (!entry.hasAnyModifiableCurio) {
+            if (isTick) {
+                CURIO_TICK_SKIPS.increment();
+            }
             return List.of();
         } else if (Math.abs(now - entry.lastRebuildTick) >= 20L) {
-            // Validate active stacks didn't mutate or swap silently without firing CurioChangeEvent
             if (needsCurioRefresh(entry)) {
                 rebuildCurioEntry(entity, entry, now);
             } else {
@@ -236,11 +271,13 @@ public final class TprtEntityStateCache {
             }
         }
 
-        if (tickOnly) {
-            if (!entry.hasTickCurio) {
+        if ((entry.combinedHookMask & requiredHookMask) == 0) {
+            if (isTick) {
                 CURIO_TICK_SKIPS.increment();
-                return List.of();
             }
+            return List.of();
+        }
+        if (isTick) {
             CURIO_TICK_DISPATCHES.increment();
         }
         return entry.slots;
@@ -249,6 +286,10 @@ public final class TprtEntityStateCache {
     private static boolean needsCurioRefresh(CurioEntityEntry entry) {
         for (CurioSlotRecord rec : entry.slots) {
             if (rec.stack.isEmpty()) {
+                return true;
+            }
+            Tag currentModTag = rec.stack.hasTag() ? rec.stack.getTag().get("tic_modifiers") : null;
+            if (currentModTag != rec.lastModifiersTag) {
                 return true;
             }
         }
@@ -261,7 +302,7 @@ public final class TprtEntityStateCache {
         entry.lastRebuildTick = gameTime;
 
         List<CurioSlotRecord> collected = null;
-        boolean anyTick = false;
+        int combinedMask = 0;
 
         var opt = CuriosApi.getCuriosInventory(entity).resolve();
         if (opt.isPresent()) {
@@ -280,18 +321,25 @@ public final class TprtEntityStateCache {
                     if (tool.isBroken()) {
                         continue;
                     }
-                    boolean hasTick = false;
+                    int slotMask = 0;
                     for (ModifierEntry mod : tool.getModifierList()) {
-                        if (mod.getModifier().getHooks().hasHook(TprtCurioHooks.CURIO_TICK)) {
-                            hasTick = true;
-                            anyTick = true;
-                            break;
-                        }
+                        var hooks = mod.getModifier().getHooks();
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_TICK)) slotMask |= CURIO_MASK_TICK;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_PROJECTILE_LAUNCH)) slotMask |= CURIO_MASK_PROJ_LAUNCH;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_PROJECTILE_DAMAGE)) slotMask |= CURIO_MASK_PROJ_DAMAGE;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE)) slotMask |= CURIO_MASK_DMG_TARGET_PRE;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_TAKE_DAMAGE_PRE)) slotMask |= CURIO_MASK_TAKE_DMG_PRE;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_DAMAGE_TARGET_POST)) slotMask |= CURIO_MASK_DMG_TARGET_POST;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_TAKE_DAMAGE_POST)) slotMask |= CURIO_MASK_TAKE_DMG_POST;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_TAKE_HEAL)) slotMask |= CURIO_MASK_TAKE_HEAL;
+                        if (hooks.hasHook(TprtCurioHooks.CURIO_LOOTING)) slotMask |= CURIO_MASK_LOOTING;
                     }
+                    combinedMask |= slotMask;
                     if (collected == null) {
                         collected = new ArrayList<>(4);
                     }
-                    collected.add(new CurioSlotRecord(id, i, stack, hasTick, cosmetic));
+                    Tag modTag = stack.hasTag() ? stack.getTag().get("tic_modifiers") : null;
+                    collected.add(new CurioSlotRecord(entity, id, i, stack, slotMask, cosmetic, modTag));
                 }
             }
         }
@@ -300,10 +348,12 @@ public final class TprtEntityStateCache {
             entry.slots = List.of();
             entry.hasAnyModifiableCurio = false;
             entry.hasTickCurio = false;
+            entry.combinedHookMask = 0;
         } else {
             entry.slots = List.copyOf(collected);
             entry.hasAnyModifiableCurio = true;
-            entry.hasTickCurio = anyTick;
+            entry.combinedHookMask = combinedMask;
+            entry.hasTickCurio = (combinedMask & CURIO_MASK_TICK) != 0;
         }
     }
 

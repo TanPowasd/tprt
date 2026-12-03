@@ -114,14 +114,19 @@ public final class PerfCommand {
 
     private static int runBench(CommandSourceStack src, int batch, int iters) {
         Random rng = new Random(42L);
-        double[] px = new double[batch];
-        double[] py = new double[batch];
-        double[] pz = new double[batch];
-        int[] out = new int[batch];
+        TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(batch);
+        double[] px = scratch.px;
+        double[] py = scratch.py;
+        double[] pz = scratch.pz;
+        int[] out = scratch.indices;
         for (int i = 0; i < batch; i++) {
-            px[i] = (rng.nextDouble() - 0.5) * 32.0;
-            py[i] = (rng.nextDouble() - 0.5) * 16.0;
-            pz[i] = rng.nextDouble() * 32.0;
+            double x = (rng.nextDouble() - 0.5) * 32.0;
+            double y = (rng.nextDouble() - 0.5) * 16.0;
+            double z = rng.nextDouble() * 32.0;
+            px[i] = x;
+            py[i] = y;
+            pz[i] = z;
+            scratch.setPoint(i, x, y, z);
         }
         double cosLimit = Math.cos(Math.atan2(6.0, 24.0));
 
@@ -139,13 +144,20 @@ public final class PerfCommand {
 
         String nativeReport;
         if (NativeOpsBridge.isAvailable()) {
+            boolean useDirect = NativeOpsBridge.isDirectOpsAvailable();
             for (int i = 0; i < 100; i++) {
-                TprtNativeOps.coneFilterIndicesNativeDirect(batch, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit, out);
+                if (useDirect) {
+                    TprtNativeOps.coneFilterIndicesNativeDirect(batch, scratch, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit);
+                } else {
+                    TprtNativeOps.coneFilterIndicesNativeDirect(batch, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit, out);
+                }
             }
             long nStart = System.nanoTime();
             int nCheck = 0;
             for (int i = 0; i < iters; i++) {
-                nCheck ^= TprtNativeOps.coneFilterIndicesNativeDirect(batch, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit, out);
+                nCheck ^= useDirect
+                        ? TprtNativeOps.coneFilterIndicesNativeDirect(batch, scratch, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit)
+                        : TprtNativeOps.coneFilterIndicesNativeDirect(batch, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosLimit, out);
             }
             long nElapsed = System.nanoTime() - nStart;
             double speedup = (double) jElapsed / Math.max(1L, nElapsed);

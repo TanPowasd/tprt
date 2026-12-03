@@ -36,29 +36,25 @@ public final class TprtCurioEvents {
         void accept(SlotContext context, ItemStack stack, ToolStack tool, ModifierEntry entry);
     }
 
-    private static void forEachCurioModifier(LivingEntity entity, boolean tickOnly, CurioVisitor visitor) {
+    private static void forEachCurioForMask(LivingEntity entity, int hookMask, CurioVisitor visitor) {
         if (entity == null || !entity.isAlive()) return;
-        List<TprtEntityStateCache.CurioSlotRecord> slots = TprtEntityStateCache.getCurioSlots(entity, tickOnly);
+        List<TprtEntityStateCache.CurioSlotRecord> slots = TprtEntityStateCache.getCurioSlotsForMask(entity, hookMask);
         if (slots.isEmpty()) return;
 
         for (int s = 0, size = slots.size(); s < size; s++) {
             TprtEntityStateCache.CurioSlotRecord rec = slots.get(s);
-            if (tickOnly && !rec.hasCurioTick) continue;
+            if ((rec.hookMask & hookMask) == 0) continue;
             ItemStack stack = rec.stack;
             if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
                 continue;
             }
             ToolStack tool = ToolStack.from(stack);
             if (tool.isBroken()) continue;
-            SlotContext ctx = new SlotContext(rec.identifier, entity, rec.index, rec.isCosmetic, true);
+            SlotContext ctx = rec.slotContext;
             for (ModifierEntry entry : tool.getModifierList()) {
                 visitor.accept(ctx, stack, tool, entry);
             }
         }
-    }
-
-    private static void forEachCurioModifier(LivingEntity entity, CurioVisitor visitor) {
-        forEachCurioModifier(entity, false, visitor);
     }
 
     @SubscribeEvent
@@ -100,7 +96,7 @@ public final class TprtCurioEvents {
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        forEachCurioModifier(event.getEntity(), true, (ctx, stack, tool, entry) ->
+        forEachCurioForMask(event.getEntity(), TprtEntityStateCache.CURIO_MASK_TICK, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_TICK)
                         .onCurioTick(tool, entry, ctx, event.getEntity(), stack));
     }
@@ -110,7 +106,7 @@ public final class TprtCurioEvents {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Projectile proj)) return;
         if (!(proj.getOwner() instanceof LivingEntity shooter)) return;
         AbstractArrow arrow = proj instanceof AbstractArrow a ? a : null;
-        forEachCurioModifier(shooter, (ctx, stack, tool, entry) ->
+        forEachCurioForMask(shooter, TprtEntityStateCache.CURIO_MASK_PROJ_LAUNCH, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_PROJECTILE_LAUNCH)
                         .onCurioProjectileLaunch(tool, entry, shooter, proj, arrow, tool.getPersistentData()));
     }
@@ -121,17 +117,17 @@ public final class TprtCurioEvents {
             AbstractArrow arrow = proj instanceof AbstractArrow a ? a : null;
             float base = event.getAmount();
             float[] dmgBox = {base};
-            forEachCurioModifier(shooter, (ctx, stack, tool, entry) ->
+            forEachCurioForMask(shooter, TprtEntityStateCache.CURIO_MASK_PROJ_DAMAGE, (ctx, stack, tool, entry) ->
                     dmgBox[0] = entry.getHook(TprtCurioHooks.CURIO_PROJECTILE_DAMAGE)
                             .getProjectileDamage(tool.getPersistentData(), entry, tool.getModifiers(), proj, arrow, shooter, event.getEntity(), base, dmgBox[0]));
             event.setAmount(dmgBox[0]);
         }
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
-            forEachCurioModifier(attacker, (ctx, stack, tool, entry) ->
+            forEachCurioForMask(attacker, TprtEntityStateCache.CURIO_MASK_DMG_TARGET_PRE, (ctx, stack, tool, entry) ->
                     entry.getHook(TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE)
                             .onDamageTargetPre(tool, entry, event, attacker, event.getEntity()));
         }
-        forEachCurioModifier(event.getEntity(), (ctx, stack, tool, entry) ->
+        forEachCurioForMask(event.getEntity(), TprtEntityStateCache.CURIO_MASK_TAKE_DMG_PRE, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_TAKE_DAMAGE_PRE)
                         .onCurioTakeDamagePre(tool, entry, event, event.getEntity(), event.getSource()));
     }
@@ -139,18 +135,18 @@ public final class TprtCurioEvents {
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
-            forEachCurioModifier(attacker, (ctx, stack, tool, entry) ->
+            forEachCurioForMask(attacker, TprtEntityStateCache.CURIO_MASK_DMG_TARGET_POST, (ctx, stack, tool, entry) ->
                     entry.getHook(TprtCurioHooks.CURIO_DAMAGE_TARGET_POST)
                             .onCurioDamageTargetPost(tool, entry, event, attacker, event.getEntity()));
         }
-        forEachCurioModifier(event.getEntity(), (ctx, stack, tool, entry) ->
+        forEachCurioForMask(event.getEntity(), TprtEntityStateCache.CURIO_MASK_TAKE_DMG_POST, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_TAKE_DAMAGE_POST)
                         .onCurioTakeDamagePost(tool, entry, event, event.getEntity(), event.getSource()));
     }
 
     @SubscribeEvent
     public static void onLivingHeal(LivingHealEvent event) {
-        forEachCurioModifier(event.getEntity(), (ctx, stack, tool, entry) ->
+        forEachCurioForMask(event.getEntity(), TprtEntityStateCache.CURIO_MASK_TAKE_HEAL, (ctx, stack, tool, entry) ->
                 entry.getHook(TprtCurioHooks.CURIO_TAKE_HEAL)
                         .onCurioTakeHeal(tool, entry, event, event.getEntity()));
     }
@@ -159,7 +155,7 @@ public final class TprtCurioEvents {
     public static void onLootingLevel(LootingLevelEvent event) {
         if (event.getDamageSource() == null || !(event.getDamageSource().getEntity() instanceof LivingEntity attacker)) return;
         int[] bonus = {0};
-        forEachCurioModifier(attacker, (ctx, stack, tool, entry) ->
+        forEachCurioForMask(attacker, TprtEntityStateCache.CURIO_MASK_LOOTING, (ctx, stack, tool, entry) ->
                 bonus[0] += entry.getHook(TprtCurioHooks.CURIO_LOOTING)
                         .onCurioUpdateLooting(tool, entry, ctx, event.getDamageSource(), event.getEntity(), stack, event.getLootingLevel()));
         if (bonus[0] > 0) {

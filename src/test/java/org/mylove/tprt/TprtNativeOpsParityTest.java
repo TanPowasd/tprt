@@ -69,6 +69,43 @@ public class TprtNativeOpsParityTest {
             for (int i = 0; i < n; i++) {
                 assertEquals(javaOutF[i], nativeOutF[i], 1e-4f, "batchSoftcapScale mismatch at n=" + n + ", i=" + i);
             }
+
+            // Verify zero-copy DirectByteBuffer SpatialScratch path matches Java exactly
+            assertTrue(NativeOpsBridge.isDirectOpsAvailable(), "Expected zero-copy DirectByteBuffer ops capability");
+            TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(Math.max(1, n));
+            for (int i = 0; i < n; i++) {
+                scratch.setPointWithEye(i, px[i], py[i], pz[i], ey[i]);
+            }
+            TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.FORCE_JAVA);
+            int dJavaCount = TprtNativeOps.coneFilterIndices(n, scratch, 0, 1.5, 0, 0, 0, 1, 0.5, 24.0, cosCone);
+            int[] dJavaOut = new int[dJavaCount];
+            for (int i = 0; i < dJavaCount; i++) dJavaOut[i] = scratch.indexAt(i);
+            int dJavaBestCone = TprtNativeOps.coneBestPrioritized(n, scratch, 0, 1.5, 0, 0, 0, 1, 0.5, 24.0, cosCone, 0.7, 0.3);
+
+            TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.FORCE_NATIVE);
+            int dNativeCount = TprtNativeOps.coneFilterIndices(n, scratch, 0, 1.5, 0, 0, 0, 1, 0.5, 24.0, cosCone);
+            assertEquals(jCount, dJavaCount, "Direct scratch Java coneFilter count mismatch at n=" + n);
+            assertEquals(jCount, dNativeCount, "Direct scratch Native coneFilter count mismatch at n=" + n);
+            for (int i = 0; i < dNativeCount; i++) {
+                assertEquals(javaIdx[i], dJavaOut[i], "Direct scratch Java idx mismatch at n=" + n + ", i=" + i);
+                assertEquals(javaIdx[i], scratch.indexAt(i), "Direct scratch Native idx mismatch at n=" + n + ", i=" + i);
+            }
+            assertEquals(jBestCone, dJavaBestCone, "Direct scratch Java bestCone mismatch at n=" + n);
+            assertEquals(jBestCone,
+                    TprtNativeOps.coneBestPrioritized(n, scratch, 0, 1.5, 0, 0, 0, 1, 0.5, 24.0, cosCone, 0.7, 0.3),
+                    "Direct scratch Native bestCone mismatch at n=" + n);
+
+            // aimConeBest takes midY in the second coordinate slot (px, midY, pz)
+            for (int i = 0; i < n; i++) {
+                scratch.setPoint(i, px[i], ey[i], pz[i]);
+            }
+            TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.FORCE_JAVA);
+            int dJavaBestAim = TprtNativeOps.aimConeBest(n, scratch, 0, 1.62, 0, 0, 0, 1, cosAim, 0, 1.4, 0.5, 0, 0, 1, cosFlight, 32.0);
+            TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.FORCE_NATIVE);
+            assertEquals(jBestAim, dJavaBestAim, "Direct scratch Java bestAim mismatch at n=" + n);
+            assertEquals(jBestAim,
+                    TprtNativeOps.aimConeBest(n, scratch, 0, 1.62, 0, 0, 0, 1, cosAim, 0, 1.4, 0.5, 0, 0, 1, cosFlight, 32.0),
+                    "Direct scratch Native bestAim mismatch at n=" + n);
         }
         TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.AUTO);
     }
@@ -107,19 +144,24 @@ public class TprtNativeOpsParityTest {
     }
 
     @Test
-    @DisplayName("Benchmark Java vs Native C/AVX2 throughput at batch=512")
+    @DisplayName("Benchmark Java vs Native C/AVX2 array vs zero-copy DirectByteBuffer throughput")
     void testThroughputBenchmark() {
         final int n = 512;
         final int iters = 2000;
         Random rng = new Random(99L);
-        double[] px = new double[n];
-        double[] py = new double[n];
-        double[] pz = new double[n];
-        int[] out = new int[n];
+        TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
+        double[] px = scratch.px;
+        double[] py = scratch.py;
+        double[] pz = scratch.pz;
+        int[] out = scratch.indices;
         for (int i = 0; i < n; i++) {
-            px[i] = (rng.nextDouble() - 0.5) * 32.0;
-            py[i] = (rng.nextDouble() - 0.5) * 12.0;
-            pz[i] = rng.nextDouble() * 32.0;
+            double x = (rng.nextDouble() - 0.5) * 32.0;
+            double y = (rng.nextDouble() - 0.5) * 12.0;
+            double z = rng.nextDouble() * 32.0;
+            px[i] = x;
+            py[i] = y;
+            pz[i] = z;
+            scratch.setPoint(i, x, y, z);
         }
         double cosCone = Math.cos(Math.atan2(6.0, 24.0));
 
@@ -136,15 +178,23 @@ public class TprtNativeOpsParityTest {
         TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.FORCE_NATIVE);
         for (int i = 0; i < 200; i++) {
             TprtNativeOps.coneFilterIndices(n, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosCone, out);
+            TprtNativeOps.coneFilterIndices(n, scratch, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosCone);
         }
         long n0 = System.nanoTime();
         for (int i = 0; i < iters; i++) {
             TprtNativeOps.coneFilterIndices(n, px, py, pz, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosCone, out);
         }
-        long nNs = (System.nanoTime() - n0) / iters;
+        long nArrNs = (System.nanoTime() - n0) / iters;
 
-        System.out.println("[TPRT Benchmark batch=" + n + "] Java=" + jNs + " ns/op, Native("
-                + NativeOpsBridge.describeCapabilities() + ")=" + nNs + " ns/op");
+        long z0 = System.nanoTime();
+        for (int i = 0; i < iters; i++) {
+            TprtNativeOps.coneFilterIndices(n, scratch, 0, 0, 0, 0, 0, 1, 0.5, 24.0, cosCone);
+        }
+        long nZeroCopyNs = (System.nanoTime() - z0) / iters;
+
+        System.out.println("[TPRT Benchmark batch=" + n + "] Java=" + jNs
+                + " ns/op, NativeCopy=" + nArrNs + " ns/op, NativeZeroCopy("
+                + NativeOpsBridge.describeCapabilities() + ")=" + nZeroCopyNs + " ns/op");
         TprtNativeOps.setMode(TprtNativeOps.ExecutionMode.AUTO);
     }
 }

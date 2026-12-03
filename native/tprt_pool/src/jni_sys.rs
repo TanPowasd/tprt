@@ -318,8 +318,8 @@ pub struct JNINativeInterface {
     pub delete_weak_global_ref: *const c_void,
     pub exception_check: *const c_void,
     pub new_direct_byte_buffer: *const c_void,
-    pub get_direct_buffer_address: *const c_void,
-    pub get_direct_buffer_capacity: *const c_void,
+    pub get_direct_buffer_address: unsafe extern "system" fn(env: *mut JNIEnv, buf: jobject) -> *mut c_void,
+    pub get_direct_buffer_capacity: unsafe extern "system" fn(env: *mut JNIEnv, buf: jobject) -> jlong,
     pub get_object_ref_type: *const c_void,
     pub get_module: *const c_void,
 }
@@ -456,4 +456,20 @@ pub unsafe fn write_long_array(env: *mut JNIEnv, arr: jlongArray, data: &[i64]) 
     if count > 0 {
         (funcs.set_long_array_region)(env, arr, 0, count as jsize, data.as_ptr());
     }
+}
+
+pub unsafe fn direct_buffer_ptr_and_len(env: *mut JNIEnv, buf: jobject) -> Option<(*mut u8, usize)> {
+    if env.is_null() || buf.is_null() {
+        return None;
+    }
+    let funcs = &*(*env).functions;
+    let addr = (funcs.get_direct_buffer_address)(env, buf);
+    if addr.is_null() {
+        return None;
+    }
+    let cap = (funcs.get_direct_buffer_capacity)(env, buf);
+    if cap <= 0 {
+        return None;
+    }
+    Some((addr as *mut u8, cap as usize))
 }

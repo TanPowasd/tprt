@@ -346,6 +346,10 @@ public class TprtAllInOneModifierTest {
         assertTrue(map.hasHook(pureHook));
         PureProxyContractHook proxy = map.getOrNull(pureHook);
         assertNotNull(proxy);
+        assertFalse(java.lang.reflect.Proxy.isProxyClass(proxy.getClass()),
+                "Expected ASM hidden bridge instead of java.lang.reflect.Proxy");
+        assertTrue(proxy.getClass().getName().contains("TprtAsmBridge"),
+                "Unexpected bridge class name: " + proxy.getClass().getName());
         assertFalse(mod.invokedBonus);
         assertEquals(25.0f, proxy.computeBonus(10.0f, 5.0f), 1e-4f);
         assertTrue(mod.invokedBonus);

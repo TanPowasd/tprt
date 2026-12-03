@@ -128,23 +128,20 @@ public class Visual_Inspection {
         TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
         for (int i = 0; i < n; i++) {
             Entity entity = nearbyEntities.get(i);
-            scratch.px[i] = entity.getX();
-            scratch.py[i] = entity.getY();
-            scratch.pz[i] = entity.getZ();
+            scratch.setPoint(i, entity.getX(), entity.getY(), entity.getZ());
         }
         double cosLimit = Math.cos(Math.atan2(maxRadius, maxDistance));
         int matched = TprtNativeOps.coneFilterIndices(
                 n,
-                scratch.px, scratch.py, scratch.pz,
+                scratch,
                 coneTip.x, coneTip.y, coneTip.z,
                 coneDirection.x, coneDirection.y, coneDirection.z,
-                0.5D, maxDistance, cosLimit,
-                scratch.indices
+                0.5D, maxDistance, cosLimit
         );
 
         List<LivingEntity> entitiesInCone = new ArrayList<>(matched);
         for (int i = 0; i < matched; i++) {
-            entitiesInCone.add((LivingEntity) nearbyEntities.get(scratch.indices[i]));
+            entitiesInCone.add((LivingEntity) nearbyEntities.get(scratch.indexAt(i)));
         }
 
         return entitiesInCone;
@@ -258,15 +255,12 @@ public class Visual_Inspection {
         TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
         for (int i = 0; i < n; i++) {
             Entity entity = nearbyEntities.get(i);
-            scratch.px[i] = entity.getX();
-            scratch.py[i] = entity.getY();
-            scratch.pz[i] = entity.getZ();
-            scratch.ey[i] = entity.getEyeY();
+            scratch.setPointWithEye(i, entity.getX(), entity.getY(), entity.getZ(), entity.getEyeY());
         }
         double cosLimit = Math.cos(Math.atan2(coneRadius, distance));
         int bestIdx = TprtNativeOps.coneBestPrioritized(
                 n,
-                scratch.px, scratch.py, scratch.pz, scratch.ey,
+                scratch,
                 startPos.x, startPos.y, startPos.z,
                 lookVec.x, lookVec.y, lookVec.z,
                 0.5D, distance, cosLimit,

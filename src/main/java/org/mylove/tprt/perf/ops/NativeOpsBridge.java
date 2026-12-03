@@ -2,6 +2,8 @@ package org.mylove.tprt.perf.ops;
 
 import org.mylove.tprt.pool.NativeLibraryLoader;
 
+import java.nio.ByteBuffer;
+
 /**
  * Low-level JNI bridge for batch compute operators bundled inside the native `tprt_pool` library
  * (Rust orchestration + statically linked C/AVX2 SIMD kernels).
@@ -87,6 +89,59 @@ public final class NativeOpsBridge {
             float[] outVals
     );
 
+    static native int nativeConeFilterDirect(
+            ByteBuffer directBuf,
+            int strideDoubles,
+            int count,
+            double tipX,
+            double tipY,
+            double tipZ,
+            double dirX,
+            double dirY,
+            double dirZ,
+            double minDist,
+            double maxDist,
+            double cosLimit
+    );
+
+    static native int nativeConeBestPrioritizedDirect(
+            ByteBuffer directBuf,
+            int strideDoubles,
+            int count,
+            double tipX,
+            double tipY,
+            double tipZ,
+            double dirX,
+            double dirY,
+            double dirZ,
+            double minDist,
+            double maxDist,
+            double cosLimit,
+            double angleWeight,
+            double distWeight
+    );
+
+    static native int nativeAimConeBestDirect(
+            ByteBuffer directBuf,
+            int strideDoubles,
+            int count,
+            double eyeX,
+            double eyeY,
+            double eyeZ,
+            double lookX,
+            double lookY,
+            double lookZ,
+            double cosAimCone,
+            double arrowX,
+            double arrowY,
+            double arrowZ,
+            double flightX,
+            double flightY,
+            double flightZ,
+            double cosFlightCone,
+            double maxTrackRange
+    );
+
     public static boolean isAvailable() {
         int state = initState;
         if (state != 0) {
@@ -120,6 +175,10 @@ public final class NativeOpsBridge {
         return capabilityFlags;
     }
 
+    public static boolean isDirectOpsAvailable() {
+        return isAvailable() && (capabilityFlags & 8) != 0;
+    }
+
     public static String describeCapabilities() {
         if (!isAvailable()) {
             return "java-only (" + NativeLibraryLoader.getStatusReason() + ")";
@@ -128,11 +187,15 @@ public final class NativeOpsBridge {
         boolean hasC = (flags & 1) != 0;
         boolean hasAvx2 = (flags & 2) != 0;
         boolean hasFma = (flags & 4) != 0;
+        boolean hasZeroCopy = (flags & 8) != 0;
+        String base;
         if (hasC) {
-            if (hasAvx2 && hasFma) return "rust+c-avx2-fma";
-            if (hasAvx2) return "rust+c-avx2";
-            return "rust+c-scalar";
+            if (hasAvx2 && hasFma) base = "rust+c-avx2-fma";
+            else if (hasAvx2) base = "rust+c-avx2";
+            else base = "rust+c-scalar";
+        } else {
+            base = "rust-scalar";
         }
-        return "rust-scalar";
+        return hasZeroCopy ? base + "+zerocopy" : base;
     }
 }

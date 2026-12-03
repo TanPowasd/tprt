@@ -1,5 +1,9 @@
 package org.mylove.tprt.perf.ops;
 
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.DoubleBuffer;
+import java.nio.IntBuffer;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -105,8 +109,8 @@ public final class TprtNativeOps {
     }
 
     /**
-     * Reusable per-thread primitive coordinate buffer so spatial filters & target selectors
-     * never allocate {@code Vec3} objects or temporary arrays per cast/tick.
+     * Reusable per-thread primitive coordinate buffer backed by both heap arrays and a packed
+     * off-heap {@link ByteBuffer} for zero-copy JNI execution on AVX2/FMA native kernels.
      */
     public static final class SpatialScratch {
         public double[] px = new double[64];
@@ -115,15 +119,55 @@ public final class TprtNativeOps {
         public double[] ey = new double[64];
         public int[] indices = new int[64];
 
+        public int stride = 64;
+        public ByteBuffer directBuffer;
+        public DoubleBuffer directDoubles;
+        public IntBuffer directIndices;
+
+        public SpatialScratch() {
+            allocateDirectViews(64);
+        }
+
+        private void allocateDirectViews(int cap) {
+            int aligned = ((Math.max(64, cap) + 7) & ~7);
+            this.stride = aligned;
+            ByteBuffer buf = ByteBuffer.allocateDirect(aligned * 36).order(ByteOrder.nativeOrder());
+            this.directBuffer = buf;
+            this.directDoubles = buf.asDoubleBuffer();
+            buf.position(aligned * 32).limit(aligned * 36);
+            this.directIndices = buf.slice().order(ByteOrder.nativeOrder()).asIntBuffer();
+            buf.clear();
+        }
+
         public void ensureCapacity(int count) {
-            if (px.length < count) {
-                int newCap = Math.max(count, px.length * 2);
+            if (px.length < count || stride < count) {
+                int newCap = Math.max(count, Math.max(px.length, stride) * 2);
                 px = new double[newCap];
                 py = new double[newCap];
                 pz = new double[newCap];
                 ey = new double[newCap];
                 indices = new int[newCap];
+                allocateDirectViews(newCap);
             }
+        }
+
+        public void setPoint(int i, double x, double y, double z) {
+            int s = stride;
+            directDoubles.put(i, x);
+            directDoubles.put(s + i, y);
+            directDoubles.put(s * 2 + i, z);
+        }
+
+        public void setPointWithEye(int i, double x, double y, double z, double eyeY) {
+            int s = stride;
+            directDoubles.put(i, x);
+            directDoubles.put(s + i, y);
+            directDoubles.put(s * 2 + i, z);
+            directDoubles.put(s * 3 + i, eyeY);
+        }
+
+        public int indexAt(int i) {
+            return directIndices.get(i);
         }
     }
 
@@ -189,6 +233,76 @@ public final class TprtNativeOps {
     }
 
     // ==================== Operator 1: Cone Entity Filter ====================
+
+    public static int coneFilterIndices(
+            int count,
+            SpatialScratch scratch,
+            double tipX, double tipY, double tipZ,
+            double dirX, double dirY, double dirZ,
+            double minDist, double maxDist, double cosLimit
+    ) {
+        if (count <= 0) return 0;
+        long t0 = System.nanoTime();
+        if (CONE_FILTER.shouldUseNative(count) && NativeOpsBridge.isDirectOpsAvailable()) {
+            int matched = NativeOpsBridge.nativeConeFilterDirect(
+                    scratch.directBuffer, scratch.stride, count,
+                    tipX, tipY, tipZ, dirX, dirY, dirZ,
+                    minDist, maxDist, cosLimit
+            );
+            CONE_FILTER.metrics().recordNative(count, System.nanoTime() - t0);
+            return matched;
+        }
+        int matched = coneFilterIndicesScratchJava(
+                count, scratch, tipX, tipY, tipZ, dirX, dirY, dirZ,
+                minDist, maxDist, cosLimit
+        );
+        CONE_FILTER.metrics().recordJava(count, System.nanoTime() - t0);
+        return matched;
+    }
+
+    public static int coneFilterIndicesNativeDirect(
+            int count,
+            SpatialScratch scratch,
+            double tipX, double tipY, double tipZ,
+            double dirX, double dirY, double dirZ,
+            double minDist, double maxDist, double cosLimit
+    ) {
+        return NativeOpsBridge.nativeConeFilterDirect(
+                scratch.directBuffer, scratch.stride, count,
+                tipX, tipY, tipZ, dirX, dirY, dirZ,
+                minDist, maxDist, cosLimit
+        );
+    }
+
+    public static int coneFilterIndicesScratchJava(
+            int count,
+            SpatialScratch scratch,
+            double tipX, double tipY, double tipZ,
+            double dirX, double dirY, double dirZ,
+            double minDist, double maxDist, double cosLimit
+    ) {
+        double minSq = minDist * minDist;
+        double maxSq = maxDist * maxDist;
+        int stride = scratch.stride;
+        DoubleBuffer d = scratch.directDoubles;
+        IntBuffer out = scratch.directIndices;
+        int matched = 0;
+        for (int i = 0; i < count; i++) {
+            double dx = d.get(i) - tipX;
+            double dy = d.get(stride + i) - tipY;
+            double dz = d.get(stride * 2 + i) - tipZ;
+            double lenSq = dx * dx + dy * dy + dz * dz;
+            if (lenSq < minSq || lenSq > maxSq) {
+                continue;
+            }
+            double len = Math.sqrt(lenSq);
+            double dot = dx * dirX + dy * dirY + dz * dirZ;
+            if (dot >= cosLimit * len) {
+                out.put(matched++, i);
+            }
+        }
+        return matched;
+    }
 
     public static int coneFilterIndices(
             int count,
@@ -263,6 +377,77 @@ public final class TprtNativeOps {
 
     public static int coneBestPrioritized(
             int count,
+            SpatialScratch scratch,
+            double tipX, double tipY, double tipZ,
+            double dirX, double dirY, double dirZ,
+            double minDist, double maxDist, double cosLimit,
+            double angleWeight, double distWeight
+    ) {
+        if (count <= 0) return -1;
+        long t0 = System.nanoTime();
+        if (CONE_BEST_PRIORITIZED.shouldUseNative(count) && NativeOpsBridge.isDirectOpsAvailable()) {
+            int best = NativeOpsBridge.nativeConeBestPrioritizedDirect(
+                    scratch.directBuffer, scratch.stride, count,
+                    tipX, tipY, tipZ, dirX, dirY, dirZ,
+                    minDist, maxDist, cosLimit, angleWeight, distWeight
+            );
+            CONE_BEST_PRIORITIZED.metrics().recordNative(count, System.nanoTime() - t0);
+            return best;
+        }
+        int best = coneBestPrioritizedScratchJava(
+                count, scratch, tipX, tipY, tipZ, dirX, dirY, dirZ,
+                minDist, maxDist, cosLimit, angleWeight, distWeight
+        );
+        CONE_BEST_PRIORITIZED.metrics().recordJava(count, System.nanoTime() - t0);
+        return best;
+    }
+
+    public static int coneBestPrioritizedScratchJava(
+            int count,
+            SpatialScratch scratch,
+            double tipX, double tipY, double tipZ,
+            double dirX, double dirY, double dirZ,
+            double minDist, double maxDist, double cosLimit,
+            double angleWeight, double distWeight
+    ) {
+        double minSq = minDist * minDist;
+        double maxSq = maxDist * maxDist;
+        int stride = scratch.stride;
+        DoubleBuffer d = scratch.directDoubles;
+        int bestIdx = -1;
+        double bestScore = Double.POSITIVE_INFINITY;
+
+        for (int i = 0; i < count; i++) {
+            double dx = d.get(i) - tipX;
+            double dy = d.get(stride + i) - tipY;
+            double dz = d.get(stride * 2 + i) - tipZ;
+            double lenSq = dx * dx + dy * dy + dz * dz;
+            if (lenSq < minSq || lenSq > maxSq) {
+                continue;
+            }
+            double len = Math.sqrt(lenSq);
+            double dotPos = dx * dirX + dy * dirY + dz * dirZ;
+            if (dotPos < cosLimit * len) {
+                continue;
+            }
+
+            double edy = d.get(stride * 3 + i) - tipY;
+            double eyeSq = dx * dx + edy * edy + dz * dz;
+            double eyeDotNorm = eyeSq > 1e-12
+                    ? clampUnit((dx * dirX + edy * dirY + dz * dirZ) / Math.sqrt(eyeSq))
+                    : 1.0D;
+
+            double score = (1.0D - eyeDotNorm) * angleWeight + (len / maxDist) * distWeight;
+            if (score < bestScore) {
+                bestScore = score;
+                bestIdx = i;
+            }
+        }
+        return bestIdx;
+    }
+
+    public static int coneBestPrioritized(
+            int count,
             double[] px, double[] py, double[] pz, double[] eyeY,
             double tipX, double tipY, double tipZ,
             double dirX, double dirY, double dirZ,
@@ -330,6 +515,95 @@ public final class TprtNativeOps {
     }
 
     // ==================== Operator 3: Dual-Cone Homing Aim Scorer ====================
+
+    public static int aimConeBest(
+            int count,
+            SpatialScratch scratch,
+            double eyeX, double eyeY, double eyeZ,
+            double lookX, double lookY, double lookZ,
+            double cosAimCone,
+            double arrowX, double arrowY, double arrowZ,
+            double flightX, double flightY, double flightZ,
+            double cosFlightCone,
+            double maxTrackRange
+    ) {
+        if (count <= 0) return -1;
+        long t0 = System.nanoTime();
+        if (AIM_CONE_BEST.shouldUseNative(count) && NativeOpsBridge.isDirectOpsAvailable()) {
+            int best = NativeOpsBridge.nativeAimConeBestDirect(
+                    scratch.directBuffer, scratch.stride, count,
+                    eyeX, eyeY, eyeZ, lookX, lookY, lookZ, cosAimCone,
+                    arrowX, arrowY, arrowZ, flightX, flightY, flightZ, cosFlightCone,
+                    maxTrackRange
+            );
+            AIM_CONE_BEST.metrics().recordNative(count, System.nanoTime() - t0);
+            return best;
+        }
+        int best = aimConeBestScratchJava(
+                count, scratch,
+                eyeX, eyeY, eyeZ, lookX, lookY, lookZ, cosAimCone,
+                arrowX, arrowY, arrowZ, flightX, flightY, flightZ, cosFlightCone,
+                maxTrackRange
+        );
+        AIM_CONE_BEST.metrics().recordJava(count, System.nanoTime() - t0);
+        return best;
+    }
+
+    public static int aimConeBestScratchJava(
+            int count,
+            SpatialScratch scratch,
+            double eyeX, double eyeY, double eyeZ,
+            double lookX, double lookY, double lookZ,
+            double cosAimCone,
+            double arrowX, double arrowY, double arrowZ,
+            double flightX, double flightY, double flightZ,
+            double cosFlightCone,
+            double maxTrackRange
+    ) {
+        double maxRangeSq = maxTrackRange * maxTrackRange;
+        int stride = scratch.stride;
+        DoubleBuffer d = scratch.directDoubles;
+        int bestIdx = -1;
+        double bestScore = Double.POSITIVE_INFINITY;
+
+        for (int i = 0; i < count; i++) {
+            double pxi = d.get(i);
+            double pyi = d.get(stride + i);
+            double pzi = d.get(stride * 2 + i);
+
+            double ex = pxi - eyeX;
+            double ey = pyi - eyeY;
+            double ez = pzi - eyeZ;
+            double eyeSq = ex * ex + ey * ey + ez * ez;
+            if (eyeSq < 1e-8D) {
+                continue;
+            }
+            double eyeDot = clampUnit((ex * lookX + ey * lookY + ez * lookZ) / Math.sqrt(eyeSq));
+            if (eyeDot < cosAimCone) {
+                continue;
+            }
+
+            double ax = pxi - arrowX;
+            double ay = pyi - arrowY;
+            double az = pzi - arrowZ;
+            double arrSq = ax * ax + ay * ay + az * az;
+            if (arrSq < 1e-8D || arrSq > maxRangeSq) {
+                continue;
+            }
+            double arrLen = Math.sqrt(arrSq);
+            double arrDot = clampUnit((ax * flightX + ay * flightY + az * flightZ) / arrLen);
+            if (arrDot < cosFlightCone) {
+                continue;
+            }
+
+            double score = Math.acos(eyeDot) * RAD_TO_DEG + arrLen * 0.25D;
+            if (score < bestScore) {
+                bestScore = score;
+                bestIdx = i;
+            }
+        }
+        return bestIdx;
+    }
 
     public static int aimConeBest(
             int count,

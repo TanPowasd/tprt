@@ -303,13 +303,11 @@ public class Soul_puncture extends Arrowmodifier {
         TprtNativeOps.SpatialScratch scratch = TprtNativeOps.scratch(n);
         for (int i = 0; i < n; i++) {
             LivingEntity candidate = candidates.get(i);
-            scratch.px[i] = candidate.getX();
-            scratch.py[i] = candidate.getY() + candidate.getBbHeight() * 0.5D;
-            scratch.pz[i] = candidate.getZ();
+            scratch.setPoint(i, candidate.getX(), candidate.getY() + candidate.getBbHeight() * 0.5D, candidate.getZ());
         }
         int bestIdx = TprtNativeOps.aimConeBest(
                 n,
-                scratch.px, scratch.py, scratch.pz,
+                scratch,
                 eye.x, eye.y, eye.z,
                 look.x, look.y, look.z,
                 Math.cos(Math.toRadians(AIM_CONE)),

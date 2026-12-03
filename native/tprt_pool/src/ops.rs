@@ -2,8 +2,9 @@ use std::cell::RefCell;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use crate::jni_sys::{
-    jclass, jdouble, jdoubleArray, jfloat, jfloatArray, jint, jintArray,
-    read_double_array_into, read_float_array_into, write_float_array, write_int_array, JNIEnv,
+    direct_buffer_ptr_and_len, jclass, jdouble, jdoubleArray, jfloat, jfloatArray, jint, jintArray,
+    jobject, read_double_array_into, read_float_array_into, write_float_array, write_int_array,
+    JNIEnv,
 };
 
 pub const OPS_ABI_VERSION: i32 = 1;
@@ -96,11 +97,11 @@ thread_local! {
 pub fn capability_flags() -> i32 {
     #[cfg(tprt_c_ops)]
     {
-        unsafe { c_ffi::tprt_c_ops_capability_flags() }
+        unsafe { c_ffi::tprt_c_ops_capability_flags() | 8 }
     }
     #[cfg(not(tprt_c_ops))]
     {
-        0
+        8
     }
 }
 
@@ -595,6 +596,179 @@ pub unsafe extern "system" fn Java_org_mylove_tprt_perf_ops_NativeOpsBridge_nati
             write_float_array(env, out_vals, &out_f32[..actual]);
         });
     }));
+}
+
+unsafe fn slice_direct_soas<'a>(
+    env: *mut JNIEnv,
+    direct_buf: jobject,
+    stride: usize,
+    count: usize,
+) -> Option<(&'a [f64], &'a [f64], &'a [f64], &'a [f64], &'a mut [i32])> {
+    if count == 0 || stride < count {
+        return None;
+    }
+    let required_bytes = stride.checked_mul(36)?;
+    let (base, cap_bytes) = direct_buffer_ptr_and_len(env, direct_buf)?;
+    if cap_bytes < required_bytes || (base as usize) % 8 != 0 {
+        return None;
+    }
+    let f64_base = base as *const f64;
+    let px = std::slice::from_raw_parts(f64_base, count);
+    let py = std::slice::from_raw_parts(f64_base.add(stride), count);
+    let pz = std::slice::from_raw_parts(f64_base.add(stride * 2), count);
+    let ey = std::slice::from_raw_parts(f64_base.add(stride * 3), count);
+    let out = std::slice::from_raw_parts_mut(base.add(stride * 32) as *mut i32, count);
+    Some((px, py, pz, ey, out))
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_org_mylove_tprt_perf_ops_NativeOpsBridge_nativeConeFilterDirect(
+    env: *mut JNIEnv,
+    _cls: jclass,
+    direct_buf: jobject,
+    stride_doubles: jint,
+    count: jint,
+    tip_x: jdouble,
+    tip_y: jdouble,
+    tip_z: jdouble,
+    dir_x: jdouble,
+    dir_y: jdouble,
+    dir_z: jdouble,
+    min_dist: jdouble,
+    max_dist: jdouble,
+    cos_limit: jdouble,
+) -> jint {
+    let n = count.max(0) as usize;
+    let stride = stride_doubles.max(0) as usize;
+    if n == 0 {
+        return 0;
+    }
+    catch_unwind(AssertUnwindSafe(|| {
+        let Some((px, py, pz, _ey, out)) = slice_direct_soas(env, direct_buf, stride, n) else {
+            return 0;
+        };
+        #[cfg(tprt_c_ops)]
+        {
+            c_ffi::tprt_c_cone_filter_indices(
+                n as i32,
+                px.as_ptr(),
+                py.as_ptr(),
+                pz.as_ptr(),
+                tip_x,
+                tip_y,
+                tip_z,
+                dir_x,
+                dir_y,
+                dir_z,
+                min_dist,
+                max_dist,
+                cos_limit,
+                out.as_mut_ptr(),
+            )
+            .max(0)
+        }
+        #[cfg(not(tprt_c_ops))]
+        {
+            let min_sq = min_dist * min_dist;
+            let max_sq = max_dist * max_dist;
+            let mut m = 0usize;
+            for i in 0..n {
+                let dx = px[i] - tip_x;
+                let dy = py[i] - tip_y;
+                let dz = pz[i] - tip_z;
+                let len_sq = dx * dx + dy * dy + dz * dz;
+                if len_sq < min_sq || len_sq > max_sq {
+                    continue;
+                }
+                let len = len_sq.sqrt();
+                let dot = dx * dir_x + dy * dir_y + dz * dir_z;
+                if dot >= cos_limit * len {
+                    out[m] = i as i32;
+                    m += 1;
+                }
+            }
+            m as jint
+        }
+    }))
+    .unwrap_or(0)
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_org_mylove_tprt_perf_ops_NativeOpsBridge_nativeConeBestPrioritizedDirect(
+    env: *mut JNIEnv,
+    _cls: jclass,
+    direct_buf: jobject,
+    stride_doubles: jint,
+    count: jint,
+    tip_x: jdouble,
+    tip_y: jdouble,
+    tip_z: jdouble,
+    dir_x: jdouble,
+    dir_y: jdouble,
+    dir_z: jdouble,
+    min_dist: jdouble,
+    max_dist: jdouble,
+    cos_limit: jdouble,
+    angle_weight: jdouble,
+    dist_weight: jdouble,
+) -> jint {
+    let n = count.max(0) as usize;
+    let stride = stride_doubles.max(0) as usize;
+    if n == 0 {
+        return -1;
+    }
+    catch_unwind(AssertUnwindSafe(|| {
+        let Some((px, py, pz, ey, _out)) = slice_direct_soas(env, direct_buf, stride, n) else {
+            return -1;
+        };
+        cone_best_prioritized(
+            px, py, pz, ey, tip_x, tip_y, tip_z, dir_x, dir_y, dir_z,
+            min_dist, max_dist, cos_limit, angle_weight, dist_weight,
+        )
+    }))
+    .unwrap_or(-1)
+}
+
+#[no_mangle]
+pub unsafe extern "system" fn Java_org_mylove_tprt_perf_ops_NativeOpsBridge_nativeAimConeBestDirect(
+    env: *mut JNIEnv,
+    _cls: jclass,
+    direct_buf: jobject,
+    stride_doubles: jint,
+    count: jint,
+    eye_x: jdouble,
+    eye_y: jdouble,
+    eye_z: jdouble,
+    look_x: jdouble,
+    look_y: jdouble,
+    look_z: jdouble,
+    cos_aim_cone: jdouble,
+    arrow_x: jdouble,
+    arrow_y: jdouble,
+    arrow_z: jdouble,
+    flight_x: jdouble,
+    flight_y: jdouble,
+    flight_z: jdouble,
+    cos_flight_cone: jdouble,
+    max_track_range: jdouble,
+) -> jint {
+    let n = count.max(0) as usize;
+    let stride = stride_doubles.max(0) as usize;
+    if n == 0 {
+        return -1;
+    }
+    catch_unwind(AssertUnwindSafe(|| {
+        let Some((px, my, pz, _ey, _out)) = slice_direct_soas(env, direct_buf, stride, n) else {
+            return -1;
+        };
+        aim_cone_best(
+            px, my, pz,
+            eye_x, eye_y, eye_z, look_x, look_y, look_z, cos_aim_cone,
+            arrow_x, arrow_y, arrow_z, flight_x, flight_y, flight_z, cos_flight_cone,
+            max_track_range,
+        )
+    }))
+    .unwrap_or(-1)
 }
 
 #[cfg(test)]
