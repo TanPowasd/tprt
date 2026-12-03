@@ -13,12 +13,7 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.compat.IronsSpellBooks.IssCompat;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -28,6 +23,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 源质蓄能 (武器): 近战命中叠层, 满层引爆并回响下一次施法。
  *
@@ -38,7 +34,12 @@ import java.util.UUID;
  * 引爆伤害 = 最终近战伤害 × 层数 × 40% × min(√法术强度, 2)
  * 回响     = 下一次施法等级 +50%
  */
-public class Source_charge extends NoLevelsModifier implements MeleeDamageModifierHook, MeleeHitModifierHook {
+public class Source_charge extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ModifierId ID = new ModifierId("tprt", "source_charge");
     public static final int MAX_CHARGE = 5;
@@ -62,14 +63,7 @@ public class Source_charge extends NoLevelsModifier implements MeleeDamageModifi
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDamageEvent.class, Source_charge::onLivingDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.MELEE_HIT);
-    }
-
     /** 满层时登记引爆 (不改伤害, 也不在这里叠层) */
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context,
                                 float baseDamage, float damage) {
         Player player = context.getPlayerAttacker();
@@ -90,7 +84,6 @@ public class Source_charge extends NoLevelsModifier implements MeleeDamageModifi
     }
 
     /** 命中后叠一层; 触发引爆的那一次不叠 */
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         Player player = context.getPlayerAttacker();
         if (player == null || player.level().isClientSide) {

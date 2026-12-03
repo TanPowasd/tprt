@@ -15,17 +15,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 /** Registered, including its projectile bridge, only by the Cataclysm integration. */
-public class AmethystProtectionModifier extends NoLevelsModifier
-        implements InventoryTickModifierHook, MeleeDamageModifierHook {
+public class AmethystProtectionModifier extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final slimeknights.tconstruct.library.modifiers.ModifierId ID =
             new slimeknights.tconstruct.library.modifiers.ModifierId(Tprt.MODID, "amethyst_protection");
     private static final ResourceLocation BLESSING =
@@ -35,12 +34,6 @@ public class AmethystProtectionModifier extends NoLevelsModifier
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(AmethystProtectionModifier::onProjectileDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        builder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.MELEE_DAMAGE);
-    }
-
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level,
                                 LivingEntity holder, int slot, boolean selected,
                                 boolean isEquipped, ItemStack stack) {
@@ -71,7 +64,6 @@ public class AmethystProtectionModifier extends NoLevelsModifier
         }
     }
 
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier,
                                 ToolAttackContext context, float baseDamage, float damage) {
         return isProtectedTarget(context.getLivingTarget()) ? damage * 1.25F : damage;

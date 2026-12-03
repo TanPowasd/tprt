@@ -8,13 +8,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -25,6 +18,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 机械之星 (攻击): 护甲值增伤 + 红石充能 + 三头打击。
  *
@@ -35,8 +29,12 @@ import java.util.UUID;
  * 协同攻击通过 ToolAttackUtil 发起, 会再次触发 afterMeleeHit,
  * 因此必须用 COORDINATING 标记阻断递归。
  */
-public class mechanical_star_att extends NoLevelsModifier
-        implements MeleeDamageModifierHook, MeleeHitModifierHook, InventoryTickModifierHook, TooltipModifierHook {
+public class mechanical_star_att extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 充能 (红石) */
     public static final ResourceLocation MECH_CHARGE = ResourceLocation.fromNamespaceAndPath("tprt", "mech_charge");
@@ -60,15 +58,7 @@ public class mechanical_star_att extends NoLevelsModifier
     /** 协同攻击进行中: 阻断递归触发 */
     private static boolean COORDINATING = false;
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.MELEE_HIT,
-                ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOLTIP);
-    }
-
     /** 护甲值 + 韧性增伤 */
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         LivingEntity entity = context.getLivingTarget();
         LivingEntity attacker = context.getAttacker();
@@ -82,7 +72,6 @@ public class mechanical_star_att extends NoLevelsModifier
     }
 
     /** 三头打击: 记录目标, 攻击已记录目标时其它记录目标同步受伤 */
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         // 协同攻击内部不再记录/协同, 避免无限递归
         if (COORDINATING) {
@@ -165,7 +154,6 @@ public class mechanical_star_att extends NoLevelsModifier
     }
 
     /** 每 0.5 秒用 4 个红石补充 10 点充能, 并给记录目标挂黑烟 */
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level, LivingEntity entity,
                                 int itemSlot, boolean isSelected, boolean isCorrectSlot, net.minecraft.world.item.ItemStack stack) {
         if (level.isClientSide || !(entity instanceof Player player)) {
@@ -232,7 +220,6 @@ public class mechanical_star_att extends NoLevelsModifier
     }
 
     /** tooltip: 当前充能 + 已锁定目标数 */
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @javax.annotation.Nullable Player player,
                            List<net.minecraft.network.chat.Component> list, slimeknights.mantle.client.TooltipKey tooltipKey,
                            net.minecraft.world.item.TooltipFlag tooltipFlag) {

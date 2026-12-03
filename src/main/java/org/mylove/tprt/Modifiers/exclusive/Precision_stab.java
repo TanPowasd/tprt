@@ -11,10 +11,6 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -22,6 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 精准刺击: 使用对应工具造成伤害时, 伤害至少为玩家攻击力的 50%, 且这个下限作用在**最终伤害**上。
  * <p>
@@ -34,7 +31,12 @@ import java.util.UUID;
  * </ol>
  * 两步都只认"对应工具 (配方限定的 sakuratinker:swift_sword) 打出的那次近战命中"。
  */
-public class Precision_stab extends NoLevelsModifier implements MeleeDamageModifierHook {
+public class Precision_stab extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 伤害下限: 玩家攻击力的 50% */
     public static final float MIN_DAMAGE_RATIO = 0.1F;
@@ -52,12 +54,6 @@ public class Precision_stab extends NoLevelsModifier implements MeleeDamageModif
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, LivingDamageEvent.class, Precision_stab::onLivingDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE);
-    }
-
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         // 只会在对应工具上生效 (别人用命令/数据包硬加这个词条也不会有效果)
         if (!isCorrespondingTool(context)) {

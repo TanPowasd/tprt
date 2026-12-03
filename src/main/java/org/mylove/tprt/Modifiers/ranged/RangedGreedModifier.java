@@ -14,10 +14,6 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
@@ -27,8 +23,14 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /** Independent player state; register this modifier as ranged_greed. Non-arrows are unsupported. */
-public class RangedGreedModifier extends NoLevelsModifier implements ProjectileLaunchModifierHook {
+public class RangedGreedModifier extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final String STATE = "tprt:ranged_greed", PAYLOAD = "tprt:ranged_greed_shot";
     private static final int MAX_SHOTS = 256;
     private static final long SHOT_LIFETIME = 12000; // ten minutes; older arrows fail closed
@@ -52,13 +54,7 @@ public class RangedGreedModifier extends NoLevelsModifier implements ProjectileL
                 RangedGreedModifier::afterDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        builder.addHook(this, ModifierHooks.PROJECTILE_LAUNCH);
-    }
-
     /** TC bow/crossbow iterate sides BEFORE the primary (index count/2), with one shared ammo object. */
-    @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    ItemStack ammo, Projectile projectile, AbstractArrow arrow,
                                    ModDataNBT data, boolean primary) {
@@ -86,7 +82,6 @@ public class RangedGreedModifier extends NoLevelsModifier implements ProjectileL
     }
 
     /** Legacy false-only helpers have no group boundary. Only inherited payloads are safe there. */
-    @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    Projectile projectile, AbstractArrow arrow, ModDataNBT data, boolean primary) {
         if (shooter.level().isClientSide || !(shooter instanceof Player)

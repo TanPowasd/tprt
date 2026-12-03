@@ -23,12 +23,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.jetbrains.annotations.Nullable;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.entity.ProjectileWithPower;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
@@ -38,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 虚空散射 (void_scatter)
  * <p>
@@ -55,7 +52,7 @@ import java.util.UUID;
  * <b>唯一的差别</b>: 灾变里碎片伤害是写死的 1.5, 这里改成 <b>箭矢伤害的 25%</b>
  * (箭矢伤害用匠魂自己的 {@link ProjectileWithPower#getDamage(Projectile)}, 它等价于原版箭矢伤害公式)。
  */
-public class Void_Scatter extends Modifier implements ProjectileHitModifierHook {
+public class Void_Scatter extends TprtAllInOneModifier {
 
     /* ===================== 数值 ===================== */
 
@@ -84,17 +81,10 @@ public class Void_Scatter extends Modifier implements ProjectileHitModifierHook 
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, LivingDamageEvent.class, Void_Scatter::onLivingDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT);
-    }
-
     /* ============================================================
      *  命中: 碎裂
      * ============================================================ */
 
-    @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target, boolean notBlocked) {
         // 与灾变本体一致: 命中生物时用 UP 作为碎裂朝向
         shatter(projectile, attacker, hit.getLocation(), Direction.UP, target);
@@ -102,7 +92,6 @@ public class Void_Scatter extends Modifier implements ProjectileHitModifierHook 
         return false;
     }
 
-    @Override
     public boolean onProjectileHitsBlock(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, BlockHitResult hit, @Nullable LivingEntity owner) {
         // 与灾变本体一致: 命中方块时按命中面的法线确定碎裂朝向
         shatter(projectile, owner, hit.getLocation(), hit.getDirection(), null);

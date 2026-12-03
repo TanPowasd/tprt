@@ -10,17 +10,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class lingering_infusion extends NoLevelsModifier implements OnAttackedModifierHook {
-
-    public void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.ON_ATTACKED);
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class lingering_infusion extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
     }
 
     public static MobEffect getEffect(){

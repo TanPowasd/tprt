@@ -12,27 +12,17 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Tprt;
 import slimeknights.mantle.client.TooltipKey;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
 import java.util.List;
 
-public class Void_Power extends Modifier implements TooltipModifierHook, InventoryTickModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Void_Power extends TprtAllInOneModifier {
 
     public static final ResourceLocation Void_Power = Tprt.getResource("void_power");
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP,ModifierHooks.INVENTORY_TICK);
-    }
-
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> list, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         if (player != null) {
             ModDataNBT tooldata = tool.getPersistentData();
@@ -40,7 +30,6 @@ public class Void_Power extends Modifier implements TooltipModifierHook, Invento
         }
     }
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level, LivingEntity livingEntity, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack itemStack) {
         if (level.isClientSide || !(livingEntity instanceof Player player)) return;
         int X = modifier.getLevel();

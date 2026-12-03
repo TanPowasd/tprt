@@ -19,27 +19,22 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
 import java.util.Optional;
 
 
-public class Meat_Shredder extends NoLevelsModifier implements GeneralInteractionModifierHook, InventoryTickModifierHook {
-
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Meat_Shredder extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+
     public @NotNull InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && modifier.intEffectiveLevel() > 0) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
@@ -48,17 +43,14 @@ public class Meat_Shredder extends NoLevelsModifier implements GeneralInteractio
         return InteractionResult.PASS;
     }
 
-    @Override
     public @NotNull UseAnim getUseAction(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return UseAnim.BOW;
     }
 
-    @Override
     public int getUseDuration(IToolStackView tool, ModifierEntry modifier) {
         return 72000;
     }
 
-    @Override
     public void onInventoryTick(IToolStackView iToolStackView, ModifierEntry modifier, Level world, LivingEntity living, int in, boolean boo, boolean bo1, ItemStack stack) {
         if (!world.isClientSide&&living.isUsingItem()&&living.getUseItem()==stack){
             double range = 2.5D;
@@ -100,7 +92,6 @@ public class Meat_Shredder extends NoLevelsModifier implements GeneralInteractio
         }
     }
 
-    @Override
     public void onStoppedUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
         if (entity instanceof Player player) {
             Level world = player.level();
@@ -109,7 +100,6 @@ public class Meat_Shredder extends NoLevelsModifier implements GeneralInteractio
         }
     }
 
-    @Override
     public void onUsingTick(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft){
         if (entity instanceof Player player) {
             Level world = player.level();

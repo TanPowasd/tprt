@@ -16,7 +16,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.compat.IronsSpellBooks.IssCompat;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,11 +23,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 奥法回响 (法术书布): 施法记录最近 3 条法术 (含施法时瞄准的目标) 并叠加源质蓄能;
  * 满 5 层时消耗全部层数, 每条记录生成一个独立施法者重放。
  */
-public class Arcane_echo extends NoLevelsModifier {
+public class Arcane_echo extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ModifierId ID = new ModifierId("tprt", "arcane_echo");
     public static final int MAX_RECORDS = 3;

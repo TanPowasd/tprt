@@ -11,18 +11,22 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.modules.armor.ArmorWalkRadiusModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 
-public class flourishing extends NoLevelsModifier implements ArmorWalkRadiusModule<Void> {
+public class flourishing extends TprtAllInOneModifier implements ArmorWalkRadiusModule<Void> {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
+    public boolean isNoLevels() {
+        return true;
+    }
+
+    @Override
+    protected void registerFallbackHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addModule(this);
     }
 

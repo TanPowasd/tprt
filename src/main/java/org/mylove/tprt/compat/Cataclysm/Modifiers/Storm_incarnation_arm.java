@@ -11,12 +11,12 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.registries.ModBuffRegistry;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 风暴化身 (护甲):
  * 1) 最终伤害减免: 受到的最终伤害 -2 (在水/雨中 -3) —— 走 LivingDamageEvent, 也就是最后结算那一步;
@@ -25,7 +25,12 @@ import java.util.UUID;
  *    所以那一下既没有伤害, 也不会占用无敌帧、不产生击退;
  *    触发冷却 5 秒; 剩余次数用一个隐形效果同步给客户端, 在生命值 UI 上方提示。
  */
-public class Storm_incarnation_arm extends NoLevelsModifier {
+public class Storm_incarnation_arm extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 最终伤害减免: 平时 2 点 */
     public static final float FINAL_DAMAGE_REDUCTION = 2.0F;

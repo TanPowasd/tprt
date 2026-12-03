@@ -13,11 +13,9 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.SlotInChargeModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
@@ -37,7 +35,7 @@ import java.util.UUID;
  * 获得 3 秒速度提升与击退免疫 (喷射脱离), 并进入 10 秒冷却。
  * 5 秒未受伤则护盾自然衰减。
  */
-public class mechanical_star_arm extends NoLevelsModifier implements OnAttackedModifierHook {
+public class mechanical_star_arm extends TprtAllInOneModifier {
 
     public static final ModifierId ID = new ModifierId("tprt", "mechanical_star_arm");
     public static final TinkerDataCapability.TinkerDataKey<SlotInChargeModule.SlotInCharge> SLOT_IN_CHARGE = TinkerDataCapability.TinkerDataKey.of(ID);
@@ -69,13 +67,15 @@ public class mechanical_star_arm extends NoLevelsModifier implements OnAttackedM
     }
 
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.ON_ATTACKED);
-        hookBuilder.addModule(new SlotInChargeModule(SLOT_IN_CHARGE));
+    public boolean isNoLevels() {
+        return true;
     }
 
     @Override
+    protected void registerFallbackHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addModule(new SlotInChargeModule(SLOT_IN_CHARGE));
+    }
+
     public void onAttacked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context,
                            EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         if (!SlotInChargeModule.isInCharge(context.getTinkerData(), SLOT_IN_CHARGE, slotType)) {

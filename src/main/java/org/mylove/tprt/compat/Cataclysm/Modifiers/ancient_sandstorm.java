@@ -14,10 +14,6 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.Tprt;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -25,6 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 远古沙暴 (ancient_sandstorm)
  * <p>
@@ -37,7 +34,12 @@ import java.util.UUID;
  * 只对我们召唤出来的那两道沙暴 (按实体 UUID 记录, 召唤时快照玩家攻击力), 把最终伤害改写成
  * 玩家攻击力 × 75%。其余来源的沙暴 (例如 Boss 自己放的) 不受影响。
  */
-public class ancient_sandstorm extends NoLevelsModifier implements MeleeHitModifierHook {
+public class ancient_sandstorm extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /* ===================== 数值 ===================== */
 
@@ -68,13 +70,6 @@ public class ancient_sandstorm extends NoLevelsModifier implements MeleeHitModif
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, LivingDamageEvent.class, ancient_sandstorm::onLivingDamage);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT);
-    }
-
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity attacker = context.getAttacker();
         Level level = context.getLevel();

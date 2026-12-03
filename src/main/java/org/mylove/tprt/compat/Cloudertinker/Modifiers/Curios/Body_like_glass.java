@@ -8,7 +8,7 @@ import org.mylove.tprt.common.modifier.modifierModule.CuriosModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class Body_like_glass extends CuriosModifier{
+public class Body_like_glass extends CuriosModifier {
 
     public Body_like_glass(){}
 

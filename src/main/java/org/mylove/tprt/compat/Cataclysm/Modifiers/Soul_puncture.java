@@ -14,9 +14,6 @@ import net.minecraft.world.phys.Vec3;
 import org.mylove.tprt.hooks.Arrowmodifier;
 import org.mylove.tprt.perf.ops.TprtNativeOps;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
@@ -51,7 +48,7 @@ import java.util.UUID;
  * 不会转过头, 而且速度大小保持不变 (伤害与普通箭一致)。箭模型的朝向由原版 {@code AbstractArrow#tick}
  * 按速度重算并做 20% 插值, 所以即使某一 tick 转角较大, 视觉上仍是平滑弧线而不是折线急转。
  */
-public class Soul_puncture extends Arrowmodifier implements InventoryTickModifierHook {
+public class Soul_puncture extends Arrowmodifier {
 
     /* ===================== 原有数值 ===================== */
 
@@ -109,12 +106,6 @@ public class Soul_puncture extends Arrowmodifier implements InventoryTickModifie
     @Override
     public boolean havenolevel() {
         return true;
-    }
-
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
     }
 
     /* ============================================================
@@ -185,7 +176,6 @@ public class Soul_puncture extends Arrowmodifier implements InventoryTickModifie
      *  飞行: 每个游戏刻做一次弹道修正
      * ============================================================ */
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         tickTracked(world, holder);
     }

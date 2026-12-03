@@ -24,17 +24,13 @@ import org.mylove.tprt.Tprt;
 import org.slf4j.Logger;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.build.ModifierRemovalHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 附魔 (enchanting)
  * <p>
@@ -59,7 +55,12 @@ import java.util.Map;
  * </pre>
  * 配方的 {@code result.value} 写这个文件的名字(可以是 {@code fire}, 也可以是 {@code 命名空间:名字})。
  */
-public class enchanting extends NoLevelsModifier implements MeleeHitModifierHook, ModifierRemovalHook {
+public class enchanting extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 流派定义所在的数据包目录 */
     public static final String DIRECTORY = "enchanting_schools";
@@ -81,14 +82,7 @@ public class enchanting extends NoLevelsModifier implements MeleeHitModifierHook
         event.addListener(new SettingReloadListener());
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.REMOVE);
-    }
-
     /** 词条被洗掉时顺手清掉流派标记 (和匠魂 swappable 模块的做法一致) */
-    @Override
     public Component onRemoved(IToolStackView tool, Modifier modifier) {
         tool.getPersistentData().remove(modifier.getId());
         return null;
@@ -98,7 +92,6 @@ public class enchanting extends NoLevelsModifier implements MeleeHitModifierHook
      *  效果: 在攻击伤害之前追加一次对应流派的法术伤害
      * ============================================================ */
 
-    @Override
     public float beforeMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damage, float baseKnockback, float knockback) {
         LivingEntity attacker = context.getAttacker();
         LivingEntity target = context.getLivingTarget();

@@ -11,28 +11,23 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.SingleLevelModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
 
 /// 无限"下坠"
-public class infinite_dropping extends SingleLevelModifier implements MeleeHitModifierHook, TooltipModifierHook {
+public class infinite_dropping extends TprtAllInOneModifier {
     public static final RandomSource random = RandomSource.create();
 
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.TOOLTIP);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         Player attacker = context.getPlayerAttacker();
         LivingEntity target = context.getLivingTarget();
@@ -55,7 +50,6 @@ public class infinite_dropping extends SingleLevelModifier implements MeleeHitMo
         }
     }
 
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey key, TooltipFlag tooltipFlag) {
         if (player != null && key == TooltipKey.SHIFT) {
             tooltip.add(applyStyle(Component.literal("屎!?")));

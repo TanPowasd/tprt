@@ -12,12 +12,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.compat.IronsSpellBooks.IssCompat;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -27,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 魔力涌动 (护甲特性, 与魔源裹身并存)。
  *
@@ -36,7 +32,12 @@ import java.util.UUID;
  *   差额按 50 法力 = 1 点由法力支付 (最低 1 点, 法力最多扣到 0),
  *   扣法力与清层在 onAttacked 里完成, 2 秒冷却
  */
-public class Mana_surge extends NoLevelsModifier implements ModifyDamageModifierHook, OnAttackedModifierHook {
+public class Mana_surge extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ModifierId ID = new ModifierId("tprt", "mana_surge");
     public static final float REDUCTION_PER_LAYER = 0.05F;
@@ -57,14 +58,7 @@ public class Mana_surge extends NoLevelsModifier implements ModifyDamageModifier
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.PlayerTickEvent.class, Mana_surge::onPlayerTick);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.ON_ATTACKED);
-    }
-
     /** 减伤: 每层 5%; 满层高伤时压到原伤害的 25% */
-    @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context,
                                    EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         if (!(context.getEntity() instanceof Player player) || player.level().isClientSide) {
@@ -91,7 +85,6 @@ public class Mana_surge extends NoLevelsModifier implements ModifyDamageModifier
     }
 
     /** 受击副作用: 叠层、满层提示、扣法力、清层、进冷却 */
-    @Override
     public void onAttacked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context,
                            EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         if (!(context.getEntity() instanceof Player player) || player.level().isClientSide) {

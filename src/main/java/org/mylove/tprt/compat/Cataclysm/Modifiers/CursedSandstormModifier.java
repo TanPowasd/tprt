@@ -4,23 +4,19 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /** A replacement request only; the shared join handler resolves sandstorm over phantom after all launch hooks. */
-public class CursedSandstormModifier extends NoLevelsModifier implements ProjectileLaunchModifierHook {
-    public static final String REPLACE = "tprt:replace_with_cursed_sandstorm";
-
+public class CursedSandstormModifier extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        builder.addHook(this, ModifierHooks.PROJECTILE_LAUNCH);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+    public static final String REPLACE = "tprt:replace_with_cursed_sandstorm";
+
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    Projectile projectile, AbstractArrow arrow, ModDataNBT data, boolean primary) {
         if (arrow != null && !arrow.level().isClientSide) {

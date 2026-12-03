@@ -11,9 +11,9 @@ import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.tconstruct.common.TinkerTags;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 海之珠泪: 举盾后 0.2 秒内成功格挡攻击 (完美格挡) 时,
  * 击退攻击者约 2 格, 分别给予目标 10 秒缓慢 III、自身 10 秒力量 III,
@@ -22,7 +22,12 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  * 触发条件与匠魂自己的格挡处理一致: Forge 的 {@link ShieldBlockEvent}
  * + 正在使用的物品是本词条所在的工具 (匠魂工具才有的格挡)。
  */
-public class tears_of_the_pearl_of_the_sea extends NoLevelsModifier {
+public class tears_of_the_pearl_of_the_sea extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 完美格挡窗口: 0.2 秒 = 4 tick */
     public static final int PERFECT_BLOCK_TICKS = 4;

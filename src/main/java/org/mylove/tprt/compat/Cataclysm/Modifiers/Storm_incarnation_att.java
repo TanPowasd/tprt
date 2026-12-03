@@ -18,11 +18,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -30,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 风暴化身 (攻击):
  * 前半段 —— 命中伤害提升 (目标在水/雨中 1.8 倍, 否则 1.35 倍);
@@ -38,7 +34,12 @@ import java.util.UUID;
  *            落雷与静电场的伤害均为玩家攻击力的 50%, caster/owner 都传玩家, 所以伤害来源是玩家;
  *            雷暴带 10 秒内置冷却。
  */
-public class Storm_incarnation_att extends NoLevelsModifier implements MeleeDamageModifierHook, MeleeHitModifierHook {
+public class Storm_incarnation_att extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 目标潮湿需要达到 5 级 (amplifier 4) */
     public static final int REQUIRED_WET_AMPLIFIER = 4;
@@ -70,12 +71,6 @@ public class Storm_incarnation_att extends NoLevelsModifier implements MeleeDama
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.LevelTickEvent.class, Storm_incarnation_att::onLevelTick);
     }
 
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.MELEE_HIT);
-    }
-
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         LivingEntity entity = context.getLivingTarget();
         LivingEntity attacker = context.getPlayerAttacker();
@@ -89,7 +84,6 @@ public class Storm_incarnation_att extends NoLevelsModifier implements MeleeDama
         return damage;
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull ToolAttackContext context, float damageDealt) {
         Player attacker = context.getPlayerAttacker();
         LivingEntity target = context.getLivingTarget();

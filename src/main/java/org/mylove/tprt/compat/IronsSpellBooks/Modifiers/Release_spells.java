@@ -16,20 +16,18 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.definition.module.ToolHooks;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class Release_spells extends NoLevelsModifier implements GeneralInteractionModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Release_spells extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        builder.addHook(this, ModifierHooks.GENERAL_INTERACT);
+    public boolean isNoLevels() {
+        return true;
     }
-    @Override
+
     public @NotNull InteractionResult onToolUse(IToolStackView iToolStackView, ModifierEntry modifierEntry, Player player, InteractionHand interactionHand, InteractionSource interactionSource) {
         if (!iToolStackView.getHook(ToolHooks.INTERACTION).canInteract(iToolStackView, modifierEntry.getId(), interactionSource)) return InteractionResult.FAIL;
         ItemStack itemStack = player.getItemInHand(interactionHand);
@@ -57,17 +55,14 @@ public class Release_spells extends NoLevelsModifier implements GeneralInteracti
         }
     }
 
-    @Override
     public int getUseDuration(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return 7200;
     }
 
-    @Override
     public @NotNull UseAnim getUseAction(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return UseAnim.BOW;
     }
 
-    @Override
     public void onStoppedUsing(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull LivingEntity entity, int timeLeft) {
         GeneralInteractionModifierHook.finishUsing(tool);
         ItemStack itemStack = entity.getUseItem();

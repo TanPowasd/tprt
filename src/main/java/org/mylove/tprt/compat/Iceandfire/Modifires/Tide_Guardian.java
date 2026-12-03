@@ -9,21 +9,12 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.FakePlayer;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class Tide_Guardian extends Modifier implements InventoryTickModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Tide_Guardian extends TprtAllInOneModifier {
 
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
-    }
-
-    @Override
     public void onInventoryTick(IToolStackView iToolStackView, ModifierEntry modifier, Level world, LivingEntity entity, int in, boolean boo, boolean bo1, ItemStack itemStack) {
         if (!world.isClientSide() && entity instanceof ServerPlayer player&&player.tickCount %20 ==0 && !(entity instanceof FakePlayer)) {
             int X = ModifierLEVEL.getTotalArmorModifierlevel(entity,ModifierIds.Tide_Guardian);

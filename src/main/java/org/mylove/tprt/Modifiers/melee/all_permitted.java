@@ -29,23 +29,13 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Tprt;
-import org.mylove.tprt.hooks.KillingHook;
 import org.mylove.tprt.hooks.TprtHooks;
 import org.mylove.tprt.registries.ModDamageSource;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IModDataView;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -60,6 +50,7 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   万般皆允，百无禁忌 (all_permitted)
@@ -95,9 +86,12 @@ import java.util.function.BiConsumer;
   数值均为顶部常量, 可自由调整
   ============================================================
  */
-public class all_permitted extends NoLevelsModifier implements
-        KillingHook, TooltipModifierHook, GeneralInteractionModifierHook, InventoryTickModifierHook,
-        MeleeHitModifierHook, MeleeDamageModifierHook, AttributesModifierHook {
+public class all_permitted extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     // ===== 禁忌值 =====
     public static final float FORBIDDEN_MAX = 100.0f;       // 禁忌值上限 (虚形态蓄满自动超载)
@@ -172,17 +166,9 @@ public class all_permitted extends NoLevelsModifier implements
         return 500;
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, TprtHooks.KILLING_HOOK, ModifierHooks.TOOLTIP, ModifierHooks.GENERAL_INTERACT,
-                ModifierHooks.INVENTORY_TICK, ModifierHooks.MELEE_HIT, ModifierHooks.MELEE_DAMAGE, ModifierHooks.ATTRIBUTES);
-    }
-
     // ============================================================
     //  伤害阶段: 罪业惩罚 + 贪刀惩罚 (护甲减免前)
     // ============================================================
-    @Override
     public float getMeleeDamage(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                 @NotNull ToolAttackContext context, float baseDamage, float damage) {
         if (!canModified(tool)) return damage;
@@ -204,7 +190,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  命中前: 捕获护甲前近战伤害 + 允形态无视无敌帧
     // ============================================================
-    @Override
     public float beforeMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                 @NotNull ToolAttackContext context, float damage, float baseKnockback, float knockback) {
         if (!canModified(tool)) return knockback;
@@ -219,7 +204,6 @@ public class all_permitted extends NoLevelsModifier implements
         return knockback;
     }
 
-    @Override
     public void failedMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                @NotNull ToolAttackContext context, float damageNotDealt) {
         SWING_DAMAGES.remove(context);
@@ -228,7 +212,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  命中后: 【虚】偷取/蓄力/赎罪(兼容秒杀), 【允】等比消耗/连击/真伤
     // ============================================================
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                               @NotNull ToolAttackContext context, float damageDealt) {
         Float recorded = SWING_DAMAGES.remove(context);
@@ -288,7 +271,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  击杀: 仅主手持有本武器时生效; 被偷取目标死亡禁忌翻倍, 否则 +10
     // ============================================================
-    @Override
     public void onKillLivingTarget(IToolStackView tool, LivingDeathEvent event, LivingEntity attacker, LivingEntity target, int level) {
         if (!canModified(tool) || target.level().isClientSide || event.isCanceled()) return;
         if (event.getSource().getEntity() != attacker) return;
@@ -311,7 +293,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  属性: 仅主手生效; 偷取有效期内保留护甲与攻击增益 (含切入【允】爆发期)
     // ============================================================
-    @Override
     public void addAttributes(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                               @NotNull EquipmentSlot slot, @NotNull BiConsumer<Attribute, AttributeModifier> consumer) {
         if (slot != EquipmentSlot.MAINHAND || !canModified(tool)) return;
@@ -330,7 +311,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  每 tick (仅服务端): 仅在计时器到期的那一刻清理一次 NBT, 平时 0 写入不抽搐
     // ============================================================
-    @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull Level world,
                                 @NotNull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, @NotNull ItemStack stack) {
         if (world.isClientSide || !canModified(tool)) return;
@@ -383,7 +363,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  潜行 + 右键瞬发切换形态 (不阻塞疾跑, 不抢骑枪冲锋/格挡/施法右键)
     // ============================================================
-    @Override
     public @NotNull InteractionResult onToolUse(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                                 @NotNull Player player, @NotNull InteractionHand hand, @NotNull InteractionSource source) {
         if (source != InteractionSource.RIGHT_CLICK || tool.isBroken() || !canModified(tool)) {
@@ -419,7 +398,6 @@ public class all_permitted extends NoLevelsModifier implements
     // ============================================================
     //  Tooltip 实时双语面板
     // ============================================================
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
                            @NotNull List<Component> tooltip, @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {
         if (!canModified(tool)) return;

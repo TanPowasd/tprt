@@ -13,7 +13,6 @@ import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -21,12 +20,18 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 潮汐行者: 风暴之泪的护甲特性。
  * 免疫摔落伤害; 可以在水面上行走; 在水里可以自由飞行;
  * 不处于水中但正在下雨时也能短暂飞行 (每次落地后重置, 单次最多 10 秒)。
  */
-public class Tide_walker extends NoLevelsModifier {
+public class Tide_walker extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 雨中短暂飞行的上限: 10 秒 = 200 tick */
     public static final int RAIN_FLIGHT_TICKS = 200;

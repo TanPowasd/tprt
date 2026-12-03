@@ -22,12 +22,8 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.compat.IronsSpellBooks.AffinityConfig;
 import org.mylove.tprt.common.modifier.modifierModule.CuriosModifier;
-import org.mylove.tprt.hooks.Curios.CurioInventoryTickModifierHook;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import top.theillusivec4.curios.api.SlotContext;
@@ -45,7 +41,7 @@ import top.theillusivec4.curios.api.SlotContext;
  * 记录方式: 主手拿法术卷轴 + 副手拿带本词条的物品 + 潜行右键。
  * 加成等级 / 允许的法术由数据包配置 (data/<ns>/affinity/*.json)。
  */
-public class Affinity extends CuriosModifier implements InventoryTickModifierHook, CurioInventoryTickModifierHook {
+public class Affinity extends CuriosModifier {
 
     /** 我们自己的 NBT 键: 记录的法术 id */
     public static final String AFFINITY_TAG = "tprt_affinity";
@@ -58,13 +54,6 @@ public class Affinity extends CuriosModifier implements InventoryTickModifierHoo
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, ItemTooltipEvent.class, Affinity::onTooltip);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
-    }
-
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity,
                                 int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         // 手持物品不做额外处理: 数据在记录时写入, 加成按"是否手持"实时判定

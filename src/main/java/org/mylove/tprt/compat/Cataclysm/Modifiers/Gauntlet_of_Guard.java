@@ -11,34 +11,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
 import java.util.Objects;
 
-public class Gauntlet_of_Guard extends NoLevelsModifier implements GeneralInteractionModifierHook {
-
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Gauntlet_of_Guard extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+
     public @NotNull UseAnim getUseAction(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return UseAnim.BOW;
     }
 
-    @Override
     public int getUseDuration(IToolStackView tool, ModifierEntry modifier) {
         return 72000;
     }
 
-    @Override
     public @NotNull InteractionResult onToolUse(IToolStackView iToolStackView, ModifierEntry modifierEntry, Player player, InteractionHand interactionHand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !iToolStackView.isBroken() && modifierEntry.intEffectiveLevel() > 0) {
             GeneralInteractionModifierHook.startUsing(iToolStackView, modifierEntry.getId(), player, interactionHand);
@@ -47,7 +42,6 @@ public class Gauntlet_of_Guard extends NoLevelsModifier implements GeneralIntera
         return InteractionResult.PASS;
     }
 
-    @Override
     public void onUsingTick(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
         Level world = entity.level();
         if (!world.isClientSide) {

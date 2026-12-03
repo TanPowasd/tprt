@@ -16,27 +16,23 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.Objects;
 
-public class Bulwark_of_The_Flame extends NoLevelsModifier implements GeneralInteractionModifierHook{
-
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Bulwark_of_The_Flame extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+
     public int getUseDuration(IToolStackView tool, ModifierEntry modifier) {return 72000;}
 
-    @Override
     public @NotNull InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && modifier.intEffectiveLevel() > 0) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
@@ -45,7 +41,6 @@ public class Bulwark_of_The_Flame extends NoLevelsModifier implements GeneralInt
         return InteractionResult.PASS;
     }
 
-    @Override
     public void onStoppedUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
         if (entity instanceof Player player) {
             if(entity.isShiftKeyDown()) {

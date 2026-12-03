@@ -5,12 +5,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.mylove.tprt.Tprt;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
@@ -21,17 +15,17 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.UUID;
 
-public class Void_Armed extends NoLevelsModifier implements ToolStatsModifierHook, MeleeDamageModifierHook, MeleeHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Void_Armed extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     UUID uuid = UUID.fromString("9c333f64-200c-4970-a001-f92af1b60baf");
 
     public static final ResourceLocation Void_Power = Tprt.getResource("void_power");
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS,ModifierHooks.MELEE_HIT,ModifierHooks.MELEE_DAMAGE);
-    }
-
-    @Override
     public void addToolStats(IToolContext iToolContext, ModifierEntry modifier, ModifierStatsBuilder builder) {
         ModDataNBT tooldata = (ModDataNBT) iToolContext.getPersistentData();
         if(tooldata.getInt(Void_Power) > 0){
@@ -45,7 +39,6 @@ public class Void_Armed extends NoLevelsModifier implements ToolStatsModifierHoo
         }
     }
 
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         LivingEntity entity=context.getLivingTarget();
         double x = 1;
@@ -62,7 +55,6 @@ public class Void_Armed extends NoLevelsModifier implements ToolStatsModifierHoo
         return (float) (damage * x);
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity target=context.getLivingTarget();
         LivingEntity attacker = context.getAttacker();

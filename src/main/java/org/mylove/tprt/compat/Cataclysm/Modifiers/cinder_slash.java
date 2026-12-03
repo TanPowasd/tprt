@@ -17,13 +17,8 @@ import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.entity.tec.CinderParticle;
 import org.mylove.tprt.utilities.Vector0;
 import slimeknights.mantle.client.TooltipKey;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
@@ -32,8 +27,9 @@ import slimeknights.tconstruct.tools.stats.ToolType;
 import java.util.List;
 import java.util.Objects;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /// 灰烬斩击-合金巨兽材料词条
-public class cinder_slash extends Modifier implements MeleeHitModifierHook, TooltipModifierHook, MeleeDamageModifierHook {
+public class cinder_slash extends TprtAllInOneModifier {
     public static final ToolType[] TYPES = {ToolType.MELEE, ToolType.RANGED};
     public static final RandomSource random = RandomSource.create();
     public static final double splashDegree = Math.PI / 4;
@@ -45,12 +41,6 @@ public class cinder_slash extends Modifier implements MeleeHitModifierHook, Tool
         return 7 + tagLevel * 4;
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.TOOLTIP, ModifierHooks.MELEE_DAMAGE);
-    }
-
-    @Override
     public float beforeMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float rawDamage, float baseKnockback, float knockback) {
         LivingEntity attacker = context.getAttacker();
         LivingEntity target = context.getLivingTarget();
@@ -109,7 +99,6 @@ public class cinder_slash extends Modifier implements MeleeHitModifierHook, Tool
         return knockback;
     }
 
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey key, TooltipFlag tooltipFlag) {
         ToolType type = ToolType.from(tool.getItem(), TYPES);
         if (type != null) {
@@ -125,7 +114,6 @@ public class cinder_slash extends Modifier implements MeleeHitModifierHook, Tool
         }
     }
 
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         LivingEntity entity = context.getLivingTarget();
         LivingEntity attacker = context.getAttacker();

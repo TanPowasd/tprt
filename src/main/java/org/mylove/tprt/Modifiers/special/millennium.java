@@ -23,24 +23,13 @@ import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Tprt;
-import org.mylove.tprt.hooks.DamageRedirectHook;
-import org.mylove.tprt.hooks.KillingHook;
 import org.mylove.tprt.hooks.TprtHooks;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.build.VolatileDataModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -57,6 +46,7 @@ import java.util.function.BiConsumer;
 
 
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   09/14:
   高等级保留低等级效果
@@ -71,10 +61,12 @@ import java.util.function.BiConsumer;
  */
 
 /// 千年, 即 630,720,000,000 tick
-public class millennium extends NoLevelsModifier implements
-        KillingHook, TooltipModifierHook, GeneralInteractionModifierHook, InventoryTickModifierHook, ToolStatsModifierHook,
-        MeleeHitModifierHook, AttributesModifierHook, MeleeDamageModifierHook, DamageRedirectHook, VolatileDataModifierHook
-{
+public class millennium extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     public static final ToolType[] CAN_BE_USE_ON_TYPES = {ToolType.MELEE};
     public static final int TickConsumePerT = 10;
     public static final int RankAAttackMultiply = 2;
@@ -99,12 +91,6 @@ public class millennium extends NoLevelsModifier implements
         return 1000;
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, TprtHooks.KILLING_HOOK, ModifierHooks.TOOLTIP, ModifierHooks.GENERAL_INTERACT, ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOL_STATS, ModifierHooks.MELEE_HIT, ModifierHooks.ATTRIBUTES, ModifierHooks.MELEE_DAMAGE, TprtHooks.DAMAGE_REDIRECT_HOOK, ModifierHooks.VOLATILE_DATA);
-    }
-
-    @Override
     public @Nullable DamageSource redirectDamageSource(IToolStackView tool, LivingEntity attacker, LivingEntity target, int level, DamageSource source) {
         RANK R = calculateRank(tool);
         return null;
@@ -117,7 +103,6 @@ public class millennium extends NoLevelsModifier implements
 //        };
     }
 
-    @Override
     public void addVolatileData(IToolContext context, ModifierEntry modifier, ToolDataNBT volatileData) {
         if (context.getPersistentData().getBoolean(MILLENNIUM_ACTIVE)){
 //            RANK R = calculateRank(context.getPersistentData().getFloat(MILLENNIUM_TIME));
@@ -132,7 +117,6 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
         // runs everyTick, this method is good.
         if (isActive(tool)){
@@ -142,7 +126,6 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
         // "Called whenever tool stats are rebuilt."
 
@@ -161,7 +144,6 @@ public class millennium extends NoLevelsModifier implements
         */
     }
 
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         if (!isActive(tool)) return damage;
 
@@ -185,7 +167,6 @@ public class millennium extends NoLevelsModifier implements
         return damage;
     };
 
-    @Override
     public float beforeMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damage, float baseKnockback, float knockback) {
         if (!isActive(tool)) return knockback;
 
@@ -210,7 +191,6 @@ public class millennium extends NoLevelsModifier implements
         return knockback;
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         if (!isActive(tool)) return;
 
@@ -240,7 +220,6 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public void onKillLivingTarget(IToolStackView tool, LivingDeathEvent event, LivingEntity attacker, LivingEntity target, int level) {
         if (!canModified(tool)) return;
 
@@ -250,7 +229,6 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         // if (!(holder instanceof Player player)) return;
         if (!canModified(tool)) return;
@@ -289,7 +267,6 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken()) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
@@ -303,7 +280,6 @@ public class millennium extends NoLevelsModifier implements
         return InteractionResult.PASS;
     }
 
-    @Override
     public void onFinishUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity entity) {
         if (!canModified(tool)) return;
 
@@ -312,17 +288,14 @@ public class millennium extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public UseAnim getUseAction(IToolStackView tool, ModifierEntry modifier) {
         return UseAnim.BLOCK;
     }
 
-    @Override
     public int getUseDuration(IToolStackView tool, ModifierEntry modifier) {
         return 1;
     }
 
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         if (!canModified(tool)) return;
 

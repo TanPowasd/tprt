@@ -7,18 +7,12 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.mylove.tprt.hooks.PoolModifierHook;
+import org.mylove.tprt.hooks.PoolModifierHook.PoolAggregationContext;
 import org.mylove.tprt.hooks.TprtHooks;
 import org.mylove.tprt.pool.EntityPoolManager;
 import org.mylove.tprt.pool.PoolSyncData;
 import slimeknights.mantle.client.TooltipKey;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
@@ -26,17 +20,14 @@ import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
 import java.util.List;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * General ability modifier ("生息蓄池 / Vital Reservoir"):
  * Enables source sanitization, routes part of healing and overflow healing into the
  * Recovery Pool, charges the Recovery Pool on melee/ranged hits, and offsets incoming
  * damage or neutralizes the Damage Pool 1:1.
  */
-public class VitalReservoirModifier extends Modifier implements
-        PoolModifierHook,
-        MeleeHitModifierHook,
-        ProjectileHitModifierHook,
-        TooltipModifierHook {
+public class VitalReservoirModifier extends TprtAllInOneModifier {
 
     public static final float DIRECT_HEAL_TO_POOL_PER_LEVEL = 0.15f;
     public static final float MAX_DIRECT_HEAL_TO_POOL = 0.50f;
@@ -47,19 +38,6 @@ public class VitalReservoirModifier extends Modifier implements
     public static final float COMBAT_CHARGE_RATIO_PER_LEVEL = 0.05f;
     public static final float COMBAT_CHARGE_CAP_PER_LEVEL = 4.0f;
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(
-                this,
-                TprtHooks.POOL_HOOK,
-                ModifierHooks.MELEE_HIT,
-                ModifierHooks.PROJECTILE_HIT,
-                ModifierHooks.TOOLTIP
-        );
-    }
-
-    @Override
     public void contributePoolPolicy(
             IToolStackView tool,
             ModifierEntry modifier,
@@ -85,7 +63,6 @@ public class VitalReservoirModifier extends Modifier implements
         );
     }
 
-    @Override
     public void afterMeleeHit(
             @NotNull IToolStackView tool,
             @NotNull ModifierEntry modifier,
@@ -102,7 +79,6 @@ public class VitalReservoirModifier extends Modifier implements
         grantCombatCharge(attacker, modifier.getLevel(), damageDealt);
     }
 
-    @Override
     public boolean onProjectileHitEntity(
             @NotNull ModifierNBT modifiers,
             @NotNull ModDataNBT persistentData,
@@ -128,7 +104,6 @@ public class VitalReservoirModifier extends Modifier implements
         }
     }
 
-    @Override
     public void addTooltip(
             @NotNull IToolStackView tool,
             @NotNull ModifierEntry modifier,

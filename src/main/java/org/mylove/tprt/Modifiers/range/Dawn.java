@@ -10,25 +10,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.hooks.Arrowmodifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.*;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 
 import static org.mylove.tprt.common.modifier.TprtPolishModifier.POLISH_STAT;
 
-public class Dawn extends Arrowmodifier implements ToolStatsModifierHook, ProjectileHitModifierHook{
+public class Dawn extends Arrowmodifier {
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT);
-        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS);
-    }
-
-    @Override
     public void addToolStats(IToolContext iToolContext, ModifierEntry modifier, ModifierStatsBuilder builder) {
         POLISH_STAT.multiply(builder, 0.25*modifier.getLevel());
     }

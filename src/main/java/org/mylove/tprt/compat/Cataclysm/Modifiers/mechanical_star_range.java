@@ -22,13 +22,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -41,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 机械之星 (远程): 凋零炮击。
  *
@@ -49,8 +44,12 @@ import java.util.UUID;
  * - 潜行射击: 改为死亡激光 (自绘粒子光束, 实时跟随玩家视线)
  * - 红石充能: 每 0.5 秒 4 红石 -> +10 充能 (上限 160)
  */
-public class mechanical_star_range extends NoLevelsModifier
-        implements ProjectileLaunchModifierHook, InventoryTickModifierHook, TooltipModifierHook {
+public class mechanical_star_range extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ModifierId ID = new ModifierId("tprt", "mechanical_star_range");
     public static final ModifierId MULTISHOT = new ModifierId("tconstruct", "multishot");
@@ -118,13 +117,6 @@ public class mechanical_star_range extends NoLevelsModifier
                 net.minecraftforge.event.TickEvent.LevelTickEvent.class, mechanical_star_range::onLevelTick);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_LAUNCH, ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOLTIP);
-    }
-
-    @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    Projectile projectile, AbstractArrow arrow, ModDataNBT persistentData, boolean primary) {
         if (!primary || !(shooter instanceof Player player) || player.level().isClientSide) {
@@ -250,7 +242,6 @@ public class mechanical_star_range extends NoLevelsModifier
         return true;
     }
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level, LivingEntity entity,
                                 int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (level.isClientSide || !(entity instanceof Player player)) {
@@ -474,7 +465,6 @@ public class mechanical_star_range extends NoLevelsModifier
         }
     }
 
-    @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player,
                            List<Component> list, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         int charge = tool.getPersistentData().getInt(MECH_CHARGE);

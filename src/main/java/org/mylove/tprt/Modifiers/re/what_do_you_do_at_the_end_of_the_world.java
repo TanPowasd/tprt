@@ -47,9 +47,6 @@ import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -64,6 +61,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   末日时在做什么？有没有空？可以来拯救吗？
@@ -73,7 +71,7 @@ import java.util.concurrent.ConcurrentHashMap;
     - 单件单部件: Lv.1 (原版完整基准) | 单件纯挚爱: Lv.2 | 四件套主甲片: Lv.4 | 四件套纯挚爱满配: Lv.8
   ============================================================
  */
-public class what_do_you_do_at_the_end_of_the_world extends Modifier implements TooltipModifierHook {
+public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier {
 
     // ===== Lv.1 基准常量 (单件 1 级即享原版完整强度) =====
     public static final float BASE_DAMAGE_REDUCTION = 0.15f;       // Lv.1 基础常驻全伤害减免 (15%)
@@ -132,12 +130,6 @@ public class what_do_you_do_at_the_end_of_the_world extends Modifier implements 
     public static void clearServerState() {
         STATES.clear();
         SETTLING_LETHAL.clear();
-    }
-
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP);
     }
 
     // ============================================================
@@ -622,7 +614,6 @@ public class what_do_you_do_at_the_end_of_the_world extends Modifier implements 
         );
     }
 
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
                            @NotNull List<Component> tooltip, @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {
         if (!tool.hasTag(TinkerTags.Items.ARMOR)) return;

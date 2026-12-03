@@ -2,10 +2,7 @@ package org.mylove.tprt.compat.IronsSpellBooks.Modifiers;
 
 import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks;
 import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellAttackContext;
-import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellCastModifierHook;
 import org.mylove.tprt.hooks.curio.TprtCurioHooks;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioAttributeModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.util.Utils;
@@ -15,9 +12,7 @@ import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.mylove.tprt.registries.ModBuffRegistry;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -25,24 +20,26 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.*;
 import java.util.function.BiConsumer;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /** Player-wide progress; only the spellbook selected by Iron's own resolver is effective. */
-public class SpellGreed extends NoLevelsModifier implements SpellCastModifierHook, CurioAttributeModifierHook, CurioInventoryTickModifierHook {
+public class SpellGreed extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final UUID POWER = UUID.fromString("e3b54890-3c32-47e1-a783-5e4d0c521a81");
     private static final UUID COOLDOWN = UUID.fromString("9625e9d7-0447-4e1c-bc65-590c4c879377");
     private static final Map<LivingEntity, Progress> PROGRESS = new WeakHashMap<>();
     private static class Progress { int stacks, pending; long cast, activate, tick = Long.MIN_VALUE; }
 
-    @Override protected void registerHooks(ModuleHookMap.Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, TprtIssHooks.ON_SPELL_CAST, TprtCurioHooks.CURIO_ATTRIBUTE, TprtCurioHooks.CURIO_TICK);
-    }
     private static boolean effective(LivingEntity entity) {
         if (!(entity instanceof Player player)) return false;
         ItemStack book = Utils.getPlayerSpellbookStack(player);
         return book != null && !book.isEmpty() && book.getItem() instanceof IModifiable && ToolStack.isInitialized(book)
                 && ToolStack.from(book).getModifierLevel(org.mylove.tprt.compat.IronsSpellBooks.IssCompat.spell_greed.get()) > 0;
     }
-    @Override public void onCast(IToolStackView tool, ModifierEntry entry, SpellAttackContext context, CastSource source) {
+    public void onCast(IToolStackView tool, ModifierEntry entry, SpellAttackContext context, CastSource source) {
         LivingEntity entity = context.getAttacker();
         if (entity == null || entity.level().isClientSide) return;
         Progress p = PROGRESS.computeIfAbsent(entity, ignored -> new Progress());
@@ -50,7 +47,7 @@ public class SpellGreed extends NoLevelsModifier implements SpellCastModifierHoo
         p.cast = entity.level().getGameTime();
         p.activate = p.cast + 1; // The library calls onCast BEFORE the triggering spell executes.
     }
-    @Override public void modifyCurioAttribute(IToolStackView tool, ModifierEntry entry, SlotContext context,
+    public void modifyCurioAttribute(IToolStackView tool, ModifierEntry entry, SlotContext context,
                                                UUID uuid, BiConsumer<Attribute, AttributeModifier> consumer) {
         LivingEntity entity = context.entity();
         if (entity == null || !effective(entity)) return;
@@ -59,7 +56,7 @@ public class SpellGreed extends NoLevelsModifier implements SpellCastModifierHoo
         consumer.accept(AttributeRegistry.SPELL_POWER.get(), new AttributeModifier(POWER, "spell_greed", power(entity, stacks), AttributeModifier.Operation.ADDITION));
         consumer.accept(AttributeRegistry.COOLDOWN_REDUCTION.get(), new AttributeModifier(COOLDOWN, "spell_greed", stacks * 0.04, AttributeModifier.Operation.ADDITION));
     }
-    @Override public void onCurioTick(IToolStackView tool, ModifierEntry entry, SlotContext context, LivingEntity entity, ItemStack stack) {
+    public void onCurioTick(IToolStackView tool, ModifierEntry entry, SlotContext context, LivingEntity entity, ItemStack stack) {
         tick(entity);
     }
     private static double power(LivingEntity entity, int stacks) {

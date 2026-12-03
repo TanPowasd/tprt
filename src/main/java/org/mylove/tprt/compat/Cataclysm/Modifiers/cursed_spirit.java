@@ -15,10 +15,6 @@ import org.jetbrains.annotations.NotNull;
 import org.mylove.tprt.compat.Cataclysm.CataclysmCompat;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -27,18 +23,17 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-public class cursed_spirit extends NoLevelsModifier implements MeleeHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class cursed_spirit extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     UUID uuid=UUID.fromString("0023BA86-65A2-4B81-AC18-57B995D1C3AB");
 
     public static final int cursed_spirit_cooldown = 80;//tick
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this,ModifierHooks.MELEE_HIT);
-    }
-
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry entry, ToolAttackContext context, float damageDealt) {
         if (!(context.getTarget() instanceof LivingEntity)) return;
         LivingEntity target =context.getLivingTarget();

@@ -38,18 +38,14 @@ import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Tprt;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -94,13 +90,7 @@ import java.util.concurrent.ConcurrentHashMap;
        - 每枚命中过敌人（去程命中或回程贯穿）的路标为你恢复本弓 2 点耐久, 并将半数有效战斗路标重新凝聚为身侧悬停的「守望之矢」进入下一轮!
   ============================================================
  */
-public class even_as_the_sun_sets extends NoLevelsModifier implements
-        ProjectileLaunchModifierHook,
-        ProjectileHitModifierHook,
-        GeneralInteractionModifierHook,
-        org.mylove.tprt.hooks.LeftClickModifierHook,
-        InventoryTickModifierHook,
-        TooltipModifierHook {
+public class even_as_the_sun_sets extends TprtAllInOneModifier implements ProjectileLaunchModifierHook {
 
     // ===== 1. 【凝时守望】参数 =====
     public static final int MAX_HOVER_ARROWS = 8;                    // 最多同时悬停的「守望之矢」数量 (8 支)
@@ -204,17 +194,13 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
     }
 
     @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this,
-                ModifierHooks.PROJECTILE_LAUNCH,
-                ModifierHooks.PROJECTILE_SHOT,
-                ModifierHooks.PROJECTILE_THROWN,
-                ModifierHooks.PROJECTILE_HIT,
-                ModifierHooks.GENERAL_INTERACT,
-                org.mylove.tprt.hooks.TprtHooks.LEFT_CLICK,
-                ModifierHooks.INVENTORY_TICK,
-                ModifierHooks.TOOLTIP);
+    public boolean isNoLevels() {
+        return true;
+    }
+
+    @Override
+    protected void registerFallbackHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_SHOT, ModifierHooks.PROJECTILE_THROWN);
     }
 
     // ============================================================
@@ -318,7 +304,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
     //  2. 箭矢命中钩子: 万箭齐发 + 斜阳御剑 (跨空间唤剑) + 敌后立下「不归路标」
     // ============================================================
 
-    @Override
     public boolean onProjectileHitEntity(@NotNull ModifierNBT modifiers, @NotNull ModDataNBT persistentData,
                                          @NotNull ModifierEntry modifier, @NotNull Projectile projectile,
                                          @NotNull EntityHitResult hit, @Nullable LivingEntity attacker,
@@ -392,7 +377,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
         return notBlocked;
     }
 
-    @Override
     public boolean onProjectileHitsBlock(@NotNull ModifierNBT modifiers, @NotNull ModDataNBT persistentData,
                                          @NotNull ModifierEntry modifier, @NotNull Projectile projectile,
                                          @NotNull BlockHitResult hit, @Nullable LivingEntity attacker) {
@@ -425,7 +409,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
     //  3. 左键主动召回「不归路标」(兼容 SakuraTinker LeftClick 与 TConstruct GeneralInteract)
     // ============================================================
 
-    @Override
     public @NotNull InteractionResult onToolUse(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                                 @NotNull Player player, @NotNull InteractionHand hand,
                                                 @NotNull InteractionSource source) {
@@ -441,13 +424,11 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
         return InteractionResult.PASS;
     }
 
-    @Override
     public void onLeftClickEmpty(IToolStackView tool, ModifierEntry entry, Player player,
                                  Level level, EquipmentSlot equipmentSlot) {
         tryManualRecall(tool, player, level);
     }
 
-    @Override
     public void onLeftClickBlock(IToolStackView tool, ModifierEntry entry, Player player,
                                  Level level, EquipmentSlot equipmentSlot, BlockState state, BlockPos pos) {
         tryManualRecall(tool, player, level);
@@ -470,7 +451,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
     //  4. 背包/手持常驻 Tick: 贴身护驾 + 悬停/路标粒子渲染
     // ============================================================
 
-    @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                 @NotNull Level level, @NotNull LivingEntity holder, int itemSlot,
                                 boolean isSelected, boolean isCorrectSlot, @NotNull ItemStack stack) {
@@ -929,7 +909,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
     //  8. 匠魂工具栏动态 Tooltip 显示
     // ============================================================
 
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                            @Nullable Player player, @NotNull List<Component> tooltip,
                            @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {

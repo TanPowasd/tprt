@@ -8,28 +8,23 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import org.mylove.tprt.registries.ModifierIds;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.modules.technical.SlotInChargeModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class Arrogant extends Modifier implements ModifyDamageModifierHook {
+public class Arrogant extends TprtAllInOneModifier {
     public static final TinkerDataCapability.TinkerDataKey<SlotInChargeModule.SlotInCharge> SLOT_IN_CHARGE = TinkerDataCapability.TinkerDataKey.of(ModifierIds.Arrogant);
 
     @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, ModifierHooks.MODIFY_DAMAGE);
+    protected void registerFallbackHooks(ModuleHookMap.@NotNull Builder builder) {
         builder.addModule(new SlotInChargeModule(SLOT_IN_CHARGE));
     }
 
-    @Override
     public float modifyDamageTaken(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
             EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source,
             float amount, boolean isDirectDamage) {

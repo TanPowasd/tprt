@@ -43,10 +43,6 @@ import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -61,6 +57,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   现在的我，不管别人怎么说，都一定是世界上最幸福的女孩
@@ -90,7 +87,12 @@ import java.util.concurrent.ConcurrentHashMap;
          (35% 有效攻击基准 + 50% 本轮峰值护盾) 的纯粹真伤, 并回复该真伤 25% 的生命值
   ============================================================
  */
-public class happiest_girl_in_the_world extends NoLevelsModifier implements TooltipModifierHook {
+public class happiest_girl_in_the_world extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     // ===== 第一幕: 现在的我 (正面药水升阶 + 溢疗/饮食转幸福护盾) =====
     public static final float BENEFICIAL_DURATION_MULTIPLIER = 2.0f; // 正面药水持续时间倍率 (×2.0 = 延长 100%)
@@ -165,12 +167,6 @@ public class happiest_girl_in_the_world extends NoLevelsModifier implements Tool
         if (state != null) {
             state.lastTrackedHealth = newHealth;
         }
-    }
-
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP);
     }
 
     // ============================================================
@@ -546,7 +542,6 @@ public class happiest_girl_in_the_world extends NoLevelsModifier implements Tool
         );
     }
 
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
                            @NotNull List<Component> tooltip, @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {
         ChthollySyncData sync = ChthollySyncData.getClient();

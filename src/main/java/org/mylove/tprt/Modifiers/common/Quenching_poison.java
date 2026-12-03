@@ -8,26 +8,15 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
-public class Quenching_poison extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Quenching_poison extends TprtAllInOneModifier {
 
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT);
-    }
-
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry entry, ToolAttackContext context, float damageDealt) {
         if (!(context.getTarget() instanceof LivingEntity target)) return;
         MobEffect effect = MobEffects.POISON;
@@ -56,7 +45,6 @@ public class Quenching_poison extends Modifier implements MeleeHitModifierHook, 
             target.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
         }
     }
-    @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target, boolean notBlocked) {
         MobEffect effect = MobEffects.POISON;
         MobEffectInstance instance = null;

@@ -22,13 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.BlockInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -36,16 +32,14 @@ import slimeknights.tconstruct.tools.TinkerModifiers;
 
 import java.util.List;
 
-public class Infernal_Forge extends NoLevelsModifier implements GeneralInteractionModifierHook , MeleeHitModifierHook , BlockInteractionModifierHook {
-
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Infernal_Forge extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT);
-        hookBuilder.addHook(this, ModifierHooks.BLOCK_INTERACT);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+
     public @NotNull InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && modifier.intEffectiveLevel() > 0) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
@@ -54,23 +48,21 @@ public class Infernal_Forge extends NoLevelsModifier implements GeneralInteracti
         return InteractionResult.PASS;
     }
 
-    @Override
     public @NotNull InteractionResult beforeBlockUse(IToolStackView tool, ModifierEntry modifier, UseOnContext context, InteractionSource source) {
         ItemStack stack = context.getItemInHand();
         Player player = context.getPlayer();
         if (player != null && player.getMainHandItem() == stack) {
             ToolStack mainhand = Modifier.getHeldTool(player, EquipmentSlot.MAINHAND);
             if (player.getCooldowns().isOnCooldown(mainhand.getItem())){
-                return BlockInteractionModifierHook.super.beforeBlockUse(tool,modifier,context,source);
+                return InteractionResult.PASS;
             }
             EarthQuake(context,tool,modifier);
             player.getCooldowns().addCooldown(mainhand.getItem(), CMCommonConfig.InfernalForge.cooldown);
             return InteractionResult.SUCCESS;
         }
-        return BlockInteractionModifierHook.super.beforeBlockUse(tool,modifier,context,source);
+        return InteractionResult.PASS;
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifierEntry, ToolAttackContext context, float damageDealt) {
         LivingEntity entity = context.getAttacker();
         ToolStack stack = Modifier.getHeldTool(entity, EquipmentSlot.MAINHAND);

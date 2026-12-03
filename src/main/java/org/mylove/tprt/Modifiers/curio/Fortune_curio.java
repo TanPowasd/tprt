@@ -11,7 +11,7 @@ import top.theillusivec4.curios.api.SlotContext;
 
 
 /// 提供词条等级的 时运 & 抢夺
-public class Fortune_curio extends CuriosModifier{
+public class Fortune_curio extends CuriosModifier {
 
     @Override
     public int onCurioUpdateFortune(IToolStackView iToolStackView, ModifierEntry modifierEntry, SlotContext slotContext, LootContext lootContext, ItemStack itemStack, int i) {

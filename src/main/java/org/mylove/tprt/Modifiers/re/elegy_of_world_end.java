@@ -35,10 +35,6 @@ import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModListUtil;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -51,6 +47,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   终末挽歌 (elegy_of_world_end) —— 挚爱 (chtholly) · 法术书/魔导工具核心词条
@@ -69,7 +66,12 @@ import java.util.concurrent.ConcurrentHashMap;
   数值均为顶部常量, 可自由调整
   ============================================================
  */
-public class elegy_of_world_end extends NoLevelsModifier implements TooltipModifierHook {
+public class elegy_of_world_end extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     // ===== 挽歌余音核心参数 =====
     public static final int ECHO_DURATION_TICKS = 5 * 20;            // 挽歌余音持续时间 (5 秒 = 100 ticks)
@@ -94,12 +96,6 @@ public class elegy_of_world_end extends NoLevelsModifier implements TooltipModif
 
     public static void clearServerState() {
         PLAYER_MARKS.clear();
-    }
-
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP);
     }
 
     // ============================================================
@@ -295,7 +291,6 @@ public class elegy_of_world_end extends NoLevelsModifier implements TooltipModif
         );
     }
 
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
                            @NotNull List<Component> tooltip, @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {
         ChthollySyncData sync = ChthollySyncData.getClient();

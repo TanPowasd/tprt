@@ -24,12 +24,6 @@ import org.mylove.tprt.Tprt;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
@@ -37,17 +31,17 @@ import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import java.util.Objects;
 import java.util.UUID;
 
-public class Ender_Armor extends NoLevelsModifier implements OnAttackedModifierHook, InventoryTickModifierHook, ModifyDamageModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Ender_Armor extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     UUID uuid = UUID.fromString("b340688d-2e27-489f-acf8-69e54ab30315");
 
     public static final ResourceLocation Void_Power = Tprt.getResource("void_power");
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE,ModifierHooks.INVENTORY_TICK,ModifierHooks.ON_ATTACKED);
-    }
-
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int i, boolean b, boolean b1, ItemStack itemStack) {
         if (!world.isClientSide() && entity instanceof ServerPlayer player&&player.tickCount %20 ==0 && !(entity instanceof FakePlayer)) {
             int x = ModifierLEVEL.getTotalArmorModifierlevel(entity, ModifierIds.Ender_Armor);
@@ -60,7 +54,6 @@ public class Ender_Armor extends NoLevelsModifier implements OnAttackedModifierH
         }
     }
 
-    @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot equipmentSlot, DamageSource damageSource, float amount, boolean isDirectDamage) {
         LivingEntity entity =context.getEntity();
         int x = ModifierLEVEL.getTotalArmorModifierlevel(entity, ModifierIds.Ender_Armor);
@@ -73,7 +66,6 @@ public class Ender_Armor extends NoLevelsModifier implements OnAttackedModifierH
         return amount;
     }
 
-    @Override
     public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifier, EquipmentContext context, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
         LivingEntity entity=context.getEntity();
         int x = ModifierLEVEL.getTotalArmorModifierlevel(entity, ModifierIds.Ender_Armor);

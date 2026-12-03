@@ -22,10 +22,6 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
@@ -33,6 +29,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 潮涌 (原 eye_of_storm):
  * 近战命中给目标叠加潮湿 (灾变的 cataclysm:wetness, 1 级起, 最多 5 级, 持续 10 秒);
@@ -40,7 +37,12 @@ import java.util.UUID;
  * 命中前目标若已潮湿, 则必定触发, 且水浪伤害提升为玩家攻击力的 100%。
  * 水浪本身带 0.5 秒内置冷却, 免得高攻速武器疯狂刷实体。
  */
-public class Tidal_surge extends NoLevelsModifier implements MeleeHitModifierHook {
+public class Tidal_surge extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     /** 潮湿持续: 10 秒 = 200 tick */
     public static final int WET_DURATION = 200;
     /** 潮湿最多 5 级 -> amplifier 4 */
@@ -102,12 +104,6 @@ public class Tidal_surge extends NoLevelsModifier implements MeleeHitModifierHoo
         PENDING_KNOCKBACK_FIX.clear();
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT);
-    }
-
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity target = context.getLivingTarget();
         Player player = context.getPlayerAttacker();

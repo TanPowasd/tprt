@@ -20,32 +20,27 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.Objects;
 
-public class The_Incinerator extends NoLevelsModifier implements GeneralInteractionModifierHook {
-
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class The_Incinerator extends TprtAllInOneModifier {
     @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT);
+    public boolean isNoLevels() {
+        return true;
     }
 
-    @Override
+
     public int getUseDuration(IToolStackView tool, ModifierEntry modifier) {return 72000;}
 
-    @Override
     public @NotNull UseAnim getUseAction(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return UseAnim.BOW;
     }
 
-    @Override
     public @NotNull InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
         if (source == InteractionSource.RIGHT_CLICK && !tool.isBroken() && modifier.intEffectiveLevel() > 0) {
             GeneralInteractionModifierHook.startUsing(tool, modifier.getId(), player, hand);
@@ -54,7 +49,6 @@ public class The_Incinerator extends NoLevelsModifier implements GeneralInteract
         return InteractionResult.PASS;
     }
 
-    @Override
     public void onUsingTick(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft){
         if (entity instanceof Player player) {
             int i = this.getUseDuration(tool,modifier) - timeLeft;
@@ -64,7 +58,6 @@ public class The_Incinerator extends NoLevelsModifier implements GeneralInteract
         }
     }
 
-    @Override
     public void onStoppedUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity entity, int timeLeft) {
         if (entity instanceof Player player) {
             Level level = player.level();

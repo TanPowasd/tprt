@@ -27,17 +27,15 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.mylove.tprt.Tprt;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
 import java.util.Optional;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 幻影投掷 (phantom_hurl)
  * <p>
@@ -56,7 +54,12 @@ import java.util.Optional;
  * 词条注册: ModifierRegistry 里加一行
  * {@code MODIFIERS.register("phantom_hurl", phantom_hurl::new)}
  */
-public class Break_the_path extends NoLevelsModifier implements GeneralInteractionModifierHook, InventoryTickModifierHook {
+public class Break_the_path extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /* ===================== 数值 ===================== */
 
@@ -99,28 +102,19 @@ public class Break_the_path extends NoLevelsModifier implements GeneralInteracti
     private static final String START_TICK = "st";
     private static final String LAST_TICK = "tk";
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.GENERAL_INTERACT, ModifierHooks.INVENTORY_TICK);
-    }
-
     /* ============================================================
      *  蓄力阶段
      * ============================================================ */
 
-    @Override
     public int getUseDuration(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         return 72000;
     }
 
-    @Override
     public @NotNull UseAnim getUseAction(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier) {
         // 三叉戟的举枪/投掷姿势, 最贴近“把工具掷出去”
         return UseAnim.SPEAR;
     }
 
-    @Override
     public @NotNull InteractionResult onToolUse(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull Player player, @NotNull InteractionHand hand, @NotNull InteractionSource source) {
         if (source != InteractionSource.RIGHT_CLICK || tool.isBroken() || modifier.intEffectiveLevel() <= 0) {
             return InteractionResult.PASS;
@@ -139,7 +133,6 @@ public class Break_the_path extends NoLevelsModifier implements GeneralInteracti
         return InteractionResult.CONSUME;
     }
 
-    @Override
     public void onUsingTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull LivingEntity entity, int timeLeft) {
         if (!(entity instanceof Player player) || !(player.level() instanceof ServerLevel level)) {
             return;
@@ -168,13 +161,11 @@ public class Break_the_path extends NoLevelsModifier implements GeneralInteracti
         }
     }
 
-    @Override
     public void onFinishUsing(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull LivingEntity entity) {
         // 蓄力到 getUseDuration 上限时也按正常投掷结算
         this.onStoppedUsing(tool, modifier, entity, 0);
     }
 
-    @Override
     public void onStoppedUsing(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull LivingEntity entity, int timeLeft) {
         if (!(entity instanceof Player player)) {
             return;
@@ -230,7 +221,6 @@ public class Break_the_path extends NoLevelsModifier implements GeneralInteracti
      *  飞行阶段: 每游戏刻推进一次
      * ============================================================ */
 
-    @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull Level world, @NotNull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, @NotNull ItemStack stack) {
         if (!(world instanceof ServerLevel level) || !(holder instanceof Player player)) {
             return;

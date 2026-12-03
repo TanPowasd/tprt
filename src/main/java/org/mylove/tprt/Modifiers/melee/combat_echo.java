@@ -6,25 +6,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class combat_echo extends NoLevelsModifier implements MeleeHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class combat_echo extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     /** 回响伤害占本击实际伤害的比例 */
     private static final float ECHO_RATIO = 0.5F;
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT);
-    }
-
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                               @NotNull ToolAttackContext context, float damageDealt) {
         // 近战命中必为玩家攻击（怪物使用工具走 MONSTER_MELEE_HIT，不触发本词条）

@@ -6,28 +6,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 自燃：命中时点燃自身 5 秒；燃烧期间每秒对周围 4 格内的生物造成等同自身攻击力的火焰伤害。
  */
-public class self_ignition extends NoLevelsModifier implements MeleeHitModifierHook, InventoryTickModifierHook {
+public class self_ignition extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final int FIRE_SECONDS = 5;
     private static final double RADIUS = 4.0D;
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.INVENTORY_TICK);
-    }
-
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                               @NotNull ToolAttackContext context, float damageDealt) {
         LivingEntity attacker = context.getAttacker();
@@ -50,7 +44,6 @@ public class self_ignition extends NoLevelsModifier implements MeleeHitModifierH
         return holder.getOffhandItem();
     }
 
-    @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                 @NotNull Level world, @NotNull LivingEntity holder, int itemSlot,
                                 boolean isSelected, boolean isEquipped, @NotNull ItemStack stack) {

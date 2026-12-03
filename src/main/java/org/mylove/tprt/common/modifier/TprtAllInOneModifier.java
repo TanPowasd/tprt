@@ -402,20 +402,33 @@ public abstract class TprtAllInOneModifier extends Modifier {
         }
         Set<MethodSignature> boundUserSigs = new HashSet<>();
         for (HookBindingPlan plan : matchedPlans) {
+            if (plan.directImplement()) {
+                for (Method ifaceMethod : collectAllVirtualInterfaceMethods(plan.hookInterface())) {
+                    boundUserSigs.add(new MethodSignature(ifaceMethod.getName(), ifaceMethod.getParameterTypes()));
+                }
+            }
             for (Method boundImpl : plan.methodBindings().values()) {
                 boundUserSigs.add(new MethodSignature(boundImpl.getName(), boundImpl.getParameterTypes()));
             }
         }
+        // Methods already defined on TprtAllInOneModifier / Modifier (e.g. getDisplayName(int)) are base overrides, not near-misses.
+        for (Class<?> base = TprtAllInOneModifier.class; base != null && base != Object.class; base = base.getSuperclass()) {
+            for (Method m : base.getDeclaredMethods()) {
+                if (!java.lang.reflect.Modifier.isStatic(m.getModifiers())) {
+                    boundUserSigs.add(new MethodSignature(m.getName(), m.getParameterTypes()));
+                }
+            }
+        }
 
         // Index known hook method names -> candidate interfaces only for methods NOT already bound.
-        Map<String, List<String>> knownHookMethods = new HashMap<>();
+        Map<String, Set<String>> knownHookMethods = new HashMap<>();
         for (ModuleHook<?> hook : availableHooks) {
             Class<?> hookIface = resolveHookInterface(hook, Collections.emptySet());
             if (hookIface == null || !hookIface.isInterface()) {
                 continue;
             }
             for (Method m : getOwnVirtualMethods(hookIface)) {
-                knownHookMethods.computeIfAbsent(m.getName(), k -> new ArrayList<>(1))
+                knownHookMethods.computeIfAbsent(m.getName(), k -> new LinkedHashSet<>())
                         .add(hook.getId() + " (" + hookIface.getSimpleName() + ")");
             }
         }
@@ -425,7 +438,7 @@ public abstract class TprtAllInOneModifier extends Modifier {
             if (boundUserSigs.contains(sig)) {
                 continue;
             }
-            List<String> expectedHooks = knownHookMethods.get(candidate.getName());
+            Set<String> expectedHooks = knownHookMethods.get(candidate.getName());
             if (expectedHooks != null && !expectedHooks.isEmpty()) {
                 LOGGER.warn(
                         "[TPRT AllInOne] Modifier {} declares method '{}{}' matching known hook name(s) {} "

@@ -11,12 +11,17 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 
 
 import static io.redspace.ironsspellbooks.damage.ISSDamageTypes.FIRE_MAGIC;
 
-public class Immolate extends NoLevelsModifier{
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class Immolate extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public Immolate(){
         MinecraftForge.EVENT_BUS.addListener(this::onLivingDamage);

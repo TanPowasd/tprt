@@ -19,10 +19,9 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import org.mylove.tprt.hooks.curio.TprtCurioHooks;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
@@ -31,7 +30,7 @@ import top.theillusivec4.curios.api.SlotContext;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 
-public abstract class CuriosModifier extends Modifier implements
+public abstract class CuriosModifier extends TprtAllInOneModifier implements
         TprtCurioHooks.CurioFortuneModifierHook,
         TprtCurioHooks.CurioEquipmentChangeModifierHook,
         TprtCurioHooks.CurioInventoryTickModifierHook,
@@ -46,23 +45,6 @@ public abstract class CuriosModifier extends Modifier implements
         TprtCurioHooks.CurioProjectileDamageModifierHook {
 
     @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this,
-                TprtCurioHooks.CURIO_FORTUNE,
-                TprtCurioHooks.CURIO_EQUIPMENT_CHANGE,
-                TprtCurioHooks.CURIO_TICK,
-                TprtCurioHooks.CURIO_LOOTING,
-                TprtCurioHooks.CURIO_ATTRIBUTE,
-                TprtCurioHooks.CURIO_TAKE_HEAL,
-                TprtCurioHooks.CURIO_TAKE_DAMAGE_PRE,
-                TprtCurioHooks.CURIO_TAKE_DAMAGE_POST,
-                TprtCurioHooks.CURIO_PROJECTILE_LAUNCH,
-                TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE,
-                TprtCurioHooks.CURIO_DAMAGE_TARGET_POST,
-                TprtCurioHooks.CURIO_PROJECTILE_DAMAGE);
-    }
-
     public boolean isNoLevels() {
         return false;
     }

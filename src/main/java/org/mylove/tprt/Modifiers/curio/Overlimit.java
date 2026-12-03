@@ -1,12 +1,5 @@
 package org.mylove.tprt.Modifiers.curio;
 
-import org.mylove.tprt.hooks.curio.TprtCurioHooks;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPostModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPreModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioEquipmentChangeModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioTakeDamagePostModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioTakeDamagePreModifierHook;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -21,10 +14,9 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -35,9 +27,11 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /** Independent charm trait. Effects are display-only; server state is the authority. */
-public final class Overlimit extends NoLevelsModifier implements CurioEquipmentChangeModifierHook,
-        CurioInventoryTickModifierHook, CurioDamageTargetPreModifierHook,
-        CurioDamageTargetPostModifierHook, CurioTakeDamagePreModifierHook, CurioTakeDamagePostModifierHook {
+public final class Overlimit extends TprtAllInOneModifier {
+        public boolean isNoLevels() {
+        return true;
+    }
+
     public static final ModifierId ID = new ModifierId("tprt", "overlimit");
     private static final TagKey<Item> CHARM = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", "tinker_charm"));
     private static final slimeknights.mantle.data.predicate.damage.DamageSourcePredicate CAN_PROTECT =
@@ -47,13 +41,6 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
     private final Map<LivingEntity, State> states = new WeakHashMap<>();
     private final Map<LivingEntity, Deque<Hit>> pending = new WeakHashMap<>();
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, TprtCurioHooks.CURIO_EQUIPMENT_CHANGE, TprtCurioHooks.CURIO_TICK,
-                TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE, TprtCurioHooks.CURIO_DAMAGE_TARGET_POST,
-                TprtCurioHooks.CURIO_TAKE_DAMAGE_PRE, TprtCurioHooks.CURIO_TAKE_DAMAGE_POST);
-    }
 
     private static boolean validInSlot(ItemStack stack, String slot) {
         if (!slot.equals("tinker_charm") && !slot.equals("curio")) return false;
@@ -82,14 +69,12 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
         return false;
     }
 
-    @Override
     public void onCurioEquip(IToolStackView curio, ModifierEntry entry, SlotContext context,
                              LivingEntity entity, ItemStack prevStack, ItemStack stack) {
         if (entity.level().isClientSide || context.cosmetic()) return;
         if (!wearing(entity, null)) clear(entity);
     }
 
-    @Override
     public void onCurioUnequip(IToolStackView curio, ModifierEntry entry, SlotContext context,
                                LivingEntity entity, ItemStack newStack, ItemStack stack) {
         if (entity.level().isClientSide || context.cosmetic()) return;
@@ -117,13 +102,11 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
         removeEffect(entity, EMPOWERED);
     }
 
-    @Override
     public void onDamageTargetPre(IToolStackView curio, ModifierEntry entry, LivingHurtEvent event,
                                   LivingEntity attacker, LivingEntity target) {
         if (attacker != target) pre(event, attacker, true);
     }
 
-    @Override
     public void onCurioTakeDamagePre(IToolStackView curio, ModifierEntry entry, LivingHurtEvent event,
                                      LivingEntity entity, DamageSource source) {
         pre(event, entity, false);
@@ -144,13 +127,11 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
             event.setAmount(event.getAmount() * (state.empowered(now) ? 0.80F : 0.90F));
     }
 
-    @Override
     public void onCurioDamageTargetPost(IToolStackView curio, ModifierEntry entry, LivingDamageEvent event,
                                        LivingEntity attacker, LivingEntity target) {
         if (attacker != target) post(event, attacker, true);
     }
 
-    @Override
     public void onCurioTakeDamagePost(IToolStackView curio, ModifierEntry entry, LivingDamageEvent event,
                                       LivingEntity entity, DamageSource source) {
         post(event, entity, false);
@@ -191,7 +172,6 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
         sync(wearer, state, now);
     }
 
-    @Override
     public void onCurioTick(IToolStackView curio, ModifierEntry entry, SlotContext context,
                             LivingEntity entity, ItemStack stack) {
         if (entity.level().isClientSide || context.cosmetic()) return;

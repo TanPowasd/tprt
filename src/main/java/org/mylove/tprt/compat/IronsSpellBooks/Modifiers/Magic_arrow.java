@@ -16,16 +16,21 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /**
  * 魔化之箭: 远程命中时把箭矢转化为铁魔法的魔法箭。
  * 转换发生在命中瞬间, 所以飞行阶段的匠魂特性 (穿透/追踪/速度) 全部保留;
  * 伤害 = 原箭 baseDamage (已含匠魂弹射物加成) × 速度长度 × √法术强度。
  * 数值曲线与近战「魔力升华」保持一致 (都用 √法强)。
  */
-public class Magic_arrow extends NoLevelsModifier {
+public class Magic_arrow extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ModifierId ID = new ModifierId("tprt", "magic_arrow");
     /** 爆炸半径 */

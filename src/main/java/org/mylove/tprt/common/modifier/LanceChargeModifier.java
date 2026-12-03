@@ -16,11 +16,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.Vec3;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
@@ -35,7 +32,12 @@ import java.util.WeakHashMap;
 import java.util.UUID;
 
 /** Active interaction trait: one hit per target, with a fixed window after the first hit. */
-public class LanceChargeModifier extends NoLevelsModifier implements GeneralInteractionModifierHook {
+public class LanceChargeModifier extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     public static final int HIT_WINDOW_TICKS = 40;
     /** 势如破竹: +20% damage per already-pierced target per level, capped at five stacks. */
     public static final double PIERCE_BONUS_PER_LEVEL = 0.2D;
@@ -65,13 +67,6 @@ public class LanceChargeModifier extends NoLevelsModifier implements GeneralInte
         }
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, ModifierHooks.GENERAL_INTERACT);
-    }
-
-    @Override
     public InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player,
                                        InteractionHand hand, InteractionSource source) {
         if (source != InteractionSource.RIGHT_CLICK || !ToolAttackUtil.canPerformAttack(tool)) return InteractionResult.PASS;
@@ -83,10 +78,9 @@ public class LanceChargeModifier extends NoLevelsModifier implements GeneralInte
         return InteractionResult.CONSUME;
     }
 
-    @Override public int getUseDuration(IToolStackView tool, ModifierEntry modifier) { return 72000; }
-    @Override public UseAnim getUseAction(IToolStackView tool, ModifierEntry modifier) { return UseAnim.NONE; }
+    public int getUseDuration(IToolStackView tool, ModifierEntry modifier) { return 72000; }
+    public UseAnim getUseAction(IToolStackView tool, ModifierEntry modifier) { return UseAnim.NONE; }
 
-    @Override
     public void onUsingTick(IToolStackView tool, ModifierEntry modifier, LivingEntity living, int remaining) {
         if (living.level().isClientSide || !(living instanceof Player player)) return;
         Charge charge = charges.get(player);
@@ -165,7 +159,6 @@ public class LanceChargeModifier extends NoLevelsModifier implements GeneralInte
         }
     }
 
-    @Override
     public void onStoppedUsing(IToolStackView tool, ModifierEntry modifier, LivingEntity living, int remaining) {
         if (!living.level().isClientSide && living instanceof Player player) clearCharge(player);
     }

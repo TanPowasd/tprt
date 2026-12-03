@@ -13,21 +13,20 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.mylove.tprt.compat.Cataclysm.CataclysmCompat;
 import org.mylove.tprt.compat.Cataclysm.entity.TprtPhantomArrow;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.EntityModifierCapability;
 import slimeknights.tconstruct.library.tools.capability.PersistentDataCapability;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /** Register only through the Cataclysm integration. No injected launch or damage methods. */
-public class CursedSpiritArrowModifier extends NoLevelsModifier implements ProjectileLaunchModifierHook,
-        ProjectileHitModifierHook, InventoryTickModifierHook {
+public class CursedSpiritArrowModifier extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final String REPLACE = "tprt:replace_with_phantom_arrow";
 
     public static void registerEvents() {
@@ -35,12 +34,6 @@ public class CursedSpiritArrowModifier extends NoLevelsModifier implements Proje
                 CursedSpiritArrowModifier::replaceArrow);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        builder.addHook(this, ModifierHooks.PROJECTILE_LAUNCH, ModifierHooks.PROJECTILE_HIT, ModifierHooks.INVENTORY_TICK);
-    }
-
-    @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter,
                                    Projectile projectile, AbstractArrow arrow, ModDataNBT data, boolean primary) {
         if (arrow != null && !arrow.level().isClientSide) {
@@ -132,13 +125,11 @@ public class CursedSpiritArrowModifier extends NoLevelsModifier implements Proje
         // A denied side spawn must never cancel or remove the already spawned center arrow.
     }
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level, LivingEntity holder,
                                 int slot, boolean selected, boolean correctSlot, ItemStack stack) {
         Soul_puncture.tickTracked(level, holder);
     }
 
-    @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT data, ModifierEntry modifier,
                                           Projectile projectile, EntityHitResult hit, LivingEntity attacker, LivingEntity target) {
         // Soul_puncture has its own hit hook. Do not register the same impact twice when both are present.

@@ -6,24 +6,19 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import org.mylove.tprt.registries.ModBuffRegistry;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class advanced_greed extends NoLevelsModifier implements MeleeDamageModifierHook, MeleeHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class advanced_greed extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     // ToolAttackUtil passes the same context to damage and hit hooks, preserving pre-hit health.
     // Weak keys also release attacks aborted before either hit callback.
     private final Map<ToolAttackContext, Boolean> fullHealthHits = new WeakHashMap<>();
-
-    @Override
-    protected void registerHooks(ModuleHookMap.Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.MELEE_DAMAGE);
-    }
 
     @Override
     public int getPriority() { return 99; }
@@ -32,7 +27,6 @@ public class advanced_greed extends NoLevelsModifier implements MeleeDamageModif
         return entity.getHealth() >= entity.getMaxHealth();
     }
 
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context,
                                 float baseDamage, float damage) {
         LivingEntity target = context.getLivingTarget();
@@ -47,12 +41,10 @@ public class advanced_greed extends NoLevelsModifier implements MeleeDamageModif
         return damage * (1.0F + (attackerFull ? 0.20F : 0.0F) + stacks * 0.05F);
     }
 
-    @Override
     public void failedMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damage) {
         fullHealthHits.remove(context);
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         Boolean bonus = fullHealthHits.remove(context);
         LivingEntity attacker = context.getAttacker();

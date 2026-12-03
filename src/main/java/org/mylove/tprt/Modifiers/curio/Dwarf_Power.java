@@ -10,7 +10,7 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import top.theillusivec4.curios.api.SlotContext;
 
-public class Dwarf_Power extends CuriosModifier{
+public class Dwarf_Power extends CuriosModifier {
 
     public Dwarf_Power(){
     }

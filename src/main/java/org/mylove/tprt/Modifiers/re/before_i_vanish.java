@@ -31,15 +31,6 @@ import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -54,6 +45,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   在消失之前，我想留在某个人心中 (before_i_vanish)
@@ -73,13 +65,12 @@ import java.util.Objects;
        - 在这 15 秒内击败任意 1 名敌人 (或累计命中 6 次), 即可重聚记忆重铸剑身, 立即恢复 35% 最大耐久度
   ============================================================
  */
-public class before_i_vanish extends NoLevelsModifier implements
-        InventoryTickModifierHook,
-        ToolDamageModifierHook,
-        MeleeHitModifierHook,
-        ProjectileLaunchModifierHook,
-        ProjectileHitModifierHook,
-        TooltipModifierHook {
+public class before_i_vanish extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
 
     public static final ResourceLocation TOOL_UUID_KEY = ResourceLocation.fromNamespaceAndPath(Tprt.MODID, "bv_tool_uuid");
 
@@ -110,23 +101,10 @@ public class before_i_vanish extends NoLevelsModifier implements
         MinecraftForge.EVENT_BUS.addListener(before_i_vanish::onLivingDeath);
     }
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this,
-                ModifierHooks.INVENTORY_TICK,
-                ModifierHooks.TOOL_DAMAGE,
-                ModifierHooks.MELEE_HIT,
-                ModifierHooks.PROJECTILE_LAUNCH,
-                ModifierHooks.PROJECTILE_HIT,
-                ModifierHooks.TOOLTIP);
-    }
-
     // ============================================================
     //  1. 背包/快捷栏 Tick: 脱手悬浮护主 (劈弹射物 + 自律飞斩) & 时间戳到期单次清理
     // ============================================================
 
-    @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull Level world,
                                 @NotNull LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot,
                                 @NotNull ItemStack stack) {
@@ -202,7 +180,6 @@ public class before_i_vanish extends NoLevelsModifier implements
     //  2. 「在消失之前」—— 拦截耐久归零, 开启 15 秒【消逝前夕】并通过命中/击杀重铸剑身
     // ============================================================
 
-    @Override
     public int onDamageTool(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, int amount,
                             @Nullable LivingEntity holder) {
         if (amount <= 0) return 0;
@@ -239,7 +216,6 @@ public class before_i_vanish extends NoLevelsModifier implements
         return amount;
     }
 
-    @Override
     public void afterMeleeHit(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                               @NotNull ToolAttackContext context, float damageDealt) {
         Player attacker = context.getPlayerAttacker();
@@ -262,7 +238,6 @@ public class before_i_vanish extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public void onProjectileLaunch(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier,
                                    @NotNull LivingEntity shooter, @NotNull Projectile projectile,
                                    @Nullable AbstractArrow arrow, @NotNull ModDataNBT persistentData,
@@ -278,7 +253,6 @@ public class before_i_vanish extends NoLevelsModifier implements
         }
     }
 
-    @Override
     public boolean onProjectileHitEntity(@NotNull ModifierNBT modifiers, @NotNull ModDataNBT persistentData,
                                          @NotNull ModifierEntry modifier, @NotNull Projectile projectile,
                                          @NotNull EntityHitResult hit, @Nullable LivingEntity attacker,
@@ -390,7 +364,6 @@ public class before_i_vanish extends NoLevelsModifier implements
     //  3. 动态 Tooltip 面板展示
     // ============================================================
 
-    @Override
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
                            @NotNull List<Component> tooltip, @NotNull TooltipKey tooltipKey, @NotNull TooltipFlag tooltipFlag) {
         getOrCreateToolIdentifier(tool);

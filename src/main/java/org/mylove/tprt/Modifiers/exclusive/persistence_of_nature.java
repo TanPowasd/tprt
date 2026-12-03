@@ -7,21 +7,19 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 ///52一天赋：本性的坚守
-public class persistence_of_nature extends NoLevelsModifier implements OnAttackedModifierHook {
-    public static final int Persistence_of_natureCoolDown = 10;//tick
-
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.ON_ATTACKED);
+public class persistence_of_nature extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
     }
+
+    public static final int Persistence_of_natureCoolDown = 10;//tick
 
     public void onAttacked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         if (slotType != EquipmentSlot.MAINHAND) return;

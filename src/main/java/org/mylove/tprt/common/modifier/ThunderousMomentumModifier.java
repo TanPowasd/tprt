@@ -12,7 +12,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.mylove.tprt.Tprt;
 import org.mylove.tprt.registries.ModifierRegistry;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 
 import java.util.Collections;
 import java.util.Map;
@@ -21,7 +20,12 @@ import java.util.WeakHashMap;
 
 /** Charge timing belongs to LanceChargeModifier, never to inventory/client ticks. */
 @Mod.EventBusSubscriber(modid = Tprt.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class ThunderousMomentumModifier extends NoLevelsModifier {
+public class ThunderousMomentumModifier extends TprtAllInOneModifier {
+    @Override
+    public boolean isNoLevels() {
+        return true;
+    }
+
     private static final UUID SPEED_ID = UUID.fromString("9c3fa084-e767-49bc-935a-56f0645d765b");
     public static final int RAMP_TICKS = 40;
     public static final double MAX_BONUS = 0.5D;

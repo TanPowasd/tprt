@@ -1,11 +1,5 @@
 package org.mylove.tprt.Modifiers.curio;
 
-import org.mylove.tprt.hooks.curio.TprtCurioHooks;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioAttributeModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPreModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioEquipmentChangeModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
-import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioProjectileLaunchModifierHook;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -20,10 +14,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.jetbrains.annotations.NotNull;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -36,9 +29,11 @@ import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 
 /** Burning-only charm trait. No global subscribers or CuriosModifier constructor listeners. */
-public final class FurnaceCoreModifier extends NoLevelsModifier implements CurioAttributeModifierHook,
-        CurioInventoryTickModifierHook, CurioEquipmentChangeModifierHook,
-        CurioProjectileLaunchModifierHook, CurioDamageTargetPreModifierHook {
+public final class FurnaceCoreModifier extends TprtAllInOneModifier {
+        public boolean isNoLevels() {
+        return true;
+    }
+
     public static final ModifierId ID = new ModifierId("tprt", "furnace_core");
     private static final TagKey<Item> CHARM = TagKey.create(Registries.ITEM, new ResourceLocation("curios", "tinker_charm"));
     private static final ResourceLocation LAUNCH_SNAPSHOT = new ResourceLocation("tprt", "furnace_core_launch");
@@ -51,13 +46,6 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
     private final Map<LivingEntity, BurnState> burning = new WeakHashMap<>();
     private final Map<LivingHurtEvent, Boolean> boostedDamage = new WeakHashMap<>();
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
-        super.registerHooks(builder);
-        builder.addHook(this, TprtCurioHooks.CURIO_ATTRIBUTE, TprtCurioHooks.CURIO_TICK,
-                TprtCurioHooks.CURIO_EQUIPMENT_CHANGE, TprtCurioHooks.CURIO_PROJECTILE_LAUNCH,
-                TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE);
-    }
 
     private static boolean validInSlot(ItemStack stack, String slot) {
         if (!slot.equals("tinker_charm") && !slot.equals("curio")) return false;
@@ -90,7 +78,6 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
         return entity.isAlive() && entity.isOnFire() && wearing(entity, null);
     }
 
-    @Override
     public void modifyCurioAttribute(IToolStackView curio, ModifierEntry entry, SlotContext context,
                                      UUID uuid, BiConsumer<Attribute, AttributeModifier> consumer) {
         if (!context.cosmetic() && !curio.isBroken() && active(context.entity())) {
@@ -114,7 +101,6 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
         if (!enabled) burning.remove(entity);
     }
 
-    @Override
     public void onCurioTick(IToolStackView curio, ModifierEntry entry, SlotContext context,
                             LivingEntity entity, ItemStack stack) {
         if (entity.level().isClientSide) return;
@@ -133,13 +119,11 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
         }
     }
 
-    @Override
     public void onCurioEquip(IToolStackView curio, ModifierEntry entry, SlotContext context,
                              LivingEntity entity, ItemStack prevStack, ItemStack stack) {
         if (!entity.level().isClientSide) sync(entity, active(entity));
     }
 
-    @Override
     public void onCurioUnequip(IToolStackView curio, ModifierEntry entry, SlotContext context,
                                LivingEntity entity, ItemStack newStack, ItemStack stack) {
         if (entity.level().isClientSide) return;
@@ -149,7 +133,6 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
         sync(entity, entity.isAlive() && entity.isOnFire() && remains);
     }
 
-    @Override
     public void onDamageTargetPre(IToolStackView curio, ModifierEntry entry, LivingHurtEvent event,
                                   LivingEntity attacker, LivingEntity target) {
         if (attacker.level().isClientSide || event.isCanceled() || !active(attacker)
@@ -157,7 +140,6 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
         if (boostedDamage.put(event, Boolean.TRUE) == null) event.setAmount(event.getAmount() * 1.20F);
     }
 
-    @Override
     public void onCurioProjectileLaunch(IToolStackView curio, ModifierEntry entry, LivingEntity shooter,
                                         Projectile projectile, AbstractArrow arrow, ModDataNBT persistentData) {
         if (shooter.level().isClientSide || arrow == null) return;

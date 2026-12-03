@@ -6,24 +6,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class lucky_strike extends Modifier implements MeleeDamageModifierHook, MeleeHitModifierHook {
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
+public class lucky_strike extends TprtAllInOneModifier {
     boolean isLucky;
-    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE, ModifierHooks.MELEE_HIT);
-    }
-
     /** Todo: 1.add material recipe 2.balance tag values */
-    @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         // 伤害概率变高，概率变低；幸运越高，伤害变高概率越低，但触发倍率越高；幸运越高，伤害变低概率越高，但降低的量越少；平均伤害随着随幸运和词条等级提高
         LivingEntity attacker = context.getPlayerAttacker();
@@ -45,7 +35,6 @@ public class lucky_strike extends Modifier implements MeleeDamageModifierHook, M
         return damage;
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity attacker = context.getPlayerAttacker();
         // if(context.getAttacker().level().isClientSide && attacker != null){

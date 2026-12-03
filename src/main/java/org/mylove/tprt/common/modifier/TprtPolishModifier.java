@@ -22,17 +22,11 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import java.util.List;
 
 /** Standalone TPRT polish base modifier and tool stat, replacing external SakuraTinker PolishModifier. */
-public abstract class TprtPolishModifier extends Modifier implements TooltipModifierHook {
+public abstract class TprtPolishModifier extends TprtAllInOneModifier implements TooltipModifierHook {
     public static final ResourceLocation POLISH_KEY = Tprt.getResource("polish");
     public static final FloatToolStat POLISH_STAT = ToolStats.register(
             new FloatToolStat(new ToolStatId(Tprt.MODID, "polish"), 0xFFE5C158, 0.0f, 0.0f, 100000.0f)
     );
-
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.TOOLTIP);
-    }
 
     public int getPolish(IToolStackView tool) {
         if (tool == null) return 0;

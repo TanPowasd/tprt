@@ -14,12 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -28,25 +22,14 @@ import slimeknights.tconstruct.tools.modules.armor.CounterModule;
 
 import java.util.UUID;
 
-public class Glow_armor extends TprtPolishModifier implements ToolStatsModifierHook, InventoryTickModifierHook, OnAttackedModifierHook, ModifyDamageModifierHook {
+public class Glow_armor extends TprtPolishModifier {
 
     UUID uuid = UUID.fromString("1875d098-ab0d-4244-9bcf-d89d0a08048d");
 
-    @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
-        hookBuilder.addHook(this, ModifierHooks.ON_ATTACKED);
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE);
-        hookBuilder.addHook(this, ModifierHooks.TOOL_STATS);
-    }
-
-    @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
         POLISH_STAT.add(builder, 50*modifier.getLevel());
     }
 
-    @Override
     public void onInventoryTick(IToolStackView iToolStackView, ModifierEntry modifierEntry, Level world, LivingEntity livingEntity, int i, boolean b, boolean b1, ItemStack itemStack) {
         if (world.isClientSide || !(livingEntity instanceof Player player)) return;
         if (player.tickCount % 20 != 0) return;
@@ -57,7 +40,6 @@ public class Glow_armor extends TprtPolishModifier implements ToolStatsModifierH
         }
     }
 
-    @Override
     public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext context, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
         int x = getPolish(iToolStackView);
         if (x > 100){
@@ -72,7 +54,6 @@ public class Glow_armor extends TprtPolishModifier implements ToolStatsModifierH
         }
     }
 
-    @Override
     public float modifyDamageTaken(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext context, EquipmentSlot equipmentSlot, DamageSource damageSource, float amount, boolean b) {
         LivingEntity entity =context.getEntity();
         float x = 1f;

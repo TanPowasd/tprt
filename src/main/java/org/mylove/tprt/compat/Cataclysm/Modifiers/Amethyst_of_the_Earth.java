@@ -8,8 +8,6 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.tools.context.EquipmentChangeContext;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import java.util.Map;
@@ -23,13 +21,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
-import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook;
 import slimeknights.tconstruct.library.modifiers.modules.technical.SlotInChargeModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
@@ -39,8 +34,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 
-public class Amethyst_of_the_Earth extends Modifier implements OnAttackedModifierHook, AttributesModifierHook,
-        InventoryTickModifierHook, EquipmentChangeModifierHook {
+public class Amethyst_of_the_Earth extends TprtAllInOneModifier {
     private static final ModifierId PROTECTION = new ModifierId("tprt", "amethyst_protection");
     private static final ResourceLocation NATURE_HEAL = new ResourceLocation("cataclysm", "nature_heal");
     private static final UUID SYNERGY_UUID = UUID.fromString("6db8a979-a3c2-4a99-a7cd-a6028ed23ec1");
@@ -88,7 +82,6 @@ public class Amethyst_of_the_Earth extends Modifier implements OnAttackedModifie
         return active;
     }
 
-    @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level level,
                                 LivingEntity holder, int slot, boolean selected,
                                 boolean isEquipped, ItemStack stack) {
@@ -101,17 +94,14 @@ public class Amethyst_of_the_Earth extends Modifier implements OnAttackedModifie
         }
     }
 
-    @Override
     public void onEquip(IToolStackView tool, ModifierEntry modifier, EquipmentChangeContext context) {
         if (!context.getLevel().isClientSide) updateSynergy(context.getEntity(), context);
     }
 
-    @Override
     public void onUnequip(IToolStackView tool, ModifierEntry modifier, EquipmentChangeContext context) {
         if (!context.getLevel().isClientSide) updateSynergy(context.getEntity(), context);
     }
 
-    @Override
     public void onEquipmentChange(IToolStackView tool, ModifierEntry modifier,
                                   EquipmentChangeContext context, EquipmentSlot slot) {
         if (!context.getLevel().isClientSide) updateSynergy(context.getEntity(), context);
@@ -119,15 +109,10 @@ public class Amethyst_of_the_Earth extends Modifier implements OnAttackedModifie
     public static final TinkerDataCapability.TinkerDataKey<SlotInChargeModule.SlotInCharge> SLOT_IN_CHARGE = TinkerDataCapability.TinkerDataKey.of(ModifierIds.amethyst_of_the_earth);
 
     @Override
-    protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
-        super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.ON_ATTACKED);
-        hookBuilder.addHook(this, ModifierHooks.ATTRIBUTES);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK, ModifierHooks.EQUIPMENT_CHANGE);
+    protected void registerFallbackHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
         hookBuilder.addModule(new SlotInChargeModule(SLOT_IN_CHARGE));
     }
 
-    @Override
     public void addAttributes(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentSlot equipmentSlot, BiConsumer<Attribute, AttributeModifier> biConsumer) {
         double amount = modifierEntry.getLevel() * 0.1;
         UUID slotUuid = ModifierLEVEL.UUIDFromWeapon(equipmentSlot, ModifierIds.amethyst_of_the_earth);
@@ -136,7 +121,6 @@ public class Amethyst_of_the_Earth extends Modifier implements OnAttackedModifie
         // ATTRIBUTES has no wearer context and must not advertise it as an unconditional modifier.
     }
 
-    @Override
     public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext context, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
         if (!SlotInChargeModule.isInCharge(context.getTinkerData(), SLOT_IN_CHARGE, equipmentSlot)) {
             return;
