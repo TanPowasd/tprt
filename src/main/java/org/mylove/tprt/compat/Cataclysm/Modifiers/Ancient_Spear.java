@@ -1,7 +1,6 @@
 package org.mylove.tprt.compat.Cataclysm.Modifiers;
 
 import com.github.L_Ender.cataclysm.entity.projectile.Sandstorm_Projectile;
-import com.ssakura49.sakuratinker.core.tools.modifiers.base.BaseModifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,6 +8,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
@@ -18,13 +18,13 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import java.util.Objects;
 
 
-public class Ancient_Spear extends BaseModifier {
+public class Ancient_Spear extends TprtAllInOneModifier {
 
+    @Override
     public boolean isNoLevels() {
         return true;
     }
 
-    @Override
     public void onLeftClickEmpty(IToolStackView tool, ModifierEntry entry, Player player, Level level, EquipmentSlot equipmentSlot) {
         ToolStack stack = Modifier.getHeldTool(player, EquipmentSlot.MAINHAND);
         if (stack != null) {
@@ -35,7 +35,6 @@ public class Ancient_Spear extends BaseModifier {
         }
     }
 
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifierEntry, ToolAttackContext context, float damageDealt) {
         LivingEntity entity = context.getAttacker();
         ToolStack stack = Modifier.getHeldTool(entity, EquipmentSlot.MAINHAND);

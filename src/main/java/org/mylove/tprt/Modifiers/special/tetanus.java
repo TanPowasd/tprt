@@ -1,26 +1,15 @@
 package org.mylove.tprt.Modifiers.special;
 
-import com.ssakura49.sakuratinker.core.tools.modifiers.base.BaseModifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class tetanus extends BaseModifier {
+public class tetanus extends TprtAllInOneModifier {
 
-    @Override
-    public boolean isNoLevels() {
-        return false;
-    }
-
-    @Override
-    public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        return damage;
-    }
-
-    @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity target = context.getLivingTarget();
         LivingEntity attacker = context.getAttacker();
