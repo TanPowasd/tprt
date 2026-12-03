@@ -1,7 +1,5 @@
 package org.mylove.tprt.compat.Iceandfire.Modifires;
 
-import com.ssakura49.sakura_library.capability.SakuraLibraryPlayerCapability;
-import com.ssakura49.sakura_library.proxy.CommonProxy;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,23 +10,25 @@ import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModifierLEVEL;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.SlotInChargeModule;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
+import slimeknights.tconstruct.library.tools.context.EquipmentChangeContext;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class The_dragon_lord extends NoLevelsModifier implements ModifyDamageModifierHook, InventoryTickModifierHook {
+public class The_dragon_lord extends NoLevelsModifier implements ModifyDamageModifierHook, InventoryTickModifierHook, EquipmentChangeModifierHook {
     public static final TinkerDataCapability.TinkerDataKey<SlotInChargeModule.SlotInCharge> SLOT_IN_CHARGE = TinkerDataCapability.TinkerDataKey.of(ModifierIds.The_dragon_lord);
+    private static final String DRAGON_FLY_TAG = "tprt_dragon_lord_fly";
 
     @Override
     protected void registerHooks(ModuleHookMap.@NotNull Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE);
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
+        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.INVENTORY_TICK, ModifierHooks.EQUIPMENT_CHANGE);
         hookBuilder.addModule(new SlotInChargeModule(SLOT_IN_CHARGE));
     }
 
@@ -66,13 +66,37 @@ public class The_dragon_lord extends NoLevelsModifier implements ModifyDamageMod
 
     @Override
     public void onInventoryTick(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, net.minecraft.world.level.@NotNull Level world, @NotNull LivingEntity entity, int itemSlot, boolean isSelected, boolean isCorrectSlot, @NotNull ItemStack stack) {
-        if (entity instanceof Player player) {
-            int X = ModifierLEVEL.getTotalArmorModifierlevel(entity, ModifierIds.The_dragon_lord);
-            if(X > 0){
-                float x = entity.getMaxHealth();
-                if (x >= 100){
-                    CommonProxy.getPlayerCapOptional(player).ifPresent(SakuraLibraryPlayerCapability::tickFlying);
+        if (!world.isClientSide && entity instanceof Player player) {
+            int level = ModifierLEVEL.getTotalArmorModifierlevel(entity, ModifierIds.The_dragon_lord);
+            if (level > 0 && entity.getMaxHealth() >= 100) {
+                if (!player.getAbilities().mayfly) {
+                    player.getAbilities().mayfly = true;
+                    player.onUpdateAbilities();
                 }
+                player.getPersistentData().putBoolean(DRAGON_FLY_TAG, true);
+            } else {
+                revokeDragonFlightIfGranted(player);
+            }
+        }
+    }
+
+    @Override
+    public void onUnequip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @NotNull EquipmentChangeContext context) {
+        if (!context.getLevel().isClientSide && context.getEntity() instanceof Player player) {
+            int remaining = ModifierLEVEL.getTotalArmorModifierlevel(player, ModifierIds.The_dragon_lord);
+            if (remaining <= 0 || player.getMaxHealth() < 100) {
+                revokeDragonFlightIfGranted(player);
+            }
+        }
+    }
+
+    private static void revokeDragonFlightIfGranted(Player player) {
+        if (player.getPersistentData().getBoolean(DRAGON_FLY_TAG)) {
+            player.getPersistentData().remove(DRAGON_FLY_TAG);
+            if (!player.isCreative() && !player.isSpectator()) {
+                player.getAbilities().mayfly = false;
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
             }
         }
     }

@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier",
   "allow_crystal": true,
   "inputs": [
@@ -15,11 +21,11 @@
     },
     {
       "item": "sakuratinker:eezo_ingot",
-      "amount_needed":4
+      "amount_needed": 4
     },
     {
       "item": "sakuratinker:eezo_ingot",
-      "amount_needed":4
+      "amount_needed": 4
     }
   ],
   "level": {

@@ -1,18 +1,24 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier",
   "allow_crystal": true,
   "inputs": [
     {
       "item": "sakuratinker:cold_iron_alloy",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "sakuratinker:terracryst",
-      "amount_needed":4
+      "amount_needed": 4
     },
     {
       "item": "sakuratinker:cold_iron_alloy",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "sakuratinker:eezo_ingot"

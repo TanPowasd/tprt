@@ -20,6 +20,7 @@ public class PacketHandler {
         INSTANCE.messageBuilder(PlayerLeftClickEmpty.class, id++, NetworkDirection.PLAY_TO_SERVER).decoder(PlayerLeftClickEmpty::new).encoder(PlayerLeftClickEmpty::toByte).consumerMainThread(PlayerLeftClickEmpty::handle).add();
         INSTANCE.messageBuilder(SoulArrowVisualPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(SoulArrowVisualPacket::new).encoder(SoulArrowVisualPacket::encode).consumerMainThread(SoulArrowVisualPacket::handle).add();
         INSTANCE.messageBuilder(ChthollyHudSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(ChthollyHudSyncPacket::new).encoder(ChthollyHudSyncPacket::encode).consumerMainThread(ChthollyHudSyncPacket::handle).add();
+        INSTANCE.messageBuilder(PoolHudSyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT).decoder(PoolHudSyncPacket::new).encoder(PoolHudSyncPacket::encode).consumerMainThread(PoolHudSyncPacket::handle).add();
         initialized = true;
     }
 

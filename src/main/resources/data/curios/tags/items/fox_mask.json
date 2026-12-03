@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "sakuratinker:fox_mask"
+    { "id": "sakuratinker:fox_mask", "required": false }
   ]
 }

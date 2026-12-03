@@ -1,34 +1,26 @@
 {
-    "default": [
+  "default": [
+    {
+      "level": 1,
+      "name": "tprt:the_dragon_power"
+    }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
       {
-        "level": 3,
-        "name": "sakuratinker:dragon_martyr"
+        "level": 1,
+        "name": "tconstruct:dragonborn"
       },
       {
         "level": 1,
-        "name": "tprt:the_dragon_power"
+        "name": "tprt:the_dragon_lord"
       }
     ],
-    "perStat": {
-      "tconstruct:armor": [
-        {
-            "level": 3,
-            "name": "sakuratinker:dragon_soul"
-        },
-        {
-            "level": 1,
-            "name": "sakuratinker:breath_resistance"
-        },
-        {
-            "level": 1,
-            "name": "tprt:the_dragon_lord"
-        }
-      ],
-      "tconstruct:ranged": [
-          {
-            "level": 1,
-            "name": "tprt:mixeddragon_ranged"
-          }
-      ]
-    }
+    "tconstruct:ranged": [
+      {
+        "level": 1,
+        "name": "tprt:mixeddragon_ranged"
+      }
+    ]
   }
+}

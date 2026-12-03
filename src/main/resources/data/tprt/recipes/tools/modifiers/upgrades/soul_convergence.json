@@ -2,6 +2,10 @@
   "conditions": [
     {
       "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
+      "type": "forge:mod_loaded",
       "modid": "goety"
     }
   ],
@@ -14,23 +18,23 @@
   "inputs": [
     {
       "item": "goety:jade",
-      "amount_needed":16
+      "amount_needed": 16
     },
     {
       "item": "goety:dark_ingot",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "goety:ectoplasm",
-      "amount_needed":16
+      "amount_needed": 16
     },
     {
       "item": "goety:grave_dust",
-      "amount_needed":8
+      "amount_needed": 8
     },
     {
       "item": "goety:cursed_ingot",
-      "amount_needed":8
+      "amount_needed": 8
     }
   ],
   "level": {

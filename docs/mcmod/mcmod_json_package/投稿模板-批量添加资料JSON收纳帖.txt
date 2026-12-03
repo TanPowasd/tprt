@@ -1,0 +1,12 @@
+模组名称：[tprt]挚爱 — 魂樱工匠补充
+站内链接：https://www.mcmod.cn/class/21729.html
+模组版本：1.0.4.6
+游戏版本：1.20.1 Forge
+导出工具：IconRenderer / Effect Export 兼容格式（由模组源码资源与贴图按官方 1.20.1 格式打包生成）
+
+附件清单：tprt.json、tprt_effect.json（打包版：tprt-1.0.4.6-mcmod-json.zip）
+
+PS：
+1. 物品文件 tprt.json 共 27 项，包含全部常规工具/材料/熔融桶，已过滤隐藏彩蛋与未启用物品方块，并清除了龙神钢锭显示名中的 §6 格式化色码。
+2. 状态效果文件 tprt_effect.json 共 9 项（对应模组内 9 个带贴图效果；另 1 个 tprt:attack_shield 次数盾为隐身标记效果，无独立贴图未放入）。
+3. 本模组无生物实体，仅含 2 个非活体弹射物实体（幽灵之箭 tprt:phantom_arrow、诅咒沙尘暴 tprt:cursed_sandstorm），本次未附带实体文件。

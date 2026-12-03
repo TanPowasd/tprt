@@ -7,7 +7,8 @@
   "refmap": "tprt.refmap.json",
   "mixins": [
     "SmithingTransformRecipeMixin",
-    "AltarOfAmethystMixin"
+    "AltarOfAmethystMixin",
+    "LivingEntityPoolMixin"
   ],
   "client": [
     "LanceMovementMixin",

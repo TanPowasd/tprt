@@ -2,6 +2,10 @@
   "conditions": [
     {
       "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
+      "type": "forge:mod_loaded",
       "modid": "iceandfire"
     }
   ],
@@ -10,14 +14,14 @@
   "inputs": [
     {
       "item": "sakuratinker:bear_interest_ingot",
-      "amount_needed":4
+      "amount_needed": 4
     },
     {
       "item": "iceandfire:hydra_heart"
     },
     {
       "item": "sakuratinker:bear_interest_ingot",
-      "amount_needed":4
+      "amount_needed": 4
     }
   ],
   "result": "tprt:blood_of_hydra",

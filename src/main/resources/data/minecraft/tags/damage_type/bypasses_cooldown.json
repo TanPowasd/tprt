@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "tprt:tprt_pure_damage_type"
+    "tprt:tprt_pure_damage_type",
+    "tprt:damage_pool"
   ]
 }

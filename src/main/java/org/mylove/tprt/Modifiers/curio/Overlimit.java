@@ -1,12 +1,12 @@
 package org.mylove.tprt.Modifiers.curio;
 
-import com.ssakura49.tinkercuriolib.hook.TCLibHooks;
-import com.ssakura49.tinkercuriolib.hook.armor.CurioEquipmentChangeModifierHook;
-import com.ssakura49.tinkercuriolib.hook.armor.CurioTakeDamagePreModifierHook;
-import com.ssakura49.tinkercuriolib.hook.armor.CurioTakeDamagePostModifierHook;
-import com.ssakura49.tinkercuriolib.hook.combat.CurioDamageTargetPreModifierHook;
-import com.ssakura49.tinkercuriolib.hook.combat.CurioDamageTargetPostModifierHook;
-import com.ssakura49.tinkercuriolib.hook.interation.CurioInventoryTickModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPostModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPreModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioEquipmentChangeModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioTakeDamagePostModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioTakeDamagePreModifierHook;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -50,22 +50,24 @@ public final class Overlimit extends NoLevelsModifier implements CurioEquipmentC
     @Override
     protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, TCLibHooks.CURIO_EQUIPMENT_CHANGE, TCLibHooks.CURIO_TICK,
-                TCLibHooks.CURIO_DAMAGE_TARGET_PRE, TCLibHooks.CURIO_DAMAGE_TARGET_POST,
-                TCLibHooks.CURIO_TAKE_DAMAGE_PRE, TCLibHooks.CURIO_TAKE_DAMAGE_POST);
+        builder.addHook(this, TprtCurioHooks.CURIO_EQUIPMENT_CHANGE, TprtCurioHooks.CURIO_TICK,
+                TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE, TprtCurioHooks.CURIO_DAMAGE_TARGET_POST,
+                TprtCurioHooks.CURIO_TAKE_DAMAGE_PRE, TprtCurioHooks.CURIO_TAKE_DAMAGE_POST);
     }
 
     private static boolean validInSlot(ItemStack stack, String slot) {
         if (!slot.equals("tinker_charm") && !slot.equals("curio")) return false;
-        if (stack.isEmpty() || !stack.is(CHARM) || !ToolStack.isInitialized(stack)
-                || !stack.is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", slot)))) return false;
+        if (stack.isEmpty() || !(stack.getItem() instanceof slimeknights.tconstruct.library.tools.item.IModifiable)
+                || !ToolStack.isInitialized(stack)) return false;
+        if (!stack.is(CHARM) && !stack.is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", slot)))) {
+            return false;
+        }
         var tool = ToolStack.from(stack);
         return !tool.isBroken() && tool.getModifierLevel(ID) > 0;
     }
 
-    /** Select one valid equipped charm. TCLib dispatch excludes cosmetics, but not broken tools. */
+    /** Select one valid equipped charm without depending on external sakuratinker/tinkercuriolib mods. */
     private boolean wearing(LivingEntity entity, SlotContext excluded) {
-        if (!net.minecraftforge.fml.ModList.get().isLoaded("sakuratinker")) return false;
         var inventory = CuriosApi.getCuriosInventory(entity).resolve();
         if (inventory.isEmpty()) return false;
         for (var slot : inventory.get().getCurios().entrySet()) {

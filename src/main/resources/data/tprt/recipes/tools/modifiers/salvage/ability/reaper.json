@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier_salvage",
   "modifier": "tprt:reaper",
   "slots": {

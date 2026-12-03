@@ -1,11 +1,11 @@
 package org.mylove.tprt.Modifiers.curio;
 
-import com.ssakura49.tinkercuriolib.hook.TCLibHooks;
-import com.ssakura49.tinkercuriolib.hook.armor.CurioEquipmentChangeModifierHook;
-import com.ssakura49.tinkercuriolib.hook.behavior.CurioAttributeModifierHook;
-import com.ssakura49.tinkercuriolib.hook.combat.CurioDamageTargetPreModifierHook;
-import com.ssakura49.tinkercuriolib.hook.interation.CurioInventoryTickModifierHook;
-import com.ssakura49.tinkercuriolib.hook.ranged.CurioProjectileLaunchModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioAttributeModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioDamageTargetPreModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioEquipmentChangeModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioProjectileLaunchModifierHook;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -54,22 +54,24 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
     @Override
     protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, TCLibHooks.CURIO_ATTRIBUTE, TCLibHooks.CURIO_TICK,
-                TCLibHooks.CURIO_EQUIPMENT_CHANGE, TCLibHooks.CURIO_PROJECTILE_LAUNCH,
-                TCLibHooks.CURIO_DAMAGE_TARGET_PRE);
+        builder.addHook(this, TprtCurioHooks.CURIO_ATTRIBUTE, TprtCurioHooks.CURIO_TICK,
+                TprtCurioHooks.CURIO_EQUIPMENT_CHANGE, TprtCurioHooks.CURIO_PROJECTILE_LAUNCH,
+                TprtCurioHooks.CURIO_DAMAGE_TARGET_PRE);
     }
 
     private static boolean validInSlot(ItemStack stack, String slot) {
         if (!slot.equals("tinker_charm") && !slot.equals("curio")) return false;
-        if (stack.isEmpty() || !stack.is(CHARM) || !ToolStack.isInitialized(stack)
-                || !stack.is(TagKey.create(Registries.ITEM, new ResourceLocation("curios", slot)))) return false;
+        if (stack.isEmpty() || !(stack.getItem() instanceof slimeknights.tconstruct.library.tools.item.IModifiable)
+                || !ToolStack.isInitialized(stack)) return false;
+        if (!stack.is(CHARM) && !stack.is(TagKey.create(Registries.ITEM, new ResourceLocation("curios", slot)))) {
+            return false;
+        }
         ToolStack tool = ToolStack.from(stack);
         return !tool.isBroken() && tool.getModifierLevel(ID) > 0;
     }
 
     /** Only functional Curios stacks count, never cosmetic, held or inventory stacks. */
     private static boolean wearing(LivingEntity entity, SlotContext excluded) {
-        if (!net.minecraftforge.fml.ModList.get().isLoaded("sakuratinker")) return false;
         var inventory = CuriosApi.getCuriosInventory(entity).resolve();
         if (inventory.isEmpty()) return false;
         for (var slot : inventory.get().getCurios().entrySet()) {

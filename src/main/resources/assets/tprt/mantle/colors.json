@@ -218,6 +218,8 @@
     "before_i_vanish": "#6EC6FF",
     "even_as_the_sun_sets": "#6EC6FF",
     "all_permitted": "#FF5E7E",
-    "combat_echo": "#9ED8FF"
+    "combat_echo": "#9ED8FF",
+    "damage_buffer": "#FF8C42",
+    "vital_reservoir": "#34D399"
   }
 }

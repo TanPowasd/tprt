@@ -19,5 +19,6 @@ public class ModDamageSource {
     public static final ResourceKey<DamageType> CONVERTED_FIRE=create("converted_fire");
     public static final ResourceKey<DamageType> TPRT_MAGIC_DAMAGE_TYPE=create("tprt_magic_damage_type");
     public static final ResourceKey<DamageType> TPRT_PURE_DAMAGE_TYPE=create("tprt_pure_damage_type");
+    public static final ResourceKey<DamageType> TPRT_DAMAGE_POOL = create("damage_pool");
 
 }

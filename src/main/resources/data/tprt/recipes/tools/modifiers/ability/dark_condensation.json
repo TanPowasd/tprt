@@ -2,6 +2,10 @@
   "conditions": [
     {
       "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
+      "type": "forge:mod_loaded",
       "modid": "goety"
     }
   ],
@@ -16,7 +20,7 @@
     },
     {
       "item": "goety:forbidden_fragment",
-      "amount_needed":3
+      "amount_needed": 3
     },
     {
       "item": "goety:heart_of_the_night"

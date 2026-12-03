@@ -1,9 +1,12 @@
 {
-  "conditions": [{ "type": "forge:mod_loaded", "modid": "irons_spellbooks" }],
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "irons_spellbooks"
+  },
   "level_display": "tconstruct:default",
   "modules": [
     {
-      "type": "tinkercuriolib:multi_curio_attribute",
+      "type": "tprt:multi_curio_attribute",
       "attributes": [
         {
           "attribute": "irons_spellbooks:cast_time_reduction",

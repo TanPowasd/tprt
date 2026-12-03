@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier",
   "allow_crystal": true,
   "inputs": [
@@ -7,7 +13,7 @@
     },
     {
       "item": "minecraft:enchanted_golden_apple",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "sakuratinker:terracryst"

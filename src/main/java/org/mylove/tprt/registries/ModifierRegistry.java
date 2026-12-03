@@ -101,4 +101,8 @@ public class ModifierRegistry {
             MODIFIERS.register("before_i_vanish", before_i_vanish::new);
     public static final StaticModifier<even_as_the_sun_sets> EVEN_AS_THE_SUN_SETS =
             MODIFIERS.register("even_as_the_sun_sets", even_as_the_sun_sets::new);
+    public static final StaticModifier<org.mylove.tprt.Modifiers.armor.DamageBufferModifier> DAMAGE_BUFFER =
+            MODIFIERS.register("damage_buffer", org.mylove.tprt.Modifiers.armor.DamageBufferModifier::new);
+    public static final StaticModifier<org.mylove.tprt.Modifiers.common.VitalReservoirModifier> VITAL_RESERVOIR =
+            MODIFIERS.register("vital_reservoir", org.mylove.tprt.Modifiers.common.VitalReservoirModifier::new);
 }

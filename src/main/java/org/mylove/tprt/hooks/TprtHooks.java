@@ -9,6 +9,7 @@ public class TprtHooks {
     public static final ModuleHook<KillingHook> KILLING_HOOK;
     public static final ModuleHook<DamageRedirectHook> DAMAGE_REDIRECT_HOOK;
     public static final ModuleHook<LeftClickModifierHook> LEFT_CLICK ;
+    public static final ModuleHook<PoolModifierHook> POOL_HOOK;
 
     static {
         KILLING_HOOK = ModifierHooks.register(
@@ -30,6 +31,13 @@ public class TprtHooks {
                 LeftClickModifierHook.class,
                 LeftClickModifierHook.AllMerger::new,
                 new LeftClickModifierHook() {}
+        );
+
+        POOL_HOOK = ModifierHooks.register(
+                ResourceLocation.fromNamespaceAndPath(Tprt.MODID, "pool_policy"),
+                PoolModifierHook.class,
+                PoolModifierHook.AllMerge::new,
+                new PoolModifierHook() {}
         );
     }
 }

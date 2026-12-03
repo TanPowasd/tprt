@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 2,
+  "projectName": "TPRT Developer Atlas",
+  "modpackSources": {
+    "modpackPath": "",
+    "extraRepoPaths": [],
+    "scanWorkspaceLibs": true,
+    "scanGradleTinkersCache": true
+  },
+  "ignoredDirs": [
+    ".git",
+    ".gradle",
+    ".idea",
+    ".workbuddy",
+    "build",
+    "bin",
+    "target",
+    "run",
+    "runs",
+    "node_modules",
+    "__pycache__"
+  ],
+  "languageColors": {
+    "Java": "#f89820",
+    "Rust": "#dea584",
+    "Python": "#3572A5",
+    "JSON": "#6ee7b7",
+    "Groovy/Gradle": "#4298b8",
+    "TOML": "#9c4221",
+    "JavaScript": "#f1e05a",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Markdown": "#94a3b8",
+    "C/C++": "#555555",
+    "Zig": "#ec915c",
+    "Go": "#00ADD8",
+    "Kotlin": "#A97BFF",
+    "Lua": "#000080",
+    "GLSL": "#5686a5",
+    "TypeScript": "#3178c6"
+  },
+  "modules": [
+    {
+      "id": "rust_pool_native",
+      "name": "Rust 原生双池与清洗引擎",
+      "pathPrefixes": ["native/tprt_pool"],
+      "primaryLanguage": "Rust",
+      "layer": "native",
+      "role": "脱离 JVM 堆的权威双池账本、防反射令牌锁、3 档黑白名单规则引擎与批量 Tick 演算",
+      "interfaces": [
+        { "target": "java_pool_runtime", "kind": "JNI FFI (cdylib)", "detail": "Java_org_mylove_tprt_pool_NativePoolBridge_*" }
+      ]
+    },
+    {
+      "id": "java_pool_runtime",
+      "name": "Java 双池桥接与拦截调度",
+      "pathPrefixes": ["src/main/java/org/mylove/tprt/pool"],
+      "primaryLanguage": "Java",
+      "layer": "core",
+      "role": "JNI 加载与纯 Java 等价兜底、Forge 战斗事件拦截、Config 热重载、玩家 NBT 持久化与 S2C 同步调度",
+      "interfaces": [
+        { "target": "rust_pool_native", "kind": "JNI Bridge", "detail": "NativePoolBridge -> tprt_pool.dll" },
+        { "target": "forge_mixins", "kind": "Guard Callbacks", "detail": "interceptSetHealth / interceptDie / Tokens" },
+        { "target": "client_hud", "kind": "S2C Sync", "detail": "PoolHudSyncPacket -> PoolSyncData" }
+      ]
+    },
+    {
+      "id": "forge_mixins",
+      "name": "SpongePowered Mixin 底层注入",
+      "pathPrefixes": ["src/main/java/org/mylove/tprt/mixin", "src/main/resources/tprt.mixins.json"],
+      "primaryLanguage": "Java",
+      "layer": "bytecode",
+      "role": "LivingEntity 血量/死亡底层防绕过、紫水晶祭坛联动、匠魂锻造与骑枪动作注入",
+      "interfaces": [
+        { "target": "java_pool_runtime", "kind": "Guard Callbacks", "detail": "LivingEntityPoolMixin" }
+      ]
+    },
+    {
+      "id": "modifiers_re",
+      "name": "「挚爱 (Chtholly)」专属词条体系",
+      "pathPrefixes": ["src/main/java/org/mylove/tprt/Modifiers/re", "src/main/java/org/mylove/tprt/common/chtholly"],
+      "primaryLanguage": "Java",
+      "layer": "gameplay",
+      "role": "瑟尼欧里斯、末日三问、最幸福的女孩、终末挽歌、在消失之前、纵使日薄西山与共有战斗辅助工具",
+      "interfaces": [
+        { "target": "client_hud", "kind": "S2C Sync", "detail": "ChthollyHudSyncPacket -> TprtDestinyHud" },
+        { "target": "java_pool_runtime", "kind": "Bridge Read", "detail": "延迟伤害池只读/中和桥接" }
+      ]
+    },
+    {
+      "id": "modifiers_core",
+      "name": "通用与流派匠魂词条库",
+      "pathPrefixes": [
+        "src/main/java/org/mylove/tprt/Modifiers/armor",
+        "src/main/java/org/mylove/tprt/Modifiers/common",
+        "src/main/java/org/mylove/tprt/Modifiers/curio",
+        "src/main/java/org/mylove/tprt/Modifiers/exclusive",
+        "src/main/java/org/mylove/tprt/Modifiers/melee",
+        "src/main/java/org/mylove/tprt/Modifiers/range",
+        "src/main/java/org/mylove/tprt/Modifiers/ranged",
+        "src/main/java/org/mylove/tprt/Modifiers/special",
+        "src/main/java/org/mylove/tprt/common/modifier"
+      ],
+      "primaryLanguage": "Java",
+      "layer": "gameplay",
+      "role": "近战/远程/护甲/饰品/特殊词条逻辑实现与双池配套词条",
+      "interfaces": [
+        { "target": "registries_hooks", "kind": "ModuleHook", "detail": "ModifierHooks & TprtHooks" }
+      ]
+    },
+    {
+      "id": "compat_integrations",
+      "name": "跨模组联动层 (Compat)",
+      "pathPrefixes": ["src/main/java/org/mylove/tprt/compat"],
+      "primaryLanguage": "Java",
+      "layer": "compat",
+      "role": "Iron's Spellbooks / Cataclysm / Create / IceAndFire / Goety / Immortalers' Delight / ClouderTinker 条件联动",
+      "interfaces": [
+        { "target": "registries_hooks", "kind": "Conditional Register", "detail": "ModListUtil 条件加载" }
+      ]
+    },
+    {
+      "id": "registries_hooks",
+      "name": "核心注册表、网络与自定义 Hook",
+      "pathPrefixes": [
+        "src/main/java/org/mylove/tprt/Tprt.java",
+        "src/main/java/org/mylove/tprt/registries",
+        "src/main/java/org/mylove/tprt/hooks",
+        "src/main/java/org/mylove/tprt/network",
+        "src/main/java/org/mylove/tprt/event"
+      ],
+      "primaryLanguage": "Java",
+      "layer": "core",
+      "role": "物品/流体/词条/伤害类型注册、PacketHandler 通道、TprtHooks 自定义匠魂钩子",
+      "interfaces": []
+    },
+    {
+      "id": "client_hud",
+      "name": "客户端渲染与《命运2》HUD",
+      "pathPrefixes": ["src/main/java/org/mylove/tprt/client"],
+      "primaryLanguage": "Java",
+      "layer": "client",
+      "role": "TprtDestinyHud 状态条与左侧流、自定义武器模型/粒子/骑枪姿态渲染",
+      "interfaces": []
+    },
+    {
+      "id": "datapack_resources",
+      "name": "数据包与本地化资产 (JSON)",
+      "pathPrefixes": ["src/main/resources/data", "src/main/resources/assets"],
+      "primaryLanguage": "JSON",
+      "layer": "data",
+      "role": "匠魂材料属性/特性、JSON 词条、合成配方、伤害类型标签、语言文件与贴图模型",
+      "interfaces": []
+    },
+    {
+      "id": "build_and_tooling",
+      "name": "Gradle 构建、测试与开发者工具",
+      "pathPrefixes": ["build.gradle", "settings.gradle", "gradle.properties", "src/test", "tools/dev-visualizer", "docs"],
+      "primaryLanguage": "Groovy/Gradle",
+      "layer": "tooling",
+      "role": "ForgeGradle + MixinGradle + Cargo 自动构建编排、JUnit 5 对等测试与外部可视化工具",
+      "interfaces": [
+        { "target": "rust_pool_native", "kind": "Build Pipeline", "detail": "buildRustNative -> cargo build --release" }
+      ]
+    }
+  ],
+  "executionFlows": [
+    {
+      "id": "damage_sanitize_flow",
+      "title": "伤害接管、清洗与防 MS 圈链路",
+      "trigger": "实体受击 hurt() 或外部直接调用 setHealth(0) / die()",
+      "description": "展示一条伤害/篡改指令如何穿过 Mixin、Forge 事件、JNI 边界进入 Rust 原生清洗引擎与双池账本，最终决定放行、截留或彻底拦截。",
+      "branches": [
+        { "id": "normal", "label": "常规伤害分流 (Normal)" },
+        { "id": "ms_wash", "label": "MS 圈黑名单强制洗白 (Blacklist Wash)" },
+        { "id": "sethealth_bypass", "label": "绕过 hurt() 直接 setHealth(0) 篡改" },
+        { "id": "whitelist", "label": "白名单内部池伤放行 (tprt:damage_pool)" }
+      ],
+      "nodes": [
+        {
+          "id": "entry_hurt",
+          "label": "hurt(source, amount)",
+          "sub": "原版/模组发起伤害",
+          "lang": "Java",
+          "x": 40, "y": 60,
+          "file": "src/main/java/org/mylove/tprt/pool/PoolForgeEvents.java",
+          "symbol": "PoolForgeEvents.onLivingAttack",
+          "detail": "Forge 最高优先级 LivingAttackEvent(HIGHEST) 接管入口，先剔除 NaN/Infinity 并检查伤害源分级。"
+        },
+        {
+          "id": "entry_sethealth",
+          "label": "setHealth(0) / die()",
+          "sub": "绕过 hurt 的直接改血",
+          "lang": "Bytecode/Mixin",
+          "x": 40, "y": 230,
+          "file": "src/main/java/org/mylove/tprt/mixin/LivingEntityPoolMixin.java",
+          "symbol": "LivingEntityPoolMixin.tprt$guardSetHealth",
+          "detail": "在 LivingEntity#setHealth 与 die() HEAD 注入，无内部合法令牌的向下扣血会立刻触发 StackWalker 溯源。"
+        },
+        {
+          "id": "java_mgr",
+          "label": "EntityPoolManager",
+          "sub": "源缓存与策略入口",
+          "lang": "Java",
+          "x": 270, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/EntityPoolManager.java",
+          "symbol": "handleLivingAttack / interceptSetHealth",
+          "detail": "将 DamageType/类/攻击者/调用栈压缩为整型 sourceId 句柄，免除战斗热路径的字符串跨界分配。"
+        },
+        {
+          "id": "jni_bridge",
+          "label": "JNI NativePoolBridge",
+          "sub": "原始类型跨界零分配",
+          "lang": "JNI/FFI",
+          "x": 490, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/NativePoolBridge.java",
+          "symbol": "nativeProcessIncomingDamage / nativeProcessSetHealthGuard",
+          "detail": "仅传 uuidHi/Lo、sourceId、float 与 ThreadLocal 5 元素缓冲区，纳秒级跨入原生内存。"
+        },
+        {
+          "id": "rust_rules",
+          "label": "Rust RuleEngine",
+          "sub": "3 档黑白名单分类",
+          "lang": "Rust",
+          "x": 700, "y": 60,
+          "file": "native/tprt_pool/src/rules.rs",
+          "symbol": "RuleEngine::classify_source",
+          "detail": "O(1) 判定 Whitelist / Normal / BlacklistWash / BlacklistImmune；tprt:damage_pool 恒定白名单。"
+        },
+        {
+          "id": "rust_ledger",
+          "label": "Rust LedgerState",
+          "sub": "钳制清洗 + 双池中和",
+          "lang": "Rust",
+          "x": 700, "y": 230,
+          "file": "native/tprt_pool/src/ledger.rs",
+          "symbol": "process_incoming_damage / process_set_health_guard",
+          "detail": "黑名单钳制并 100% 洗入伤害池；常规伤害按比例入池，并优先用恢复池救急与 1:1 中和。"
+        },
+        {
+          "id": "outcome_apply",
+          "label": "事件回写 / 拦截取消",
+          "sub": "护甲折算或撤销掉血",
+          "lang": "Java",
+          "x": 920, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/EntityPoolManager.java",
+          "symbol": "handleLivingDamage / ci.cancel()",
+          "detail": "白名单直接放行；常规保留剩余 passthrough 扣血；黑名单取消下游事件；非法 setHealth 直接 ci.cancel() 保住原血量。"
+        }
+      ],
+      "steps": [
+        {
+          "branches": ["normal", "ms_wash", "whitelist"],
+          "from": "entry_hurt", "to": "java_mgr",
+          "payload": "LivingAttackEvent(source, rawAmount)",
+          "note": "① Forge 事件在 HIGHEST 优先级捕获伤害入口，拦截 NaN/Infinity。"
+        },
+        {
+          "branches": ["sethealth_bypass"],
+          "from": "entry_sethealth", "to": "java_mgr",
+          "payload": "unlicensed setHealth(0) + StackWalker",
+          "note": "① Mixin 在 LivingEntity#setHealth(HEAD) 发现未持令牌的向下扣血，抓取调用方包名。"
+        },
+        {
+          "branches": ["normal", "ms_wash", "sethealth_bypass", "whitelist"],
+          "from": "java_mgr", "to": "jni_bridge",
+          "payload": "(uuidHi, uuidLo, sourceId, amount, hp, maxHp)",
+          "note": "② Java 层从缓存取出整型 sourceId，通过 ThreadLocal 缓冲调用 JNI。"
+        },
+        {
+          "branches": ["normal", "ms_wash", "sethealth_bypass", "whitelist"],
+          "from": "jni_bridge", "to": "rust_rules",
+          "payload": "extern \"system\" fn -> classify_source(sourceId)",
+          "note": "③ Rust 原生侧在脱离 JVM 的内存中执行 O(1) 黑白名单分类。"
+        },
+        {
+          "branches": ["whitelist"],
+          "from": "rust_rules", "to": "outcome_apply",
+          "payload": "TIER_WHITELIST -> FLAG_PASSTHROUGH",
+          "note": "④ 命中白名单（如 tprt:damage_pool），直接跳过拦截原样放行。"
+        },
+        {
+          "branches": ["normal", "ms_wash", "sethealth_bypass"],
+          "from": "rust_rules", "to": "rust_ledger",
+          "payload": "tier + amount -> sanitize & neutralize",
+          "note": "④ Rust 账本执行上限钳制、伤害入池与恢复池 1:1 中和计算。"
+        },
+        {
+          "branches": ["normal", "ms_wash", "sethealth_bypass"],
+          "from": "rust_ledger", "to": "outcome_apply",
+          "payload": "flags + passthrough + updated pools",
+          "note": "⑤ 返回结果给 Java：常规写回剩余扣血；黑名单取消下游事件；setHealth 撤销改血并完成洗入。"
+        }
+      ]
+    },
+    {
+      "id": "tick_sync_flow",
+      "title": "每 Tick 批量缓释与 HUD 同步链路",
+      "trigger": "ServerTickEvent.END (每 1 tick 仅跨 1 次 JNI)",
+      "description": "展示服务端每个游戏刻如何把所有活跃实体的血量打包一次送入 Rust 批量演算，再按需回写伤害/治疗与推送增量 HUD 网络包。",
+      "branches": [
+        { "id": "all", "label": "完整 Tick 批量链路" }
+      ],
+      "nodes": [
+        {
+          "id": "tick_evt",
+          "label": "ServerTickEvent.END",
+          "sub": "每刻触发 1 次",
+          "lang": "Java",
+          "x": 40, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/PoolForgeEvents.java",
+          "symbol": "PoolForgeEvents.onServerTick",
+          "detail": "每个服务端 Tick 结束时驱动一次全实体池结算。"
+        },
+        {
+          "id": "pack_arrays",
+          "label": "EntityPoolManager",
+          "sub": "打包平行数组 + 末日三问桥接",
+          "lang": "Java",
+          "x": 270, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/EntityPoolManager.java",
+          "symbol": "tickAllEntities",
+          "detail": "复用基础类型数组收集场上实体 UUID/HP/MaxHP，并顺带检测绕过 setHealth 的直接 DataAccessor 改写。"
+        },
+        {
+          "id": "jni_batch",
+          "label": "nativeTickBatch",
+          "sub": "单次 JNI 批量过界",
+          "lang": "JNI/FFI",
+          "x": 490, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/NativePoolBridge.java",
+          "symbol": "nativeTickBatch",
+          "detail": "无论场上有多少只实体，每 Tick 仅产生 1 次 JNI 调用。"
+        },
+        {
+          "id": "rust_batch",
+          "label": "Rust tick_batch",
+          "sub": "批量中和 + 百分比缓释",
+          "lang": "Rust",
+          "x": 700, "y": 145,
+          "file": "native/tprt_pool/src/ledger.rs",
+          "symbol": "LedgerState::tick_batch",
+          "detail": "在 Rust 连续内存中计算 1:1 中和、伤害池百分比流逝、恢复池按满血策略释放与非玩家自动清理。"
+        },
+        {
+          "id": "apply_hurt_heal",
+          "label": "执行 hurt / heal",
+          "sub": "tprt:damage_pool + 合法令牌",
+          "lang": "Java",
+          "x": 920, "y": 60,
+          "file": "src/main/java/org/mylove/tprt/pool/EntityPoolManager.java",
+          "symbol": "entity.hurt(TPRT_DAMAGE_POOL) / heal()",
+          "detail": "仅对非零输出实体调用标准 hurt/heal，兼容金心护盾与免死机制，带防递归锁。"
+        },
+        {
+          "id": "hud_sync",
+          "label": "HUD 增量同步渲染",
+          "sub": "4 tick 节流 S2C 封包",
+          "lang": "Java",
+          "x": 920, "y": 230,
+          "file": "src/main/java/org/mylove/tprt/client/TprtDestinyHud.java",
+          "symbol": "PoolHudSyncManager -> TprtDestinyHud",
+          "detail": "仅在池数值发生变化时发送 PoolHudSyncPacket，刷新顶部《命运2》双池条与左侧状态流。"
+        }
+      ],
+      "steps": [
+        {
+          "branches": ["all"],
+          "from": "tick_evt", "to": "pack_arrays",
+          "payload": "serverGameTick",
+          "note": "① 服务端 Tick 结束，进入批量收集与 DataAccessor 血线兜底检查。"
+        },
+        {
+          "branches": ["all"],
+          "from": "pack_arrays", "to": "jni_batch",
+          "payload": "long[] uuid, float[] hp, maxHp (N entities)",
+          "note": "② 将 N 个活跃实体打包为连续原始数组，单次跨界。"
+        },
+        {
+          "branches": ["all"],
+          "from": "jni_batch", "to": "rust_batch",
+          "payload": "read_*_array -> LedgerState::tick_batch",
+          "note": "③ Rust 批量执行中和、伤害池衰变、恢复池释放并写出增量结果数组。"
+        },
+        {
+          "branches": ["all"],
+          "from": "rust_batch", "to": "apply_hurt_heal",
+          "payload": "out_dmg_to_apply[] / out_heal_to_apply[]",
+          "note": "④ Java 侧对需跳血/回血实体持合法令牌安全执行 hurt(tprt:damage_pool) 或 heal()。"
+        },
+        {
+          "branches": ["all"],
+          "from": "apply_hurt_heal", "to": "hud_sync",
+          "payload": "PoolHudSyncPacket (delta tenths)",
+          "note": "⑤ 若玩家池数值变化，发送轻量 S2C 包更新客户端 TprtDestinyHud。"
+        }
+      ]
+    },
+    {
+      "id": "startup_load_flow",
+      "title": "启动加载、DLL 释放与配置热重载链路",
+      "trigger": "Mod 构造 Tprt.<init> / ModConfigEvent",
+      "description": "展示 Mod 启动时如何识别操作系统架构、从 JAR 静默释放静态链接的 Rust DLL、校验 ABI v1 并在缺库平台上无感降级到纯 Java 后端。",
+      "branches": [
+        { "id": "native_ok", "label": "Windows x64 原生 Rust 加载" },
+        { "id": "fallback", "label": "Linux/macOS 无原生库降级" }
+      ],
+      "nodes": [
+        {
+          "id": "tprt_init",
+          "label": "Tprt.<init>",
+          "sub": "Mod 总入口初始化",
+          "lang": "Java",
+          "x": 40, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/Tprt.java",
+          "symbol": "Tprt(FMLJavaModLoadingContext)",
+          "detail": "注册 tprt-pool.toml 配置、PacketHandler 与全部词条注册表，并唤醒 PoolEngine。"
+        },
+        {
+          "id": "loader",
+          "label": "NativeLibraryLoader",
+          "sub": "OS/Arch 识别 + JAR 解压",
+          "lang": "Java",
+          "x": 280, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/NativeLibraryLoader.java",
+          "symbol": "ensureLoaded()",
+          "detail": "读取 /natives/windows-x86_64/tprt_pool.dll 按 SHA-256 缓存释放并调用 System.load。"
+        },
+        {
+          "id": "rust_abi",
+          "label": "Rust ABI 握手",
+          "sub": "tprt_pool.dll (ABI v1)",
+          "lang": "Rust",
+          "x": 540, "y": 60,
+          "file": "native/tprt_pool/src/lib.rs",
+          "symbol": "nativeGetAbiVersion -> 1",
+          "detail": "校验原生库与 Java 桥接层 ABI 版本号一致后，激活 NativePoolBridge。"
+        },
+        {
+          "id": "java_fallback",
+          "label": "JavaFallbackPoolBackend",
+          "sub": "等价纯 Java 镜像后端",
+          "lang": "Java",
+          "x": 540, "y": 230,
+          "file": "src/main/java/org/mylove/tprt/pool/JavaFallbackPoolBackend.java",
+          "symbol": "PoolEngine.backend()",
+          "detail": "若未打包当前平台原生库或启用 -Dtprt.forceJavaPool=true，无感切换至行为完全一致的纯 Java 实现。"
+        },
+        {
+          "id": "toml_sync",
+          "label": "TOML 黑白名单同步",
+          "sub": "tprt-pool.toml 热重载",
+          "lang": "TOML",
+          "x": 800, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/PoolConfig.java",
+          "symbol": "PoolConfig.syncRulesToBackend()",
+          "detail": "在配置加载与热重载时把白/黑名单规则下发至当前激活的 Rust 或 Java 后端并重算缓存。"
+        }
+      ],
+      "steps": [
+        {
+          "branches": ["native_ok", "fallback"],
+          "from": "tprt_init", "to": "loader",
+          "payload": "PoolEngine.backend()",
+          "note": "① Mod 初始化时触发后端单例加载。"
+        },
+        {
+          "branches": ["native_ok"],
+          "from": "loader", "to": "rust_abi",
+          "payload": "System.load(tprt_pool-<sha>.dll)",
+          "note": "② 命中内置原生库，释放到临时缓存并验证 ABI v1 握手成功。"
+        },
+        {
+          "branches": ["fallback"],
+          "from": "loader", "to": "java_fallback",
+          "payload": "UnsatisfiedLinkError / resource missing",
+          "note": "② 当前平台未内置原生库时，捕获异常并无缝切换为等价纯 Java 后端。"
+        },
+        {
+          "branches": ["native_ok"],
+          "from": "rust_abi", "to": "toml_sync",
+          "payload": "backend = rust-jni -> addRule(...)",
+          "note": "③ 将 tprt-pool.toml 中的黑白名单下发至 Rust 原生规则引擎。"
+        },
+        {
+          "branches": ["fallback"],
+          "from": "java_fallback", "to": "toml_sync",
+          "payload": "backend = java-fallback -> addRule(...)",
+          "note": "③ 将 tprt-pool.toml 中的黑白名单下发至 Java 兜底规则引擎。"
+        }
+      ]
+    },
+    {
+      "id": "modifier_policy_flow",
+      "title": "匠魂词条聚合与双池策略链路",
+      "trigger": "装备切换 LivingEquipmentChangeEvent / 攻击命中",
+      "description": "展示护甲（余震缓释）与武器/饰品（生息蓄池）等词条如何通过 TprtHooks.POOL_HOOK 聚合出实体专属的 PoolPolicy 并同步给 Rust。",
+      "branches": [
+        { "id": "all", "label": "词条聚合与战斗充能流" }
+      ],
+      "nodes": [
+        {
+          "id": "gear_scan",
+          "label": "装备与 Curios 扫描",
+          "sub": "6 槽位 + 饰品栏",
+          "lang": "Java",
+          "x": 40, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/pool/EntityPoolManager.java",
+          "symbol": "aggregateAndPushPolicy",
+          "detail": "扫描主副手、四件护甲与 Curios 栏位中未破损的匠魂工具/饰品。"
+        },
+        {
+          "id": "mod_buffer",
+          "label": "余震缓释 (damage_buffer)",
+          "sub": "防御槽 · 入池分流与降速",
+          "lang": "Java",
+          "x": 300, "y": 60,
+          "file": "src/main/java/org/mylove/tprt/Modifiers/armor/DamageBufferModifier.java",
+          "symbol": "contributePoolPolicy",
+          "detail": "每级将 15%（上限 75%）伤害转入伤害池，并开启伤害源清洗与防绕过保护。"
+        },
+        {
+          "id": "mod_reservoir",
+          "label": "生息蓄池 (vital_reservoir)",
+          "sub": "能力槽 · 治疗/战斗蓄池",
+          "lang": "Java",
+          "x": 300, "y": 230,
+          "file": "src/main/java/org/mylove/tprt/Modifiers/common/VitalReservoirModifier.java",
+          "symbol": "contributePoolPolicy / afterMeleeHit",
+          "detail": "将部分直接治疗与溢疗存入恢复池，并在近战/远程命中时持续为恢复池充能。"
+        },
+        {
+          "id": "pool_policy",
+          "label": "PoolPolicy 聚合",
+          "sub": "合并多部件策略参数",
+          "lang": "Java",
+          "x": 580, "y": 145,
+          "file": "src/main/java/org/mylove/tprt/hooks/PoolModifierHook.java",
+          "symbol": "PoolAggregationContext.toPolicy()",
+          "detail": "汇总截留比例、流逝速率、满血策略与中和开关，生成不可变 PoolPolicy。"
+        },
+        {
+          "id": "rust_set_policy",
+          "label": "Rust set_policy",
+          "sub": "写入原生实体策略",
+          "lang": "Rust",
+          "x": 850, "y": 145,
+          "file": "native/tprt_pool/src/ledger.rs",
+          "symbol": "LedgerState::set_policy",
+          "detail": "更新原生账本中该实体的策略参数，供后续每击清洗与每 Tick 演算直接读取。"
+        }
+      ],
+      "steps": [
+        {
+          "branches": ["all"],
+          "from": "gear_scan", "to": "mod_buffer",
+          "payload": "TprtHooks.POOL_HOOK (Armor)",
+          "note": "① 触发护甲上挂载的余震缓释词条贡献截留比例与流逝减缓。"
+        },
+        {
+          "branches": ["all"],
+          "from": "gear_scan", "to": "mod_reservoir",
+          "payload": "TprtHooks.POOL_HOOK (Weapon/Curio)",
+          "note": "① 触发武器或饰品上的生息蓄池词条贡献治疗蓄池与救急抵消比例。"
+        },
+        {
+          "branches": ["all"],
+          "from": "mod_buffer", "to": "pool_policy",
+          "payload": "deferRatio += 15%/lv, sanitize=true",
+          "note": "② 聚合防御策略到 PoolAggregationContext。"
+        },
+        {
+          "branches": ["all"],
+          "from": "mod_reservoir", "to": "pool_policy",
+          "payload": "directHeal/overflow/emergency ratios",
+          "note": "② 聚合恢复池策略到 PoolAggregationContext。"
+        },
+        {
+          "branches": ["all"],
+          "from": "pool_policy", "to": "rust_set_policy",
+          "payload": "nativeSetPolicy(uuid, 14 primitives)",
+          "note": "③ 将聚合后的策略通过原始类型 JNI 同步至 Rust 原生账本。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:casting_table",
   "cast": {
     "item": "minecraft:golden_apple"

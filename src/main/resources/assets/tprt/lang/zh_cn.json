@@ -976,5 +976,24 @@
   "message.tprt.sun_sets.hover_stored": "§b「望眼欲穿的守望」—— 守望之矢已驻留 (%s/%s)",
   "message.tprt.sun_sets.recall": "§6「我回来了……」—— %s 枚不归路标折返穿刺！(凝聚 +%s 支守望之矢)",
 
-  "jei.tprt.amethyst_tool_blessing.info": "将常规匠魂工具放入紫水晶祭坛，等待6秒即可获得紫水晶庇佑。已有紫水晶庇佑的工具不能重复赐福。"
+  "jei.tprt.amethyst_tool_blessing.info": "将常规匠魂工具放入紫水晶祭坛，等待6秒即可获得紫水晶庇佑。已有紫水晶庇佑的工具不能重复赐福。",
+  "death.attack.tprt_damage_pool": "%1$s 被伤害池的余震吞噬了",
+  "death.attack.tprt_damage_pool.player": "%1$s 在与 %2$s 战斗时被伤害池余震吞噬了",
+  "hud.tprt.destiny.top.pools_both": "◆ 伤害池 %s · 恢复池 +%s",
+  "hud.tprt.destiny.top.pool_damage": "◆ 伤害池缓释 %s",
+  "hud.tprt.destiny.top.pool_heal": "◆ 恢复蓄池 +%s",
+  "hud.tprt.destiny.top.pool_sanitize": "◆ 伤害源清洗激活",
+  "hud.tprt.destiny.pool_damage": "伤害池缓释",
+  "hud.tprt.destiny.pool_heal": "恢复蓄池",
+  "hud.tprt.destiny.pool_sanitize": "伤害源清洗",
+  "modifier.tprt.damage_buffer": "余震缓释",
+  "modifier.tprt.damage_buffer.flavor": "洗去恶意的锋芒，交由时间缓缓承载。",
+  "modifier.tprt.damage_buffer.description": "启用伤害源清洗与底层防绕过保护（拦截异常伤害、黑名单来源以及未授权的直接 setHealth / die() 篡改）。每级将所受伤害的15%（最高75%）截留入伤害池按周期缓释，并适度放缓伤害池流逝速率。",
+  "tooltip.tprt.damage_buffer.defer": "§6伤害入池缓冲: §e%s%%§7 (源清洗已启用)",
+  "tooltip.tprt.damage_buffer.pool": "§6当前伤害池: §c%s",
+  "modifier.tprt.vital_reservoir": "生息蓄池",
+  "modifier.tprt.vital_reservoir.flavor": "存下的每一缕暖意，都会在危难时替你抵消伤痛。",
+  "modifier.tprt.vital_reservoir.description": "启用伤害源清洗，并将治疗与溢出治疗蓄入恢复池（每级将15%直接治疗与50%/75%/100%溢出治疗存入恢复池）。近战与弹射物命中也会为恢复池充能；恢复池可优先抵消即时伤害，并与伤害池按1:1自动中和。",
+  "tooltip.tprt.vital_reservoir.summary": "§a溢疗蓄池: §e%s%%§7 | §a战斗充能: §e%s%%",
+  "tooltip.tprt.vital_reservoir.pool": "§a当前恢复池: §2%s"
 }

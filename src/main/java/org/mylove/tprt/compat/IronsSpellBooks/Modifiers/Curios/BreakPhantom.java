@@ -1,8 +1,8 @@
 package org.mylove.tprt.compat.IronsSpellBooks.Modifiers.Curios;
 
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.ISSHooks;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.spellbook.SpellLevelModifierHook;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.tool.context.SpellAttackContext;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellAttackContext;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellLevelModifierHook;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
@@ -21,7 +21,7 @@ public class BreakPhantom extends CuriosModifier implements SpellLevelModifierHo
 
     protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, ISSHooks.SPELL_LEVEL);
+        builder.addHook(this, TprtIssHooks.SPELL_LEVEL);
     }
 
     @Override

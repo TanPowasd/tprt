@@ -1,12 +1,11 @@
 package org.mylove.tprt.compat.IronsSpellBooks.Modifiers;
 
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.ISSHooks;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.spellbook.SpellCastModifierHook;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.tool.context.SpellAttackContext;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.tool.item.base.ModifiableSpellBookItem;
-import com.ssakura49.tinkercuriolib.hook.TCLibHooks;
-import com.ssakura49.tinkercuriolib.hook.behavior.CurioAttributeModifierHook;
-import com.ssakura49.tinkercuriolib.hook.interation.CurioInventoryTickModifierHook;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellAttackContext;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellCastModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioAttributeModifierHook;
+import org.mylove.tprt.hooks.curio.TprtCurioHooks.CurioInventoryTickModifierHook;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.util.Utils;
@@ -19,6 +18,7 @@ import org.mylove.tprt.registries.ModBuffRegistry;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import top.theillusivec4.curios.api.SlotContext;
@@ -34,12 +34,12 @@ public class SpellGreed extends NoLevelsModifier implements SpellCastModifierHoo
 
     @Override protected void registerHooks(ModuleHookMap.Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, ISSHooks.ON_SPELL_CAST, TCLibHooks.CURIO_ATTRIBUTE, TCLibHooks.CURIO_TICK);
+        builder.addHook(this, TprtIssHooks.ON_SPELL_CAST, TprtCurioHooks.CURIO_ATTRIBUTE, TprtCurioHooks.CURIO_TICK);
     }
     private static boolean effective(LivingEntity entity) {
         if (!(entity instanceof Player player)) return false;
         ItemStack book = Utils.getPlayerSpellbookStack(player);
-        return book != null && !book.isEmpty() && book.getItem() instanceof ModifiableSpellBookItem
+        return book != null && !book.isEmpty() && book.getItem() instanceof IModifiable && ToolStack.isInitialized(book)
                 && ToolStack.from(book).getModifierLevel(org.mylove.tprt.compat.IronsSpellBooks.IssCompat.spell_greed.get()) > 0;
     }
     @Override public void onCast(IToolStackView tool, ModifierEntry entry, SpellAttackContext context, CastSource source) {

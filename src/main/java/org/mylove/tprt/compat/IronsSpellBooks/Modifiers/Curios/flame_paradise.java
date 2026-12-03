@@ -1,9 +1,9 @@
 package org.mylove.tprt.compat.IronsSpellBooks.Modifiers.Curios;
 
 
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.ISSHooks;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.library.hook.spellbook.SpellLevelModifierHook;
-import com.ssakura49.sakuratinker_tools.compat.irons_spellbooks.tool.context.SpellAttackContext;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellAttackContext;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks.SpellLevelModifierHook;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,7 +23,7 @@ public class flame_paradise extends CuriosModifier implements SpellLevelModifier
 
     protected void registerHooks(ModuleHookMap.@NotNull Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, ISSHooks.SPELL_LEVEL);
+        builder.addHook(this, TprtIssHooks.SPELL_LEVEL);
     }
 
     @Override

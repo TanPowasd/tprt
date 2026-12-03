@@ -23,6 +23,7 @@ import org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world;
 import org.mylove.tprt.Tprt;
 import org.mylove.tprt.common.chtholly.ChthollyDataKeys;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.pool.PoolSyncData;
 import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -109,10 +110,13 @@ public class TprtDestinyHud {
     private static final int COLOR_GOLD = 0xFFFFD166;
     private static final int COLOR_POOL_AMBER = 0xFFFF8C42;
     private static final int COLOR_COOLDOWN = 0xFF8E9AAF;
+    private static final int COLOR_POOL_HEAL = 0xFF34D399;
+    private static final int COLOR_POOL_SANITIZE = 0xFF38BDF8;
 
     static {
-        // 默认注册「挚爱 (chtholly)」全套词条状态收集器
+        // 默认注册「挚爱 (chtholly)」全套词条与通用双池状态收集器
         registerCollector(TprtDestinyHud::collectChthollyStatuses);
+        registerCollector(TprtDestinyHud::collectPoolStatuses);
     }
 
     /** 注册自定义状态收集器 (供后续其他材料词条或 Buff 接入命运2 HUD) */
@@ -132,6 +136,7 @@ public class TprtDestinyHud {
 
     private static void resetClientCache() {
         ChthollySyncData.clearClient();
+        PoolSyncData.clearClient();
         ACTIVE_SINCE.clear();
         cachedGameTime = Long.MIN_VALUE;
         cachedPlayerId = null;
@@ -186,15 +191,19 @@ public class TprtDestinyHud {
 
     private static void renderTopDestinyBar(GuiGraphics graphics, Font font, Player player, long gameTime, int screenWidth) {
         ChthollySyncData sync = ChthollySyncData.getClient();
+        PoolSyncData poolSync = PoolSyncData.getClient();
         int worldEndLevel = sync.weLevel();
         boolean charmActive = sync.hgActive();
+        float genericDmgPool = poolSync.damagePool();
+        float genericHealPool = poolSync.healPool();
+        boolean poolHudActive = poolSync.active() || genericDmgPool > 0.05f || genericHealPool > 0.05f;
 
-        if (worldEndLevel <= 0 && !charmActive) {
+        if (worldEndLevel <= 0 && !charmActive && !poolHudActive) {
             return;
         }
 
         int wePhase = worldEndLevel > 0 ? Math.max(1, sync.wePhase()) : 1;
-        float delayedPool = worldEndLevel > 0 ? sync.wePoolTenths() / 10.0f : 0.0f;
+        float delayedPool = (worldEndLevel > 0 ? sync.wePoolTenths() / 10.0f : 0.0f) + genericDmgPool;
         int berserkSec = worldEndLevel > 0 ? sync.weBerserkSec() : 0;
 
         float hgShield = charmActive ? sync.hgShieldTenths() / 10.0f : 0.0f;
@@ -269,6 +278,15 @@ public class TprtDestinyHud {
             graphics.fill(x0, y0 - 4, x0 + shieldWidth, y0 - 2, osColor);
         }
 
+        // 5.5) 下方恢复池蓄能条 (Recovery Pool)
+        boolean hasHealStrip = genericHealPool > 0.05f;
+        if (hasHealStrip) {
+            float healRatio = Mth.clamp(genericHealPool / maxHp, 0.0f, 1.0f);
+            int healWidth = Math.max(2, Math.round(barWidth * healRatio));
+            graphics.fill(x0, y0 + barHeight + 1, x0 + barWidth, y0 + barHeight + 3, 0x66090D14);
+            graphics.fill(x0, y0 + barHeight + 1, x0 + healWidth, y0 + barHeight + 3, COLOR_POOL_HEAL);
+        }
+
         // 6) 条下居中微缩状态副标题
         Component bannerText;
         int bannerColor;
@@ -291,6 +309,19 @@ public class TprtDestinyHud {
         } else if (overshield > 0.05f) {
             bannerText = Component.translatable("hud.tprt.destiny.top.overshield", String.format("%.1f", overshield));
             bannerColor = COLOR_AZURE;
+        } else if (genericDmgPool > 0.05f && genericHealPool > 0.05f) {
+            bannerText = Component.translatable("hud.tprt.destiny.top.pools_both",
+                    String.format("%.1f", genericDmgPool), String.format("%.1f", genericHealPool));
+            bannerColor = COLOR_POOL_SANITIZE;
+        } else if (genericDmgPool > 0.05f) {
+            bannerText = Component.translatable("hud.tprt.destiny.top.pool_damage", String.format("%.1f", genericDmgPool));
+            bannerColor = (genericDmgPool >= hp) ? COLOR_CRIMSON : COLOR_POOL_AMBER;
+        } else if (genericHealPool > 0.05f) {
+            bannerText = Component.translatable("hud.tprt.destiny.top.pool_heal", String.format("%.1f", genericHealPool));
+            bannerColor = COLOR_POOL_HEAL;
+        } else if (poolSync.active()) {
+            bannerText = Component.translatable("hud.tprt.destiny.top.pool_sanitize");
+            bannerColor = COLOR_POOL_SANITIZE;
         } else {
             return;
         }
@@ -300,7 +331,7 @@ public class TprtDestinyHud {
         graphics.pose().scale(scale, scale, 1.0f);
         int textWidth = font.width(bannerText);
         int drawX = Math.round((screenWidth / 2.0f - (textWidth * scale) / 2.0f) / scale);
-        int drawY = Math.round((y0 + barHeight + 3) / scale);
+        int drawY = Math.round((y0 + barHeight + (hasHealStrip ? 5 : 3)) / scale);
         graphics.drawString(font, bannerText, drawX, drawY, bannerColor, true);
         graphics.pose().popPose();
     }
@@ -746,6 +777,54 @@ public class TprtDestinyHud {
                     cdSec,
                     ratio,
                     COLOR_COOLDOWN
+            ));
+        }
+    }
+
+    // ============================================================
+    //  D. 通用「伤害池 / 恢复池 / 源清洗」状态收集器
+    // ============================================================
+
+    private static void collectPoolStatuses(Player player, long gameTime, List<StatusEntry> out) {
+        PoolSyncData poolSync = PoolSyncData.getClient();
+        float maxHp = Math.max(1.0f, player.getMaxHealth());
+        float dmgPool = poolSync.damagePool();
+        float healPool = poolSync.healPool();
+
+        if (dmgPool > 0.05f) {
+            boolean critical = dmgPool >= player.getHealth();
+            out.add(new StatusEntry(
+                    "pool_damage",
+                    critical ? Category.BURST : Category.COOLDOWN,
+                    Component.translatable("hud.tprt.destiny.pool_damage"),
+                    String.format("%.1f", dmgPool),
+                    0,
+                    Mth.clamp(dmgPool / maxHp, 0.05f, 1.0f),
+                    critical ? COLOR_CRIMSON : COLOR_POOL_AMBER
+            ));
+        }
+
+        if (healPool > 0.05f) {
+            out.add(new StatusEntry(
+                    "pool_heal",
+                    Category.BUFF,
+                    Component.translatable("hud.tprt.destiny.pool_heal"),
+                    String.format("%.1f", healPool),
+                    0,
+                    Mth.clamp(healPool / maxHp, 0.05f, 1.0f),
+                    COLOR_POOL_HEAL
+            ));
+        }
+
+        if (poolSync.active() && dmgPool <= 0.05f && healPool <= 0.05f) {
+            out.add(new StatusEntry(
+                    "pool_sanitize",
+                    Category.BUFF,
+                    Component.translatable("hud.tprt.destiny.pool_sanitize"),
+                    null,
+                    0,
+                    1.0f,
+                    COLOR_POOL_SANITIZE
             ));
         }
     }

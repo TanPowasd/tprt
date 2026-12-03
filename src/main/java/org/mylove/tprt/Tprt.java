@@ -40,6 +40,8 @@ public class Tprt {
         IEventBus modEventBus = context.getModEventBus();
         // Create the channel and register packet codecs before Forge locks network registration.
         org.mylove.tprt.network.PacketHandler.init();
+        context.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, org.mylove.tprt.pool.PoolConfig.SPEC, "tprt-pool.toml");
+        org.mylove.tprt.pool.PoolEngine.backend();
         ModFluids.register(modEventBus);
         TprtModCreativeTabs.register(modEventBus);
         ItemsRegistry.register(modEventBus);
@@ -60,6 +62,7 @@ public class Tprt {
             modEventBus.addListener(IssCompat::onEntityAttributes);
             IssCompat.ISS_FLUIDS.register(modEventBus);
             IssCompat.ISS_ITEMS.register(modEventBus);
+            MinecraftForge.EVENT_BUS.register(org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssEvents.class);
             LOGGER.info("Found Iron's Spellbooks, integration initializing……");
         }
         if (ModListUtil.IDLoaded) {
@@ -104,7 +107,10 @@ public class Tprt {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-
+        event.enqueueWork(() -> slimeknights.tconstruct.library.modifiers.modules.ModifierModule.LOADER.register(
+                getResource("multi_curio_attribute"),
+                org.mylove.tprt.common.modifier.modifierModule.TprtMultiCurioAttributeModule.LOADER
+        ));
     }
 
     // Add the example block item to the building blocks tab

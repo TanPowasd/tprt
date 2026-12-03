@@ -1,19 +1,26 @@
 {
-  "conditions": [
-    {
-      "type": "forge:or",
-      "values": [
-        {
-          "type": "tconstruct:config",
-          "prop": "force_integration_materials"
-        },
-        {
-          "type": "forge:mod_loaded",
-          "modid": "goety"
-        }
-      ]
-    }
-  ],
+  "condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "forge:mod_loaded",
+        "modid": "sakuratinker"
+      },
+      {
+        "type": "forge:or",
+        "values": [
+          {
+            "type": "tconstruct:config",
+            "prop": "force_integration_materials"
+          },
+          {
+            "type": "forge:mod_loaded",
+            "modid": "goety"
+          }
+        ]
+      }
+    ]
+  },
   "level_display": {
     "type": "tconstruct:unique",
     "first_unique": false,

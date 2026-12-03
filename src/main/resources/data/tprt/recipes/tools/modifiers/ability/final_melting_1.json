@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier",
   "allow_crystal": true,
   "check_trait_level": true,
@@ -8,18 +14,18 @@
     },
     {
       "item": "sakuratinker:terracryst",
-      "amount_needed":8
+      "amount_needed": 8
     },
     {
       "item": "sakuratinker:nihilite_ingot"
     },
     {
       "item": "sakuratinker:eezo_nugget",
-      "amount_needed":4
+      "amount_needed": 4
     },
     {
       "item": "sakuratinker:eezo_nugget",
-      "amount_needed":4
+      "amount_needed": 4
     }
   ],
   "level": {

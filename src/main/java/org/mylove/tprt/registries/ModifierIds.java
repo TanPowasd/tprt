@@ -28,6 +28,8 @@ public class ModifierIds {
     public static final ModifierId even_as_the_sun_sets = id("even_as_the_sun_sets");
     public static final ModifierId all_permitted = id("all_permitted");
     public static final ModifierId combat_echo = id("combat_echo");
+    public static final ModifierId damage_buffer = id("damage_buffer");
+    public static final ModifierId vital_reservoir = id("vital_reservoir");
 
     public static final ModifierId netherite_spell_book = id("netherite_spell_book");
     public static final ModifierId gold_spell_book = id("gold_spell_book");

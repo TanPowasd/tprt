@@ -1,14 +1,13 @@
 {
-  "conditions": [
-    { "type": "forge:mod_loaded",
-      "modid": "irons_spellbooks"
-    }
-  ],
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "irons_spellbooks"
+  },
   "level_display": "tconstruct:default",
   "modules": [
     {
       "type": "tconstruct:attribute",
-      "each_level": 1.00,
+      "each_level": 1.0,
       "operation": "multiply_base",
       "tooltip_style": "percent",
       "attribute": "minecraft:generic.movement_speed",

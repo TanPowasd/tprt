@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier_salvage",
   "modifier": "tprt:strengthen_for_charm_endurance",
   "slots": {

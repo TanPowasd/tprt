@@ -1,6 +1,10 @@
 {
   "conditions": [
     {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
       "type": "forge:or",
       "values": [
         {
@@ -26,7 +30,7 @@
     },
     {
       "amount": 90,
-      "fluid":"sakuratinker:molten_nihilite"
+      "fluid": "sakuratinker:molten_nihilite"
     }
   ],
   "result": {

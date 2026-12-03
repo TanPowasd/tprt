@@ -1,26 +1,32 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    }
+  ],
   "type": "tconstruct:modifier",
   "allow_crystal": true,
   "inputs": [
     {
       "item": "sakuratinker:echo_slimesteel",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "minecraft:redstone_block",
-      "amount_needed":16
+      "amount_needed": 16
     },
     {
       "item": "sakuratinker:echo_slimesteel",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "sakuratinker:steady_alloy",
-      "amount_needed":2
+      "amount_needed": 2
     },
     {
       "item": "sakuratinker:steady_alloy",
-      "amount_needed":2
+      "amount_needed": 2
     }
   ],
   "level": {

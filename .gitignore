@@ -122,3 +122,10 @@ note.md
 
 # agent workspace data (memory / logs)
 .workbuddy/
+
+# Rust build artifacts
+native/**/target/
+
+# Dev visualizer local state & python bytecode
+tools/dev-visualizer/.local_state.json
+**/__pycache__/

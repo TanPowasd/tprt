@@ -1,5 +1,13 @@
 {
-  "conditions": [ { "type": "forge:mod_loaded", "modid": "create" },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
     {
       "type": "forge:or",
       "values": [
@@ -24,7 +32,7 @@
       "item": "tprt:mixeddragon"
     }
   ],
-  "sequence":[
+  "sequence": [
     {
       "type": "create:deploying",
       "ingredients": [
@@ -135,7 +143,7 @@
       ]
     }
   ],
-  "transitionalItem":{
+  "transitionalItem": {
     "item": "tprt:forged_steel"
   }
 }

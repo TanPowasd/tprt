@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "sakuratinker:tinker_charm"
+    { "id": "sakuratinker:tinker_charm", "required": false }
   ]
 }

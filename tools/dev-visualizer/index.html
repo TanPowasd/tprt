@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPRT Developer Atlas · 架构 / 多语言 / 材料与词条可视化</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-chrome">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark">TPRT</span>
+        <span class="brand-sep">/</span>
+        <h1 id="project-title">Developer Atlas</h1>
+        <span class="status-tag" id="modpack-mode-badge">检测中</span>
+        <span class="subtitle" id="generated-meta"></span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <input id="global-search" type="search" placeholder="搜索材料、词条、类名或路径..." autocomplete="off" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+        <button class="btn" id="toggle-modpack-btn" type="button" title="展开/收起可选的整合包扫描面板">整合包 (可选)</button>
+      </div>
+    </div>
+
+    <div class="modpack-bar" id="modpack-bar" hidden>
+      <div class="modpack-controls">
+        <label class="modpack-label" for="modpack-presets">可选整合包</label>
+        <select id="modpack-presets" title="已发现或最近扫描的整合包">
+          <option value="">选择本机整合包或输入路径...</option>
+        </select>
+        <input id="modpack-path-input" type="text" placeholder="输入整合包根目录路径（留空扫描即切回单 Mod）" />
+        <button class="btn primary" id="modpack-scan-btn" type="button">扫描整合包</button>
+        <button class="btn" id="modpack-pick-dir-btn" type="button" title="浏览器直接授权读取整合包目录（无需后端服务）">选择本地目录</button>
+        <button class="btn" id="modpack-reset-btn" type="button" title="卸载整合包上下文，仅查看当前 TPRT 单 Mod">切回单 Mod</button>
+        <label class="autoscan-toggle" title="下次打开服务时自动重新扫描所选整合包">
+          <input id="modpack-autoscan-chk" type="checkbox" />
+          <span>启动记住整合包</span>
+        </label>
+        <input id="modpack-dir-input" type="file" webkitdirectory multiple hidden />
+      </div>
+      <div class="modpack-status" id="modpack-status"></div>
+    </div>
+
+    <nav class="tabs" id="nav-tabs">
+      <button class="tab active" data-tab="arch">架构与语言</button>
+      <button class="tab" data-tab="boundaries">边界与 Mod <span class="count-pill" id="pill-mods">0</span></button>
+      <button class="tab" data-tab="materials">材料图谱 <span class="count-pill" id="pill-materials">0</span></button>
+      <button class="tab" data-tab="modifiers">词条反查 <span class="count-pill" id="pill-modifiers">0</span></button>
+      <button class="tab" data-tab="diagnostics">体检 <span class="count-pill warn" id="pill-diagnostics">0</span></button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: ARCHITECTURE & LANGUAGES (V1 LAYOUT) -->
+    <section class="panel active" id="tab-arch">
+      <div class="kpi-row" id="kpi-row"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>全仓库语言构成（文件数 / 代码行数）</h2>
+          <span class="muted">支持在 <code>modules.meta.json</code> 声明未来新增语言模块或整合包路径</span>
+        </div>
+        <div class="lang-bar" id="lang-bar"></div>
+        <div class="lang-legend" id="lang-legend"></div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>多语言模块拓扑与跨层边界图</h2>
+            <span class="muted">点击任意模块查看文件列表与接口详情</span>
+          </div>
+          <div class="svg-wrap">
+            <svg id="arch-graph" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+
+        <div class="card" id="module-inspector">
+          <div class="card-header">
+            <h2>模块详情检查器</h2>
+          </div>
+          <div class="inspector-body" id="module-inspector-body">
+            <p class="muted">点击左侧架构图中的任意模块节点，查看该模块的语言分布、职责说明、跨边界接口与主要文件列表。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>核心目录代码体量 Treemap（按代码行数着色）</h2>
+        </div>
+        <div class="svg-wrap">
+          <svg id="dir-treemap" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BOUNDARIES -->
+    <section class="panel" id="tab-boundaries">
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Java ↔ Rust JNI 边界符号对齐校验</h2>
+            <span class="badge" id="jni-status-badge">-</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="jni-table">
+              <thead>
+                <tr><th>符号名称</th><th>Java 声明</th><th>Rust 导出</th><th>状态</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Forge Mixin 注入目标映射</h2>
+            <span class="muted">来源: <code>tprt.mixins.json</code></span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="mixin-table">
+              <thead>
+                <tr><th>Mixin 类</th><th>端</th><th>目标类</th><th>注入方法</th><th>源码</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>已扫描 Mod 与 JAR 依赖清单</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="modpack-mods-table">
+              <thead>
+                <tr><th>Mod ID</th><th>显示名称</th><th>版本</th><th>Mixin 数</th><th>来源 JAR</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>跨 Mod Mixin 重叠注入热区</h2>
+          </div>
+          <div class="table-scroll" id="mixin-overlaps-body"></div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>跨模组联动模块 (Compat)</h2>
+          </div>
+          <div class="chip-grid" id="compat-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>内部总线（Hooks / 网络包 / 伤害类型 / KubeJS）</h2>
+          </div>
+          <div id="internal-buses"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATERIALS -->
+    <section class="panel" id="tab-materials">
+      <div class="toolbar">
+        <input id="mat-search" type="search" placeholder="筛选材料 ID / 中文名 / 英文名 / 特性..." />
+        <select id="mat-ns-filter">
+          <option value="">全部来源 Mod</option>
+        </select>
+        <select id="mat-tier-filter">
+          <option value="">全部 Tier</option>
+        </select>
+        <select id="mat-visibility-filter">
+          <option value="">全部可见性</option>
+          <option value="visible">仅常规可见</option>
+          <option value="hidden">仅隐藏彩蛋 (hidden)</option>
+          <option value="craftable">可合成 (craftable)</option>
+        </select>
+        <select id="mat-stat-filter">
+          <option value="">全部部件部位</option>
+        </select>
+        <button class="btn" id="clear-compare-btn" type="button">清空对比 (<span id="compare-count">0</span>/4)</button>
+      </div>
+
+      <div class="card" id="mat-compare-card" style="display:none;">
+        <div class="card-header">
+          <h2>材料横向属性对比</h2>
+          <select id="compare-part-select"></select>
+        </div>
+        <div id="mat-compare-body"></div>
+      </div>
+
+      <div class="master-detail">
+        <div class="list-pane" id="material-list"></div>
+        <div class="detail-pane card" id="material-detail">
+          <p class="muted">从左侧列表选择任意材料以查看部位数值、绑定特性、配方与配置文件路径。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MODIFIERS -->
+    <section class="panel" id="tab-modifiers">
+      <div class="toolbar">
+        <input id="mod-search" type="search" placeholder="筛选词条 ID / 中英文名 / 类名 / Hook / 描述..." />
+        <select id="mod-ns-filter">
+          <option value="">全部来源 Mod</option>
+        </select>
+        <select id="mod-tag-filter">
+          <option value="">全部类型/槽位</option>
+        </select>
+        <select id="mod-hook-filter">
+          <option value="">全部 Hook</option>
+        </select>
+      </div>
+
+      <div class="master-detail">
+        <div class="list-pane" id="modifier-list"></div>
+        <div class="detail-pane card" id="modifier-detail">
+          <p class="muted">从左侧列表选择任意词条以查看 Java 类 / JSON 定义、挂载 Hook、合成配方以及使用它的材料反查。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DIAGNOSTICS -->
+    <section class="panel" id="tab-diagnostics">
+      <div class="toolbar">
+        <select id="diag-severity-filter">
+          <option value="">全部级别</option>
+          <option value="error">Error</option>
+          <option value="warn">Warning</option>
+          <option value="info">Info</option>
+        </select>
+        <select id="diag-cat-filter">
+          <option value="">全部分类</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="data-table" id="diag-table">
+            <thead>
+              <tr><th>级别</th><th>分类</th><th>目标</th><th>说明</th><th>关联文件</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script src="data.js"></script>
+  <script src="browser_scanner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

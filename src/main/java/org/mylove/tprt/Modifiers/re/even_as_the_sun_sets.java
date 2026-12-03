@@ -1,7 +1,5 @@
 package org.mylove.tprt.Modifiers.re;
 
-import com.ssakura49.sakuratinker.core.library.tools.modifier.hooks.STHooks;
-import com.ssakura49.sakuratinker.core.library.tools.modifier.hooks.click.LeftClickModifierHook;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -100,7 +98,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
         ProjectileLaunchModifierHook,
         ProjectileHitModifierHook,
         GeneralInteractionModifierHook,
-        com.ssakura49.sakuratinker.core.library.tools.modifier.hooks.click.LeftClickModifierHook,
         org.mylove.tprt.hooks.LeftClickModifierHook,
         InventoryTickModifierHook,
         TooltipModifierHook {
@@ -215,7 +212,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
                 ModifierHooks.PROJECTILE_THROWN,
                 ModifierHooks.PROJECTILE_HIT,
                 ModifierHooks.GENERAL_INTERACT,
-                STHooks.LEFT_CLICK,
                 org.mylove.tprt.hooks.TprtHooks.LEFT_CLICK,
                 ModifierHooks.INVENTORY_TICK,
                 ModifierHooks.TOOLTIP);
@@ -457,7 +453,6 @@ public class even_as_the_sun_sets extends NoLevelsModifier implements
         tryManualRecall(tool, player, level);
     }
 
-    @Override
     public void onLeftClickEntity(IToolStackView tool, ModifierEntry entry, Player player,
                                   Level level, EquipmentSlot equipmentSlot, Entity target) {
         tryManualRecall(tool, player, level);

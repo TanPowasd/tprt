@@ -1,6 +1,6 @@
 package org.mylove.tprt.Modifiers.armor;
 
-import com.ssakura49.sakuratinker_materials.tool.modifier.melee.polish.PolishModifier;
+import org.mylove.tprt.common.modifier.TprtPolishModifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -28,7 +28,7 @@ import slimeknights.tconstruct.tools.modules.armor.CounterModule;
 
 import java.util.UUID;
 
-public class Glow_armor extends PolishModifier implements ToolStatsModifierHook, InventoryTickModifierHook, OnAttackedModifierHook, ModifyDamageModifierHook {
+public class Glow_armor extends TprtPolishModifier implements ToolStatsModifierHook, InventoryTickModifierHook, OnAttackedModifierHook, ModifyDamageModifierHook {
 
     UUID uuid = UUID.fromString("1875d098-ab0d-4244-9bcf-d89d0a08048d");
 

@@ -84,27 +84,20 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.tprt]]
-modId="sakuratinker"
-mandatory=true
-versionRange="[1.0,)"
-ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.tprt]]
 modId="curios"
 mandatory=true
 versionRange="[5.3.1+1.20.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.tprt]]
-modId="tinkercuriolib"
-mandatory=true
-versionRange="[1.0.1,)"
-ordering = "AFTER"
-side = "BOTH"
-
 # --- 可选联动 (optional integrations) ---
+
+[[dependencies.tprt]]
+modId="sakuratinker"
+mandatory=false
+versionRange="[1.0,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.tprt]]
 modId="geckolib"

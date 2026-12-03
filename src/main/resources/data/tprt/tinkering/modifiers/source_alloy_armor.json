@@ -1,9 +1,8 @@
 {
-  "conditions": [
-    { "type": "forge:mod_loaded",
-      "modid": "irons_spellbooks"
-    }
-  ],
+  "condition": {
+    "type": "forge:mod_loaded",
+    "modid": "irons_spellbooks"
+  },
   "level_display": "tconstruct:default",
   "modules": [
     {
@@ -52,7 +51,6 @@
         "offhand"
       ]
     }
-
   ],
   "tooltip_display": "always"
 }

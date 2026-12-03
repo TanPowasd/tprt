@@ -1,6 +1,11 @@
 {
   "conditions": [
-    { "type": "forge:mod_loaded",
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sakuratinker"
+    },
+    {
+      "type": "forge:mod_loaded",
       "modid": "irons_spellbooks"
     }
   ],
