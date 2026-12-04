@@ -41,6 +41,7 @@ public class Tprt {
         // Create the channel and register packet codecs before Forge locks network registration.
         org.mylove.tprt.network.PacketHandler.init();
         context.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, org.mylove.tprt.pool.PoolConfig.SPEC, "tprt-pool.toml");
+        context.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT, org.mylove.tprt.client.TprtClientConfig.SPEC, "tprt-client.toml");
         org.mylove.tprt.pool.PoolEngine.backend();
         ModFluids.register(modEventBus);
         TprtModCreativeTabs.register(modEventBus);

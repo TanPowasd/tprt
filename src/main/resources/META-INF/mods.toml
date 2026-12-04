@@ -93,7 +93,28 @@ side = "BOTH"
 # --- 可选联动 (optional integrations) ---
 
 [[dependencies.tprt]]
+modId="sakura_library"
+mandatory=false
+versionRange="[1.0.4,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tprt]]
 modId="sakuratinker"
+mandatory=false
+versionRange="[1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tprt]]
+modId="sakuratinker_materials"
+mandatory=false
+versionRange="[1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tprt]]
+modId="sakuratinker_tools"
 mandatory=false
 versionRange="[1.0,)"
 ordering = "NONE"
