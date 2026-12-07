@@ -79,11 +79,13 @@ public abstract class CuriosModifier extends Modifier implements CurioFortuneMod
 
     @Override
     public void onCurioEquip(IToolStackView curio, ModifierEntry entry, SlotContext context, LivingEntity entity, ItemStack prevStack, ItemStack stack) {
+        org.mylove.tprt.compat.IronsSpellBooks.SpellUpgradeTagGuard.stripEmptyUpgradeData(stack);
         CurioEquipmentChangeModifierHook.super.onCurioEquip(curio, entry, context, entity, prevStack, stack);
     }
 
     @Override
     public void onCurioTick(IToolStackView curio, ModifierEntry entry, SlotContext context, LivingEntity entity, ItemStack stack) {
+        org.mylove.tprt.compat.IronsSpellBooks.SpellUpgradeTagGuard.stripEmptyUpgradeData(stack);
         CurioInventoryTickModifierHook.super.onCurioTick(curio, entry, context, entity, stack);
     }
 

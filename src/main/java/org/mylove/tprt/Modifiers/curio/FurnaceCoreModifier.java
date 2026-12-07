@@ -85,7 +85,8 @@ public final class FurnaceCoreModifier extends NoLevelsModifier implements Curio
     }
 
     private static boolean active(LivingEntity entity) {
-        return entity.isAlive() && entity.isOnFire() && wearing(entity, null);
+        // Curios queries attributes for item previews without a wearer.
+        return entity != null && entity.isAlive() && entity.isOnFire() && wearing(entity, null);
     }
 
     @Override

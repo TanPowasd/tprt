@@ -5,6 +5,7 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
@@ -46,6 +47,7 @@ public class Source_charge extends NoLevelsModifier implements MeleeDamageModifi
     public static final float DETONATE_RATE = 0.40F;
     public static final float SPELL_POWER_CAP = 2.0F;
     public static final int ECHO_DURATION = 200;
+    public static final int TEMPORARY_HEALTH_DURATION = 600;
     public static final float ECHO_LEVEL_RATE = 0.5F;
 
     /** 待引爆登记: 玩家 -> (目标, 层数) */
@@ -133,6 +135,19 @@ public class Source_charge extends NoLevelsModifier implements MeleeDamageModifi
         }
         target.invulnerableTime = 0;
         target.hurt(player.level().damageSources().magic(), detonate);
+        grantTemporaryHealth(player);
+    }
+
+    /**
+     * 引爆同时获得临时生命: 最大生命20%, 半血以下40%, 持续30秒。
+     * 伤害吸收每级提供4点生命, 因此按点数反算等级。
+     */
+    private static void grantTemporaryHealth(Player player) {
+        float ratio = player.getHealth() < player.getMaxHealth() * 0.5F ? 0.40F : 0.20F;
+        float amount = player.getMaxHealth() * ratio;
+        int amplifier = Math.max(0, Math.min(255, (int) Math.ceil(amount / 4.0F) - 1));
+        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, TEMPORARY_HEALTH_DURATION,
+                amplifier, false, true, true));
     }
 
     /** 回响: 下一次施法等级 +50% */
