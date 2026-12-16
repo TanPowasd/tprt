@@ -27,7 +27,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.NotNull;
@@ -50,20 +49,8 @@ public abstract class CuriosModifier extends Modifier implements CurioFortuneMod
         builder.addHook(this, TCLibHooks.CURIO_FORTUNE, TCLibHooks.CURIO_EQUIPMENT_CHANGE,TCLibHooks.CURIO_TICK,TCLibHooks.CURIO_LOOTING,TCLibHooks.CURIO_ATTRIBUTE,TCLibHooks.CURIO_TOOL_DAMAGE,TCLibHooks.CURIO_TAKE_HEAL,TCLibHooks.CURIO_BREAK_SPEED,TCLibHooks.CURIO_TAKE_DAMAGE_PRE,TCLibHooks.CURIO_TAKE_DAMAGE_POST,TCLibHooks.CURIO_PROJECTILE_LAUNCH,TCLibHooks.CURIO_PROJECTILE_HIT,TCLibHooks.CURIO_DAMAGE_TARGET_PRE,TCLibHooks.CURIO_DAMAGE_TARGET_POST,TCLibHooks.CURIO_CALCULATE_DAMAGE,TCLibHooks.CURIO_KILL_TARGET,TCLibHooks.CURIO_DROP_RULE,TCLibHooks.CURIO_PROJECTILE_DAMAGE);
     }
 
-    public CuriosModifier() {
-        MinecraftForge.EVENT_BUS.addListener(this::LivingHurtEvent);
-        MinecraftForge.EVENT_BUS.addListener(this::LivingAttackEvent);
-        MinecraftForge.EVENT_BUS.addListener(this::LivingDamageEvent);
-    }
-
-    public void LivingHurtEvent(LivingHurtEvent target) {
-    }
-
-    public void LivingAttackEvent(LivingAttackEvent target) {
-    }
-
-    public void LivingDamageEvent(LivingDamageEvent target) {
-    }
+    // 原先构造函数为每个词条实例注册 3 个全局 Forge 监听（且默认实现全为空），
+    // 每次 LivingHurt/Attack/Damage 都要过一遍空调用。三个空方法无任何子类覆写，已移除。
 
     public boolean isNoLevels() {
         return false;

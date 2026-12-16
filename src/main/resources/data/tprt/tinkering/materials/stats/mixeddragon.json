@@ -68,7 +68,7 @@
       "sakuratinker:range_core": {
         "range": 50.0
       },
-      "sakuratinker:soul_gatherer.json": {
+      "sakuratinker:soul_gatherer": {
         "soul_increase": 0.60,
         "soul_power": 20.0
       },

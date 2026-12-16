@@ -1016,6 +1016,13 @@
 
   "modifier.tprt.combat_echo": "Combat Echo",
   "modifier.tprt.combat_echo.flavor": "Every blow you strike leaves its echo upon the world",
-  "modifier.tprt.combat_echo.description": "On hit, deals an additional attack for 50% of the original damage, sourced from the player and ignoring the target's invulnerability frames"
+  "modifier.tprt.combat_echo.description": "On hit, deals an additional attack for 50% of the original damage, sourced from the player and ignoring the target's invulnerability frames",
+
+  "modifier.tprt.dynamic_attack": "Dynamic Attack",
+  "modifier.tprt.dynamic_defense": "Dynamic Defense",
+  "modifier.tprt.infinite_dropping": "Infinite Dropping",
+  "modifier.tprt.zenith_first_fractal": "Zenith First Fractal",
+  "modifier.tprt.oxidation": "Oxidation",
+  "modifier.tprt.tetanus": "Tetanus"
 
 }

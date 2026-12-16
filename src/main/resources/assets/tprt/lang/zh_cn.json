@@ -1028,6 +1028,13 @@
 
   "modifier.tprt.combat_echo": "战斗回响",
   "modifier.tprt.combat_echo.flavor": "挥出的每一击，都在这世间留下回响",
-  "modifier.tprt.combat_echo.description": "攻击命中时，额外造成一次基础伤害为本击50%的伤害，伤害来源为玩家且无视目标无敌帧"
+  "modifier.tprt.combat_echo.description": "攻击命中时，额外造成一次基础伤害为本击50%的伤害，伤害来源为玩家且无视目标无敌帧",
+
+  "modifier.tprt.dynamic_attack": "动态攻击",
+  "modifier.tprt.dynamic_defense": "动态防守",
+  "modifier.tprt.infinite_dropping": "无限下坠",
+  "modifier.tprt.zenith_first_fractal": "天顶第一分形",
+  "modifier.tprt.oxidation": "氧化",
+  "modifier.tprt.tetanus": "破伤风"
 
 }

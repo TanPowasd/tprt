@@ -16,7 +16,7 @@
   ],
   "type": "tconstruct:material_melting",
   "input": "tprt:mixeddragon",
-  "temperature": 3800,
+  "temperature": 2000,
   "result": {
     "fluid": "tprt:mixeddragon_fluid",
     "amount": 90

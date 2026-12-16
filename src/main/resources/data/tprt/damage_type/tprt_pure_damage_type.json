@@ -1,0 +1,9 @@
+{
+  "exhaustion": 0.0,
+  "message_id": "tprt_pure_damage_type",
+  "scaling": "never",
+  "bypasses_armor": true,
+  "bypasses_invulnerability": true,
+  "bypasses_magic": true,
+  "bypasses_effects": true
+}

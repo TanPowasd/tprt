@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-08-13T10:59:22.936Z",
+  "sessionId": "sess_103df477-5b4a-4612-8f9f-0b185e4a6060",
+  "event": "PostToolUse",
+  "toolName": "Write",
+  "file": "C:\\Users\\TanPowasd\\Desktop\\词条图鉴.md",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 5,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}
