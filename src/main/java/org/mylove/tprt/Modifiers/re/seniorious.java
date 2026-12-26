@@ -28,7 +28,6 @@ import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollyDataKeys;
 import org.mylove.tprt.hooks.KillingHook;
-import org.mylove.tprt.hooks.TprtHooks;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -50,6 +49,7 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 
+import org.mylove.tprt.common.modifier.StolenPowerRules;
 import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
@@ -128,6 +128,9 @@ public class seniorious extends TprtAllInOneModifier {
     private static final Map<LivingEntity, SeverMark> SEVERED_TARGETS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<LivingDeathEvent, Boolean> PROCESSED_DEATHS = Collections.synchronizedMap(new WeakHashMap<>());
     private static int serverTickCounter = 0;
+
+    private static final StolenPowerRules POWER = new StolenPowerRules(
+            MIN_QUALITY, TRANSFER_BASE, TRANSFER_EXP, MAX_TRANSFER_RATE, CONSUME_MAX_STEP, COMBO_TRUE_DMG_BONUS);
 
     static {
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingHealEvent.class, seniorious::onLivingHeal);
@@ -245,7 +248,7 @@ public class seniorious extends TprtAllInOneModifier {
                     ? recorded
                     : Math.max(damageDealt, getToolAttackPower(tool, attacker));
             float rate = transferRate(tool);
-            float trueDamage = swingDamage * realConsume * rate * (1.0f + combo * COMBO_TRUE_DMG_BONUS);
+            float trueDamage = POWER.comboDamage(swingDamage, realConsume, rate, combo);
             if (trueDamage > 0.0f) {
                 ChthollyCombatHelper.dealPureDamage(attacker, target, trueDamage);
                 SeverMark mark = SEVERED_TARGETS.get(target);
@@ -530,8 +533,7 @@ public class seniorious extends TprtAllInOneModifier {
         float baseAttack = targetAtkAttr != null ? Math.max(0.0f, (float) targetAtkAttr.getValue()) : 0.0f;
 
         // 综合目标护甲、盔甲韧性、攻击力与生命上限折算质量, 全面兼容高血量/高韧性/施法型跨模组 Boss
-        float hpFactor = Math.min(200.0f, Math.max(0.0f, target.getMaxHealth() - 20.0f) * 0.05f);
-        float quality = Math.max(MIN_QUALITY, baseArmor + baseToughness * 1.5f + baseAttack + hpFactor);
+        float quality = POWER.quality(baseArmor, baseToughness, baseAttack, target.getMaxHealth());
 
         float savedArmor = stillActive ? Math.max(data.getFloat(ChthollyDataKeys.SN_STEAL_TARGET_ARMOR), baseArmor) : baseArmor;
         float savedQuality = stillActive ? Math.max(data.getFloat(ChthollyDataKeys.SN_STEAL_QUALITY), quality) : quality;
@@ -550,20 +552,11 @@ public class seniorious extends TprtAllInOneModifier {
     }
 
     private static float transferRate(IToolStackView tool) {
-        float quality = tool.getPersistentData().getFloat(ChthollyDataKeys.SN_STEAL_QUALITY);
-        if (quality <= 0.0f) {
-            quality = MIN_QUALITY;
-        }
-        float rate = TRANSFER_BASE * (float) Math.pow(quality, TRANSFER_EXP);
-        if (MAX_TRANSFER_RATE > 0.0f && rate > MAX_TRANSFER_RATE) {
-            return MAX_TRANSFER_RATE;
-        }
-        return rate;
+        return POWER.transferRate(tool.getPersistentData().getFloat(ChthollyDataKeys.SN_STEAL_QUALITY));
     }
 
     private static int currentConsume(IToolStackView tool) {
-        int step = Math.min(tool.getPersistentData().getInt(ChthollyDataKeys.SN_CONSUME_STEP), CONSUME_MAX_STEP);
-        return 1 << step;
+        return POWER.cost(tool.getPersistentData().getInt(ChthollyDataKeys.SN_CONSUME_STEP));
     }
 
     private static void addHeartfire(IToolStackView tool, float delta) {

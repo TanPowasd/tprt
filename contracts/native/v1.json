@@ -1,0 +1,270 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "versions": {
+    "pool": 1,
+    "ops": 1
+  },
+  "capabilityBits": {
+    "C": 1,
+    "AVX2": 2,
+    "FMA": 4,
+    "DIRECT": 8
+  },
+  "operators": {
+    "cone_filter": {
+      "threshold": 16,
+      "empty": 0
+    },
+    "cone_best_prioritized": {
+      "threshold": 16,
+      "empty": -1
+    },
+    "aim_cone_best": {
+      "threshold": 12,
+      "empty": -1
+    },
+    "batch_softcap_scale": {
+      "threshold": 32,
+      "empty": null
+    }
+  },
+  "spatialScratch": {
+    "byteOrder": "native",
+    "minimumStride": 64,
+    "strideMultiple": 8,
+    "baseAlignmentBytes": 8,
+    "bytesPerSlot": 36,
+    "columns": {
+      "x": 0,
+      "y": 8,
+      "z": 16,
+      "eyeY": 24,
+      "indices": 32
+    }
+  },
+  "jni": {
+    "org.mylove.tprt.pool.NativePoolBridge": {
+      "rust": "lib.rs",
+      "methods": {
+        "nativeGetAbiVersion": {
+          "descriptor": "()I",
+          "params": []
+        },
+        "nativeSetGlobalSanitize": {
+          "descriptor": "(Z)V",
+          "params": ["enabled"]
+        },
+        "nativeResetRules": {
+          "descriptor": "()V",
+          "params": []
+        },
+        "nativeAddRule": {
+          "descriptor": "(IILjava/lang/String;)V",
+          "params": ["tier", "kind", "pattern"]
+        },
+        "nativeInternSource": {
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+          "params": ["damageType", "sourceClass", "attackerId", "callerPkg"]
+        },
+        "nativeClassifySource": {
+          "descriptor": "(I)I",
+          "params": ["sourceId"]
+        },
+        "nativeSetPolicy": {
+          "descriptor": "(JJZZFFFIFFIFIFZFF)V",
+          "params": ["uuidHi", "uuidLo", "isPlayer", "sanitizeEnabled", "deferRatio", "damageDrainRate", "damageDrainFloor", "damageDrainInterval", "healDrainRate", "healDrainFloor", "healDrainInterval", "emergencyHealRatio", "fullHpMode", "fullHpDecayRate", "allowNeutralize", "damageCapPerHit", "blacklistCapPerHit"]
+        },
+        "nativeGetPools": {
+          "descriptor": "(JJ[F)V",
+          "params": ["uuidHi", "uuidLo", "outPools"]
+        },
+        "nativeAddDamagePool": {
+          "descriptor": "(JJZF[F)V",
+          "params": ["uuidHi", "uuidLo", "isPlayer", "amount", "outResult"]
+        },
+        "nativeAddHealPool": {
+          "descriptor": "(JJZF[F)V",
+          "params": ["uuidHi", "uuidLo", "isPlayer", "amount", "outResult"]
+        },
+        "nativeSetExternalBridgePool": {
+          "descriptor": "(JJZF)V",
+          "params": ["uuidHi", "uuidLo", "isPlayer", "amount"]
+        },
+        "nativeBeginToken": {
+          "descriptor": "(JJ)V",
+          "params": ["uuidHi", "uuidLo"]
+        },
+        "nativeEndToken": {
+          "descriptor": "(JJ)V",
+          "params": ["uuidHi", "uuidLo"]
+        },
+        "nativeClearEntity": {
+          "descriptor": "(JJ)V",
+          "params": ["uuidHi", "uuidLo"]
+        },
+        "nativeClearAll": {
+          "descriptor": "()V",
+          "params": []
+        },
+        "nativeProcessIncomingDamage": {
+          "descriptor": "(JJIFFFZZ[F)I",
+          "params": ["uuidHi", "uuidLo", "sourceId", "rawAmount", "currentHp", "maxHp", "isPlayer", "bypassAll", "outFloats"]
+        },
+        "nativeProcessSetHealthGuard": {
+          "descriptor": "(JJIFFFZ[F)I",
+          "params": ["uuidHi", "uuidLo", "callerSourceId", "oldHp", "newHp", "maxHp", "isPlayer", "outFloats"]
+        },
+        "nativeProcessIncomingHeal": {
+          "descriptor": "(JJFFFFFZ[F)V",
+          "params": ["uuidHi", "uuidLo", "rawAmount", "currentHp", "maxHp", "directToPoolRatio", "overflowToPoolRatio", "isPlayer", "outFloats"]
+        },
+        "nativeTickBatch": {
+          "descriptor": "(JI[J[J[F[F[Z[F[F[F[F)V",
+          "params": ["currentTick", "count", "uuidHi", "uuidLo", "hp", "maxHp", "isPlayer", "outDamageToApply", "outHealToApply", "outDamagePool", "outHealPool"]
+        },
+        "nativeExportSnapshot": {
+          "descriptor": "(JJ[F[J)V",
+          "params": ["uuidHi", "uuidLo", "outFloats", "outChecksum"]
+        },
+        "nativeImportSnapshot": {
+          "descriptor": "(JJZFFJZ)Z",
+          "params": ["uuidHi", "uuidLo", "isPlayer", "dmg", "heal", "checksum", "verifyChecksum"]
+        }
+      }
+    },
+    "org.mylove.tprt.perf.ops.NativeOpsBridge": {
+      "rust": "ops.rs",
+      "methods": {
+        "nativeGetOpsAbiVersion": {
+          "descriptor": "()I",
+          "params": []
+        },
+        "nativeGetCapabilityFlags": {
+          "descriptor": "()I",
+          "params": []
+        },
+        "nativeConeFilterIndices": {
+          "descriptor": "(I[D[D[DDDDDDDDDD[I)I",
+          "params": ["count", "px", "py", "pz", "tipX", "tipY", "tipZ", "dirX", "dirY", "dirZ", "minDist", "maxDist", "cosLimit", "outIndices"]
+        },
+        "nativeConeBestPrioritized": {
+          "descriptor": "(I[D[D[D[DDDDDDDDDDDD)I",
+          "params": ["count", "px", "py", "pz", "eyeY", "tipX", "tipY", "tipZ", "dirX", "dirY", "dirZ", "minDist", "maxDist", "cosLimit", "angleWeight", "distWeight"]
+        },
+        "nativeAimConeBest": {
+          "descriptor": "(I[D[D[DDDDDDDDDDDDDDDD)I",
+          "params": ["count", "px", "midY", "pz", "eyeX", "eyeY", "eyeZ", "lookX", "lookY", "lookZ", "cosAimCone", "arrowX", "arrowY", "arrowZ", "flightX", "flightY", "flightZ", "cosFlightCone", "maxTrackRange"]
+        },
+        "nativeBatchSoftcapScale": {
+          "descriptor": "(I[FFFF[F)V",
+          "params": ["count", "inVals", "rate", "floorVal", "capVal", "outVals"]
+        },
+        "nativeConeFilterDirect": {
+          "descriptor": "(Ljava/nio/ByteBuffer;IIDDDDDDDDD)I",
+          "params": ["directBuf", "strideDoubles", "count", "tipX", "tipY", "tipZ", "dirX", "dirY", "dirZ", "minDist", "maxDist", "cosLimit"]
+        },
+        "nativeConeBestPrioritizedDirect": {
+          "descriptor": "(Ljava/nio/ByteBuffer;IIDDDDDDDDDDD)I",
+          "params": ["directBuf", "strideDoubles", "count", "tipX", "tipY", "tipZ", "dirX", "dirY", "dirZ", "minDist", "maxDist", "cosLimit", "angleWeight", "distWeight"]
+        },
+        "nativeAimConeBestDirect": {
+          "descriptor": "(Ljava/nio/ByteBuffer;IIDDDDDDDDDDDDDDD)I",
+          "params": ["directBuf", "strideDoubles", "count", "eyeX", "eyeY", "eyeZ", "lookX", "lookY", "lookZ", "cosAimCone", "arrowX", "arrowY", "arrowZ", "flightX", "flightY", "flightZ", "cosFlightCone", "maxTrackRange"]
+        }
+      }
+    }
+  },
+  "rustNames": {
+    "outDamageToApply": "out_dmg_to_apply",
+    "outDamagePool": "out_dmg_pool"
+  },
+  "c": {
+    "tprt_c_ops_capability_flags": {
+      "return": "int32_t",
+      "params": []
+    },
+    "tprt_c_cone_filter_indices": {
+      "return": "int32_t",
+      "params": ["int32_t count", "const double* px", "const double* py", "const double* pz", "double tip_x", "double tip_y", "double tip_z", "double dir_x", "double dir_y", "double dir_z", "double min_dist", "double max_dist", "double cos_limit", "int32_t* out_indices"]
+    },
+    "tprt_c_cone_best_prioritized": {
+      "return": "int32_t",
+      "params": ["int32_t count", "const double* px", "const double* py", "const double* pz", "const double* eye_y", "double tip_x", "double tip_y", "double tip_z", "double dir_x", "double dir_y", "double dir_z", "double min_dist", "double max_dist", "double cos_limit", "double angle_weight", "double dist_weight"]
+    },
+    "tprt_c_aim_cone_best": {
+      "return": "int32_t",
+      "params": ["int32_t count", "const double* px", "const double* mid_y", "const double* pz", "double eye_x", "double eye_y", "double eye_z", "double look_x", "double look_y", "double look_z", "double cos_aim_cone", "double arrow_x", "double arrow_y", "double arrow_z", "double flight_x", "double flight_y", "double flight_z", "double cos_flight_cone", "double max_track_range"]
+    },
+    "tprt_c_batch_softcap_scale": {
+      "return": "void",
+      "params": ["int32_t count", "const float* in_vals", "float rate", "float floor_val", "float cap_val", "float* out_vals"]
+    }
+  },
+  "jniAliases": {
+    "jint": "i32",
+    "jlong": "i64",
+    "jbyte": "i8",
+    "jboolean": "u8",
+    "jchar": "u16",
+    "jshort": "i16",
+    "jfloat": "f32",
+    "jdouble": "f64",
+    "jsize": "jint",
+    "jobject": "*mut c_void",
+    "jclass": "jobject",
+    "jstring": "jobject",
+    "jarray": "jobject",
+    "jintArray": "jarray",
+    "jlongArray": "jarray",
+    "jfloatArray": "jarray",
+    "jdoubleArray": "jarray",
+    "jbooleanArray": "jarray"
+  },
+  "jniSlots": {
+    "get_string_utf_chars": 169,
+    "release_string_utf_chars": 170,
+    "get_array_length": 171,
+    "get_boolean_array_region": 199,
+    "get_int_array_region": 203,
+    "get_long_array_region": 204,
+    "get_float_array_region": 205,
+    "get_double_array_region": 206,
+    "set_int_array_region": 211,
+    "set_long_array_region": 212,
+    "set_float_array_region": 213,
+    "set_double_array_region": 214,
+    "get_direct_buffer_address": 230,
+    "get_direct_buffer_capacity": 231
+  },
+  "constants": {
+    "TIER_NORMAL": 0,
+    "TIER_WHITELIST": 1,
+    "TIER_BLACKLIST_WASH": 2,
+    "TIER_BLACKLIST_IMMUNE": 3,
+    "KIND_DAMAGE_TYPE_ID": 0,
+    "KIND_MOD_NAMESPACE": 1,
+    "KIND_SOURCE_CLASS": 2,
+    "KIND_ATTACKER_ID": 3,
+    "KIND_CALLER_PACKAGE": 4,
+    "FLAG_PASSTHROUGH": 1,
+    "FLAG_CANCEL_ORIGINAL": 2,
+    "FLAG_SANITIZED_DROP": 4,
+    "FLAG_BLACKLIST_WASHED": 8,
+    "FLAG_NEUTRALIZED": 16,
+    "FLAG_EMERGENCY_HEALED": 32,
+    "GUARD_ALLOW": 0,
+    "GUARD_REVERT_ONLY": 1,
+    "GUARD_REVERT_AND_WASH": 2,
+    "FULL_HP_PAUSE": 0,
+    "FULL_HP_DRAIN_OVERFLOW": 1,
+    "FULL_HP_DECAY": 2
+  },
+  "poolOutputs": {
+    "PoolLevels": ["damagePool", "healPool", "externalBridgePool"],
+    "PoolDeltaOutcome": ["neutralized", "damagePool", "healPool"],
+    "DamageOutcome": ["flags", "passthrough", "deferred", "neutralized", "damagePool", "healPool"],
+    "SetHealthOutcome": ["action", "targetHp", "washed", "neutralized", "damagePool", "healPool"],
+    "HealOutcome": ["passthroughHeal", "storedToPool", "neutralized", "damagePool", "healPool"],
+    "PoolSnapshot": ["damagePool", "healPool", "checksum"]
+  }
+}

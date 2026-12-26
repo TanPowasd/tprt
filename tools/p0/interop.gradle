@@ -1,0 +1,86 @@
+// Test-only artifacts stay outside sourceSets.main and the distributed JAR.
+def crate = file('native/tprt_pool')
+def work = layout.buildDirectory.dir('p0/interop').get().asFile
+def jdk = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+def py = project.ext.p0PythonCommand
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def arch = System.getProperty('os.arch').toLowerCase(Locale.ROOT)
+def platform = os.contains('win') ? 'windows' : os.contains('linux') ? 'linux' : 'macos'
+def cpu = arch in ['amd64', 'x86_64'] ? 'x86_64' : arch in ['arm64', 'aarch64'] ? 'aarch64' : arch
+def resource = "natives/${platform}-${cpu}/${System.mapLibraryName('tprt_pool')}"
+def bundled = layout.buildDirectory.file("resources/main/${resource}")
+def rustResources = new File(work, 'rust-only')
+def rustLibrary = new File(rustResources, resource)
+
+tasks.register('p0RustLibrary', Exec) {
+    group = 'verification'
+    description = 'Build the same Rust sources without Cargo’s optional C link for an isolated test JVM.'
+    inputs.files(fileTree(crate) { include 'src/**', 'Cargo.toml', 'Cargo.lock' })
+    outputs.file rustLibrary
+    doFirst { rustLibrary.parentFile.mkdirs() }
+    // This crate has no third-party dependencies. Do not set cfg(tprt_c_ops).
+    commandLine 'rustc', '--edition=2021', '--crate-type', 'cdylib', '--crate-name', 'tprt_pool',
+            '-C', 'opt-level=3', '-C', 'panic=unwind', new File(crate, 'src/lib.rs'), '-o', rustLibrary
+}
+
+tasks.register('p0Abi', Exec) {
+    group = 'verification'
+    description = 'Check Java bytecode, Rust JNI declarations, C ABI, JNI slots and exported symbols.'
+    dependsOn 'classes', 'p0RustLibrary'
+    doFirst {
+        commandLine py, 'tools/p0/interop.py', '--jdk', jdk.get().metadata.installationPath.asFile,
+                '--classes', tasks.named('compileJava').get().destinationDirectory.get().asFile,
+                '--library', bundled.get().asFile, '--library', rustLibrary
+    }
+}
+
+tasks.register('p0CKernels', Exec) {
+    group = 'verification'
+    description = 'Replay shared fixtures against scalar C and the CPU dispatcher.'
+    dependsOn 'p0Abi'
+    doFirst { commandLine py, 'tools/p0/c_vectors.py', '--jdk', jdk.get().metadata.installationPath.asFile }
+}
+
+tasks.register('p0RustUnit', Exec) {
+    group = 'verification'
+    workingDir crate
+    commandLine 'cargo', 'test', '--locked', '--offline', '--lib', '--target-dir', new File(work, 'cargo')
+}
+
+['rust', 'java'].each { profile ->
+    tasks.register(profile == 'rust' ? 'p0RustOnly' : 'p0JavaOnly', Test) {
+        group = 'verification'
+        description = "Run the fixed conformance vectors with the ${profile} backend in a separate JVM."
+        dependsOn 'testClasses', 'p0Abi'
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = (profile == 'rust' ? files(rustResources) : files()) + sourceSets.test.runtimeClasspath
+        inputs.dir('contracts')
+        systemProperty 'tprt.contract.profile', profile
+        systemProperty 'tprt.forceJavaPool', (profile == 'java').toString()
+        include '**/Native*ContractTest.class'
+        if (profile == 'rust') {
+            include '**/PoolBackendParityTest.class', '**/TprtNativeOpsParityTest.class'
+        }
+    }
+}
+
+tasks.named('test', Test) {
+    inputs.dir('contracts')
+}
+
+// Standalone test and GameTest tasks retain their original toolchain requirements.
+// On a P0 run, --continue must not load an ABI that failed preflight.
+def preflight = tasks.named('p0Abi')
+tasks.matching { it.name in ['runGameTestServer', 'test'] }.configureEach {
+    mustRunAfter preflight
+    onlyIf('JNI preflight succeeded when requested') {
+        !gradle.taskGraph.hasTask(preflight.get()) || preflight.get().state.failure == null
+    }
+}
+
+tasks.register('p0Interop') {
+    group = 'verification'
+    description = 'Check language boundaries and compare Java, Rust and optional C execution paths.'
+    dependsOn 'p0Abi', 'p0Cases', 'p0CKernels', 'p0RustUnit', 'p0RustOnly', 'p0JavaOnly', 'test'
+}

@@ -1,5 +1,8 @@
 package org.mylove.tprt.compat.IronsSpellBooks;
 
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.common.MinecraftForge;
+import org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssEvents;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -133,5 +136,15 @@ public class IssCompat {
     /** 鐎圭偘缍嬬仦鐐粹偓褎鏁為崘?(韫囧懘銆忛崷銊δ佺紒鍕皑娴犺埖鈧崵鍤庢稉濠呯殶閻? */
     public static void onEntityAttributes(net.minecraftforge.event.entity.EntityAttributeCreationEvent event) {
         event.put(ECHO_CASTER.get(), org.mylove.tprt.compat.IronsSpellBooks.entity.EchoCaster.createAttributes().build());
+    }
+
+    public static void register(IEventBus modEventBus) {
+        Iss_MODIFIERS.register(modEventBus);
+        Iss_MODEFFECTS.register(modEventBus);
+        ISS_ENTITIES.register(modEventBus);
+        modEventBus.addListener(IssCompat::onEntityAttributes);
+        ISS_FLUIDS.register(modEventBus);
+        ISS_ITEMS.register(modEventBus);
+        MinecraftForge.EVENT_BUS.register(TprtIssEvents.class);
     }
 }

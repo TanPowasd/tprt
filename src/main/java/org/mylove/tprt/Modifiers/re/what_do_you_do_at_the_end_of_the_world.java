@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -133,80 +132,67 @@ public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier
     }
 
     // ============================================================
-    //  等级数值曲线计算
+    //  保留原有公共接口，数值曲线由 WorldEndRules 维护
     // ============================================================
 
     public static float getBaseDamageReduction(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BASE_DAMAGE_REDUCTION + 0.03f * extra, BASE_DAMAGE_REDUCTION, 0.45f);
+        return WorldEndRules.getBaseDamageReduction(level);
     }
 
     public static float getMissingHpExtraReduction(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(MISSING_HP_EXTRA_REDUCTION + 0.04f * extra, MISSING_HP_EXTRA_REDUCTION, 0.60f);
+        return WorldEndRules.getMissingHpExtraReduction(level);
     }
 
     public static float getSingleHitCapRatio(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(SINGLE_HIT_CAP_RATIO - 0.04f * extra, 0.20f, SINGLE_HIT_CAP_RATIO);
+        return WorldEndRules.getSingleHitCapRatio(level);
     }
 
     public static float getSecondQuestionHpRatio(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(SECOND_QUESTION_HP_RATIO + 0.03f * extra, SECOND_QUESTION_HP_RATIO, 0.75f);
+        return WorldEndRules.getSecondQuestionHpRatio(level);
     }
 
     public static float getDeferRatio(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(DEFER_RATIO + 0.04f * extra, DEFER_RATIO, 0.80f);
+        return WorldEndRules.getDeferRatio(level);
     }
 
     public static float getDrainRatioPerStep(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(DRAIN_RATIO_PER_STEP - 0.015f * extra, 0.08f, DRAIN_RATIO_PER_STEP);
+        return WorldEndRules.getDrainRatioPerStep(level);
     }
 
     public static int getBerserkDurationTicks(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BERSERK_DURATION_TICKS + 10 * extra, BERSERK_DURATION_TICKS, 240);
+        return WorldEndRules.getBerserkDurationTicks(level);
     }
 
     public static float getBerserkDamageBonus(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BERSERK_DAMAGE_BONUS + 0.05f * extra, BERSERK_DAMAGE_BONUS, 0.90f);
+        return WorldEndRules.getBerserkDamageBonus(level);
     }
 
     public static float getBerserkLifestealRatio(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BERSERK_LIFESTEAL_RATIO + 0.05f * extra, BERSERK_LIFESTEAL_RATIO, 0.90f);
+        return WorldEndRules.getBerserkLifestealRatio(level);
     }
 
     public static float getBerserkAttackSpeedBonus(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BERSERK_ATTACK_SPEED_BONUS + 0.05f * extra, BERSERK_ATTACK_SPEED_BONUS, 0.90f);
+        return WorldEndRules.getBerserkAttackSpeedBonus(level);
     }
 
     public static float getBerserkMoveSpeedBonus(int level) {
-        int extra = Math.max(0, level - 1);
-        return Mth.clamp(BERSERK_MOVE_SPEED_BONUS + 0.03f * extra, BERSERK_MOVE_SPEED_BONUS, 0.50f);
+        return WorldEndRules.getBerserkMoveSpeedBonus(level);
     }
 
     public static int getSurviveCooldownTicks(int level) {
-        int extra = Math.max(0, level - 1);
-        return Math.max(240, SURVIVE_COOLDOWN_TICKS - 40 * extra);
+        return WorldEndRules.getSurviveCooldownTicks(level);
     }
 
     public static int getRewindCooldownTicks(int level) {
-        int extra = Math.max(0, level - 1);
-        return Math.max(480, REWIND_COOLDOWN_TICKS - 80 * extra);
+        return WorldEndRules.getRewindCooldownTicks(level);
     }
 
     public static float getSurviveShieldRatio(int level) {
-        return Mth.clamp(SURVIVE_SHIELD_BASE_RATIO + SURVIVE_SHIELD_PER_LEVEL * Math.max(1, level), 0.24f, 0.60f);
+        return WorldEndRules.getSurviveShieldRatio(level);
     }
 
     public static float getRewindBurstPoolMult(int level) {
-        return Mth.clamp(REWIND_BURST_POOL_BASE + REWIND_BURST_POOL_PER_LEVEL * Math.max(1, level), 1.00f, 2.00f);
+        return WorldEndRules.getRewindBurstPoolMult(level);
     }
 
     // ============================================================
@@ -259,12 +245,7 @@ public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier
         float health = player.getHealth();
 
         // ----- 第一问: 已损生命动态减伤 + 单次限伤锁 -----
-        float missingRatio = Mth.clamp(1.0f - health / maxHealth, 0.0f, 1.0f);
-        float reduction = Mth.clamp(
-                getBaseDamageReduction(level) + missingRatio * getMissingHpExtraReduction(level),
-                0.0f, 0.90f);
-        float amount = event.getAmount() * (1.0f - reduction);
-        amount = Math.min(amount, maxHealth * getSingleHitCapRatio(level));
+        float amount = WorldEndRules.mitigatedDamage(event.getAmount(), health, maxHealth, level);
 
         // ----- 若已处于第三问【绯红狂暴】: 强制锁 1 血, 溢出伤害记入延迟池 -----
         if (state.berserkTicks > 0) {
@@ -415,11 +396,7 @@ public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier
             float rawDrop = state.lastTrackedHealth - currentHp;
             state.lastCombatTick = now;
 
-            float missingRatio = Mth.clamp(1.0f - state.lastTrackedHealth / maxHp, 0.0f, 1.0f);
-            float reduction = Mth.clamp(
-                    getBaseDamageReduction(level) + missingRatio * getMissingHpExtraReduction(level),
-                    0.0f, 0.90f);
-            float allowedDrop = Math.min(rawDrop * (1.0f - reduction), maxHp * getSingleHitCapRatio(level));
+            float allowedDrop = WorldEndRules.mitigatedDamage(rawDrop, state.lastTrackedHealth, maxHp, level);
 
             if (state.berserkTicks > 0) {
                 float maxCanLose = Math.max(0.0f, state.lastTrackedHealth - 1.0f);
@@ -504,8 +481,7 @@ public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier
 
         // 5) 延迟伤害池按秒流逝 (通过 setPlayerHealthInternal 通知护符词条，彻底消除护符误吞延迟池 Bug)
         if (state.delayedPool > 0.0f && player.tickCount % DRAIN_INTERVAL_TICKS == 0) {
-            float drainRatio = getDrainRatioPerStep(level);
-            float drain = Math.min(state.delayedPool, Math.max(MIN_DRAIN_PER_STEP, state.delayedPool * drainRatio));
+            float drain = WorldEndRules.drain(state.delayedPool, level);
             state.delayedPool = Math.max(0.0f, state.delayedPool - drain);
             if (state.delayedPool < 0.05f) {
                 state.delayedPool = 0.0f;
@@ -945,8 +921,7 @@ public class what_do_you_do_at_the_end_of_the_world extends TprtAllInOneModifier
 
     /** Lv.4+ 终末因果震爆: 将回溯清空的延迟伤害池转化为 6 格跨模组纯粹真伤奉还给敌人 (跨起点与落点共享去重集合，防止锚点重叠时双倍暴击) */
     private static void unleashCausalityBurst(Player player, float clearedPool, int level, Set<UUID> hitRoots) {
-        float burstDamage = Math.max(0.0f, clearedPool) * getRewindBurstPoolMult(level)
-                + player.getMaxHealth() * REWIND_BURST_MAX_HP_RATIO;
+        float burstDamage = WorldEndRules.rewindBurst(clearedPool, player.getMaxHealth(), level);
         if (burstDamage <= 0.0f) return;
 
         for (Entity entity : player.level().getEntities(player, player.getBoundingBox().inflate(REWIND_BURST_RADIUS))) {

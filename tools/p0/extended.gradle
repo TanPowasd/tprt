@@ -1,0 +1,31 @@
+// Opt-in integration test classpath, using only pinned local JARs under build/.
+def vendor = file('build/p0/vendor')
+def fixture = new groovy.json.JsonSlurper().parse(file('tools/p0/extended.json'), 'UTF-8')
+if (forge_version != '47.4.0') {
+    throw new GradleException("The extended fixture requires '-Pforge_version=47.4.0' for this run.")
+}
+repositories {
+    flatDir {
+        dirs vendor
+        content { includeGroup 'p0.local' }
+    }
+    if (project.file('build/p0/maven').isDirectory()) {
+        maven {
+            url = project.uri('build/p0/maven')
+            metadataSources { mavenPom(); ignoreGradleMetadataRedirection() }
+            content { includeGroup 'net.minecraftforge' }
+        }
+    }
+}
+configurations.runtimeClasspath.exclude group: 'top.theillusivec4.curios', module: 'curios-forge'
+dependencies {
+    fixture.each { name, artifact ->
+        def version = artifact.sha256.take(12)
+        def lib = new File(vendor, "p0-${name}-${version}.jar")
+        if (!lib.isFile()) throw new GradleException("Missing test JAR: ${artifact.file}")
+        if (java.security.MessageDigest.getInstance('SHA-256').digest(lib.bytes).encodeHex().toString() != artifact.sha256) {
+            throw new GradleException("Unexpected test JAR contents: ${artifact.file}")
+        }
+        runtimeOnly fg.deobf("p0.local:p0-${name}:${version}")
+    }
+}

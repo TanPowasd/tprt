@@ -57,7 +57,6 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.tools.entity.ThrownTool;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -225,7 +224,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
         projectile.getPersistentData().putFloat(TAG_ESTIMATED_DAMAGE, estimatedDamage);
 
         if (arrow != null) {
-            int newPierce = Math.min(127, Math.max(0, arrow.getPierceLevel()) + BONUS_PIERCE_LEVEL);
+            int newPierce = SunsetArrowRules.pierceLevel(arrow.getPierceLevel());
             arrow.setPierceLevel((byte) newPierce);
         }
 
@@ -343,7 +342,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
 
             for (int i = 0; i < unleashedCount; i++) {
                 HoverArrow ha = toUnleash.get(i);
-                Vec3 startPos = getHoverOrbitPosition(player, i, unleashedCount, now);
+                Vec3 startPos = SunsetArrowRules.hoverPosition(player.position(), i, unleashedCount, now);
                 Vec3 endPos = target.position().add(0.0D, target.getBbHeight() * 0.55D, 0.0D);
                 spawnStreamLineParticles(serverLevel, startPos, endPos, i % 2 == 0);
 
@@ -362,7 +361,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
         }
 
         // 2) 【斜阳御剑】: 唤醒快捷栏/副手里的匠魂近战武器跨越空间在目标头顶劈下完整近战斩击
-        int swordStrikes = Math.min(MAX_SWORD_STRIKES, 1 + (unleashedCount / ARROWS_PER_EXTRA_SWORD));
+        int swordStrikes = SunsetArrowRules.swordStrikes(unleashedCount);
         triggerRemoteSwordStrikes(serverLevel, player, heldBow, target, swordStrikes, baseArrowDamage);
 
         // 3) 【不归路标】: 本支引信箭穿过目标后, 在其身后延伸处插下一枚有效战斗「不归路标」
@@ -487,7 +486,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
             LivingEntity rusher = findNearestHostile(player, GUARD_RADIUS);
             if (rusher != null) {
                 HoverArrow guardArrow = state.hoverArrows.remove(state.hoverArrows.size() - 1);
-                Vec3 startPos = getHoverOrbitPosition(player, 0, 1, now);
+                Vec3 startPos = SunsetArrowRules.hoverPosition(player.position(), 0, 1, now);
                 Vec3 endPos = rusher.position().add(0.0D, rusher.getBbHeight() * 0.55D, 0.0D);
                 spawnStreamLineParticles(serverLevel, startPos, endPos, true);
 
@@ -625,10 +624,10 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
                         if (root == null || piercedThisLine.contains(root.getUUID())) continue;
 
                         Vec3 enemyCenter = root.position().add(0.0D, root.getBbHeight() * 0.5D, 0.0D);
-                        if (distanceToSegment(enemyCenter, start, playerCenter) <= RECALL_CORRIDOR_WIDTH + root.getBbWidth() * 0.5D) {
+                        if (SunsetArrowRules.distanceToSegment(enemyCenter, start, playerCenter) <= RECALL_CORRIDOR_WIDTH + root.getBbWidth() * 0.5D) {
                             piercedThisLine.add(root.getUUID());
                             engagedEnemy = true;
-                            float pierceDamage = Math.max(2.0f, wm.damage * RECALL_DAMAGE_RATIO);
+                            float pierceDamage = SunsetArrowRules.recallDamage(wm.damage);
                             ChthollyCombatHelper.dealPureDamage(player, root, pierceDamage);
 
                             Vec3 pullVec = pullCenter.subtract(root.position());
@@ -667,7 +666,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
         }
 
         // 归途回馈 2: 将有效战斗路标的一半 (向上取整, 最多 4 支) 重新凝聚为身侧悬停的「守望之矢」
-        int refillCount = combatWaymarkCount > 0 ? Math.min(MAX_REFILL_HOVER, (combatWaymarkCount + 1) / 2) : 0;
+        int refillCount = SunsetArrowRules.refillCount(combatWaymarkCount);
         float avgDamage = (float) recalledList.stream().mapToDouble(w -> w.damage).average().orElse(12.0D);
         int actualRefilled = 0;
         for (int i = 0; i < refillCount && state.hoverArrows.size() < MAX_HOVER_ARROWS; i++) {
@@ -743,51 +742,20 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
         if (arrow != null) {
             double speed = arrow.getDeltaMovement().length();
             if (speed > 0.05D) {
-                return Math.max(1.0f, (float) (arrow.getBaseDamage() * speed));
+                return SunsetArrowRules.arrowDamage(arrow.getBaseDamage(), speed);
             }
         }
         if (tool != null) {
             float vel = tool.getStats().get(ToolStats.VELOCITY);
             float projDmg = tool.getStats().get(ToolStats.PROJECTILE_DAMAGE);
-            double speedRatio = Mth.clamp(projectile.getDeltaMovement().length() / Math.max(0.5D, vel * 3.0D), 0.25D, 1.25D);
-            return Math.max(2.0f, (float) (projDmg * vel * 3.0D * speedRatio));
+            return SunsetArrowRules.toolDamage(projDmg, vel, projectile.getDeltaMovement().length());
         }
         return 8.0f;
     }
 
     private static Vec3 computeBehindWaymarkPos(Vec3 fromPos, LivingEntity target, int index, int total) {
-        Vec3 dir = target.position().subtract(fromPos);
-        Vec3 horiz = new Vec3(dir.x, 0.0D, dir.z);
-        if (horiz.lengthSqr() < 1.0E-4D) {
-            horiz = new Vec3(1.0D, 0.0D, 0.0D);
-        } else {
-            horiz = horiz.normalize();
-        }
-        float spreadAngle = total > 1 ? ((index - (total - 1) * 0.5f) * 0.28f) : 0.0f;
-        Vec3 rotated = horiz.yRot(spreadAngle);
-        double behindDist = Math.max(2.2D, target.getBbWidth() + 1.8D);
-        return target.position()
-                .add(rotated.scale(behindDist))
-                .add(0.0D, target.getBbHeight() * 0.5D, 0.0D);
-    }
-
-    private static Vec3 getHoverOrbitPosition(Player player, int index, int total, long gameTime) {
-        double baseAngle = (gameTime * 0.08D) + (2.0D * Math.PI * index / Math.max(1, total));
-        double radius = 1.15D;
-        double yOffset = 1.15D + 0.18D * Math.sin(gameTime * 0.12D + index);
-        return player.position().add(
-                Math.cos(baseAngle) * radius,
-                yOffset,
-                Math.sin(baseAngle) * radius);
-    }
-
-    private static double distanceToSegment(Vec3 p, Vec3 a, Vec3 b) {
-        Vec3 ab = b.subtract(a);
-        double lenSq = ab.lengthSqr();
-        if (lenSq < 1.0E-6D) return p.distanceTo(a);
-        double t = Mth.clamp(p.subtract(a).dot(ab) / lenSq, 0.0D, 1.0D);
-        Vec3 proj = a.add(ab.scale(t));
-        return p.distanceTo(proj);
+        Vec3 offset = SunsetArrowRules.waymarkOffset(fromPos, target.position(), target.getBbWidth(), index, total);
+        return target.position().add(offset).add(0.0D, target.getBbHeight() * 0.5D, 0.0D);
     }
 
     @Nullable
@@ -835,17 +803,20 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
     }
 
     private static boolean hasNearbyHostile(Player player, double radius) {
-        return findNearestHostile(player, radius) != null;
+        return !nearbyHostiles(player, radius).isEmpty();
     }
 
     @Nullable
     private static LivingEntity findNearestHostile(Player player, double radius) {
+        List<LivingEntity> candidates = nearbyHostiles(player, radius);
+        if (candidates.isEmpty()) return null;
+        return TargetSelection.forGuard(player, candidates);
+    }
+
+    private static List<LivingEntity> nearbyHostiles(Player player, double radius) {
         AABB box = player.getBoundingBox().inflate(radius, 3.0D, radius);
-        List<LivingEntity> list = player.level().getEntitiesOfClass(
+        return player.level().getEntitiesOfClass(
                 LivingEntity.class, box, e -> isHostileToPlayer(player, e));
-        if (list.isEmpty()) return null;
-        list.sort(Comparator.comparingDouble(player::distanceToSqr));
-        return list.get(0);
     }
 
     private static boolean isHostileToPlayer(Player player, LivingEntity entity) {
@@ -855,7 +826,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
     }
 
     private static void spawnHoverStoreParticles(ServerLevel serverLevel, Player player, int count) {
-        Vec3 pos = getHoverOrbitPosition(player, count - 1, Math.max(1, count), serverLevel.getGameTime());
+        Vec3 pos = SunsetArrowRules.hoverPosition(player.position(), count - 1, Math.max(1, count), serverLevel.getGameTime());
         serverLevel.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 6, 0.08D, 0.08D, 0.08D, 0.02D);
         serverLevel.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 4, 0.06D, 0.06D, 0.06D, 0.01D);
     }
@@ -886,7 +857,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
     private static void renderAmbientParticles(ServerLevel serverLevel, Player player, ArcherState state, long now) {
         int hoverTotal = state.hoverArrows.size();
         for (int i = 0; i < hoverTotal; i++) {
-            Vec3 p = getHoverOrbitPosition(player, i, hoverTotal, now);
+            Vec3 p = SunsetArrowRules.hoverPosition(player.position(), i, hoverTotal, now);
             serverLevel.sendParticles(
                     i % 2 == 0 ? ParticleTypes.END_ROD : ParticleTypes.FLAME,
                     p.x, p.y, p.z, 1, 0.02D, 0.02D, 0.02D, 0.0D);

@@ -1,0 +1,94 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "Modifiers/melee/all_permitted.java": {
+      "after": "39e6328f5cf2a6b409d7ca08cecfaa7f0fe237ad0121d0be3ce999d57ea6f4e7",
+      "before": "1c0fb7151eab9492c2338c0cdf31d1ee3e1cec190abf9d930059ad377e78b8fe"
+    },
+    "Modifiers/re/ElegyMark.java": {
+      "after": "c65f1dfbbdbfe78d4d93925fd413abc3a4edad6345aad9f21083b6b4b69ef386",
+      "before": null
+    },
+    "Modifiers/re/ShieldRules.java": {
+      "after": "d68fd7c81f9905e3b24c2a06e945a22c71ed0915719512138b6be8c75fa7358a",
+      "before": null
+    },
+    "Modifiers/re/SunsetArrowRules.java": {
+      "after": "325314cbf48023d297e573ba16b6e41e366572c6970d60a6089188fdf6af24d0",
+      "before": null
+    },
+    "Modifiers/re/VanishTimers.java": {
+      "after": "8e7cb09998320fe0f835d0faf14f2880d743dd8ee1550696d020f42f42c00c56",
+      "before": null
+    },
+    "Modifiers/re/WorldEndRules.java": {
+      "after": "742d0207f6eae73478de307de58190db5285173118fdfe793a53ba52b4200b30",
+      "before": null
+    },
+    "Modifiers/re/before_i_vanish.java": {
+      "after": "1575a3cb3c728a91ad34cf83d02524d1b3d37a7852b74a8b7218c9eef8136e40",
+      "before": "2673fc7241eaf7d04270e8315d9ba939541023f4db1cd0a476eada8d244fd406"
+    },
+    "Modifiers/re/elegy_of_world_end.java": {
+      "after": "35919dc02de9084b94cdc707ef6656656a3fa3afada50845065c67f912999023",
+      "before": "a00a13823ef927c0cb61d12c9d7e4caf9f8e3a1f84d542a6fe6641d4b601393c"
+    },
+    "Modifiers/re/even_as_the_sun_sets.java": {
+      "after": "ec2f574afff17e110e03732d0433ab36e75d3d6ceff1b43629e0e2f7e3dd11a9",
+      "before": "e33378bfdba8588bed2bbe5d3ba91a42d32fb2dca25ecec7867804a827d2d6d4"
+    },
+    "Modifiers/re/happiest_girl_in_the_world.java": {
+      "after": "16c1fc80b2f83a52bfa3259cd49154a3c637bb82578d1b23921eb1eddf4f5c21",
+      "before": "e85fccf3115b34ebfc2dbed797dc1b1d60cea11b3ebce83e43784abea48f31bc"
+    },
+    "Modifiers/re/seniorious.java": {
+      "after": "a9935e9c65c58d7de098993f45c6d598850746762bca6ed155aab0b3d54da12b",
+      "before": "74355530a7a983c50dda7164c331706a9fd9aa1f03c08136fe763404ce222edf"
+    },
+    "Modifiers/re/what_do_you_do_at_the_end_of_the_world.java": {
+      "after": "930a4962e411dab7c916151b52bbeaf9b481f852c9b5d1b2326677a669d6c831",
+      "before": "c80d1c0218659a7946ec719ba9f0f5848e932c320363b330b64794d032101731"
+    },
+    "common/modifier/StolenPowerRules.java": {
+      "after": "6fb960ad6e7633715d06e357af6b81930c7d5ef4d0fcc10ee30bff370f109a0a",
+      "before": null
+    }
+  },
+  "traitDeclarations": {
+    "Modifiers/melee/all_permitted.java": {
+      "api": 11,
+      "digest": "5b1fb911986a142f14fd032d32db8347cce2191c03aa2f6de9d12ecae9a96b4c",
+      "fields": 42
+    },
+    "Modifiers/re/before_i_vanish.java": {
+      "api": 16,
+      "digest": "05405f17c9706fb286363429703e6cd41d7de49541dab9b8dcee7bd4755d1164",
+      "fields": 11
+    },
+    "Modifiers/re/elegy_of_world_end.java": {
+      "api": 6,
+      "digest": "0e4abb29f980200bd0d4524c927e10b13a2478d76c110aea68468f927fbb37f4",
+      "fields": 9
+    },
+    "Modifiers/re/even_as_the_sun_sets.java": {
+      "api": 16,
+      "digest": "59f0502d43476de4cc6a79882d7f699c831e349a8ac208862f3ea488adcebf05",
+      "fields": 30
+    },
+    "Modifiers/re/happiest_girl_in_the_world.java": {
+      "api": 7,
+      "digest": "d9583d6f04c48ecb346432a0c6944ba03b54424e6c4830421a3cf22f2448eb65",
+      "fields": 28
+    },
+    "Modifiers/re/seniorious.java": {
+      "api": 11,
+      "digest": "438b48125558a309b0746668b5e6b230d9908b63a94ca15ea7b0baaa5ac4aa37",
+      "fields": 31
+    },
+    "Modifiers/re/what_do_you_do_at_the_end_of_the_world.java": {
+      "api": 20,
+      "digest": "b7270d4f7f456b137a9e9fddd449dec7fb3aac5910ebad6a5693cfbb53eecfeb",
+      "fields": 30
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unit tests must not rotate the player's existing logs. -->
+<Configuration status="WARN">
+  <Appenders><Console name="Console"><PatternLayout pattern="%p %m%n"/></Console></Appenders>
+  <Loggers><Root level="warn"><AppenderRef ref="Console"/></Root></Loggers>
+</Configuration>

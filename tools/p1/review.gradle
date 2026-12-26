@@ -1,0 +1,30 @@
+// Opt in with -I tools/p1/review.gradle. No changes to the main or normal P0 classpaths.
+allprojects { p ->
+    p.afterEvaluate {
+        if (p.findProperty('p0Extended') != 'true') {
+            throw new GradleException('P1 needs the P0 extended profile for the spell tests.')
+        }
+        def dir = p.file('build/p1')
+        def prepare = p.tasks.register('p1Prepare', Exec) {
+            workingDir p.projectDir
+            commandLine p.ext.p0PythonCommand, 'tools/p1/review.py', '--stage'
+        }
+        p.sourceSets.p0GameTest.java.srcDirs(p.file('tools/p1/java'), new File(dir, 'reference'))
+        p.tasks.named('compileP0GameTestJava').configure { dependsOn prepare }
+        def reports = ['furnace', 'tags', 'lightning', 'charge'].collect { new File(dir, it + '.json') }
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            doFirst { reports.each { java.nio.file.Files.deleteIfExists(it.toPath()) } }
+        }
+        p.tasks.register('p1Check') {
+            group = 'verification'
+            description = 'Run the experimental hooks and pinned master method probes on the extended test server.'
+            dependsOn 'p0Diagnostics'
+            doLast {
+                reports.each {
+                    if (!it.isFile() || it.length() == 0) throw new GradleException("Missing P1 results: " + it)
+                }
+                logger.lifecycle("P1 reports: " + dir)
+            }
+        }
+    }
+}

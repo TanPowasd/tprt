@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -46,7 +45,6 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
-import top.theillusivec4.curios.api.CuriosApi;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -178,7 +176,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
         if (amount <= 0.0f || !Float.isFinite(amount)) return;
         if (!isWearingCharm(player)) return;
 
-        float boosted = amount * (1.0f + HEAL_AMPLIFY_BONUS);
+        float boosted = ShieldRules.boostedHealing(amount);
         event.setAmount(boosted);
 
         float maxHp = Math.max(1.0f, player.getMaxHealth());
@@ -202,7 +200,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
         FoodProperties food = item.getFoodProperties(player);
         int nutrition = food != null ? Math.max(1, food.getNutrition()) : 2;
         float maxHp = Math.max(1.0f, player.getMaxHealth());
-        float ratio = Math.max(MIN_FOOD_SHIELD_RATIO, nutrition * FOOD_SHIELD_PER_NUTRITION);
+        float ratio = ShieldRules.mealRatio(nutrition);
 
         PlayerState state = getOrCreateState(player);
         addShield(player, state, maxHp * ratio, maxHp * MAX_SHIELD_RATIO);
@@ -257,12 +255,9 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
             }
         }
 
-        int newDuration = Mth.clamp(Math.round(rawDur * BENEFICIAL_DURATION_MULTIPLIER), rawDur, 72000);
-        int maxAllowedAmp = (effect == MobEffects.DAMAGE_RESISTANCE) ? MAX_RESISTANCE_AMPLIFIER : MAX_UPGRADED_AMPLIFIER;
-        int newAmplifier = rawAmp;
-        if (player.getHealth() >= player.getMaxHealth() * UPGRADE_EFFECT_MIN_HP_RATIO && rawAmp < maxAllowedAmp) {
-            newAmplifier = Math.min(maxAllowedAmp, rawAmp + 1);
-        }
+        int newDuration = ShieldRules.effectDuration(rawDur);
+        int newAmplifier = ShieldRules.effectAmplifier(rawAmp, effect == MobEffects.DAMAGE_RESISTANCE,
+                player.getHealth(), player.getMaxHealth());
 
         state.boostedEffects.put(effect, new BoostedEffectMeta(rawAmp, newAmplifier, now + newDuration));
         saveBoostedEffects(player, state, now);
@@ -430,7 +425,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
         int currentFood = player.getFoodData().getFoodLevel();
         if (state.lastFoodLevel >= 0 && currentFood > state.lastFoodLevel) {
             int gainedFood = currentFood - state.lastFoodLevel;
-            float ratio = gainedFood * FOOD_SHIELD_PER_NUTRITION;
+            float ratio = ShieldRules.hungerGainRatio(gainedFood);
             addShield(player, state, maxHp * ratio, maxHp * MAX_SHIELD_RATIO);
         }
         state.lastFoodLevel = currentFood;
@@ -575,8 +570,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
 
     private static void addShield(Player player, PlayerState state, float gain, float cap) {
         if (gain <= 0.0f) return;
-        float maxAllowed = Math.max(state.shield, cap);
-        state.shield = Math.min(maxAllowed, state.shield + gain);
+        state.shield = ShieldRules.afterGain(state.shield, gain, cap);
         state.peakShield = Math.max(state.peakShield, state.shield);
         player.setAbsorptionAmount(state.shield + state.externalExtraAbsorption);
     }
@@ -588,8 +582,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
 
         if (state.shield <= 1.0e-4f) {
             state.shield = 0.0f;
-            float minPeak = player.getMaxHealth() * MIN_SHIELD_FOR_FINALE_RATIO;
-            if (state.peakShield >= minPeak && state.cooldownTicks <= 0 && state.finaleTicks <= 0) {
+            if (ShieldRules.canStartFinale(state.peakShield, player.getMaxHealth(), state.cooldownTicks, state.finaleTicks)) {
                 enterFinale(player, state);
             } else {
                 state.peakShield = 0.0f;
@@ -656,7 +649,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
 
         Level level = player.level();
         float atk = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        float burstDmg = atk * FINALE_ATK_TRUE_DMG_RATIO + state.finaleBonusShield * FINALE_SHIELD_TRUE_DMG_RATIO;
+        float burstDmg = ShieldRules.finaleDamage(atk, state.finaleBonusShield);
 
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class,
@@ -701,7 +694,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
         LivingEntity resolved = ChthollyCombatHelper.resolveLivingTarget(target);
         if (resolved == null || !resolved.isAlive()) return;
         float basePower = Math.max((float) attacker.getAttributeValue(Attributes.ATTACK_DAMAGE), hitDamage);
-        float bonusDmg = basePower * FINALE_ATK_TRUE_DMG_RATIO + state.finaleBonusShield * FINALE_SHIELD_TRUE_DMG_RATIO;
+        float bonusDmg = ShieldRules.finaleDamage(basePower, state.finaleBonusShield);
         if (bonusDmg <= 0.0f) return;
 
         UUID id = attacker.getUUID();

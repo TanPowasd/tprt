@@ -1,5 +1,6 @@
 package org.mylove.tprt.compat.Create;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraft.world.item.CreativeModeTab;
 import org.mylove.tprt.Tprt;
 import slimeknights.mantle.registration.deferred.FluidDeferredRegister;
@@ -21,5 +22,11 @@ public class CreateCompat {
     /** 创造物品栏条目: 锻造钢已由 ItemsRegistry 统一注册 */
     public static void addCommonTabItems(CreativeModeTab.Output tab) {
         // 无 Create 专属物品
+    }
+
+    public static void register(IEventBus modEventBus) {
+        CREATE_MODIFIERS.register(modEventBus);
+        CREATE_ITEMS.register(modEventBus);
+        CREATE_FLUIDS.register(modEventBus);
     }
 }

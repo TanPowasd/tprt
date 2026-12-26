@@ -1,5 +1,6 @@
 package org.mylove.tprt.compat.Immortalers_Delight;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import org.mylove.tprt.Tprt;
@@ -34,5 +35,10 @@ public class Immortalers_Delight_Compat {
         flourishing = Id_MODIFIERS.register("flourishing", flourishing::new);
         gas_poison = Id_MODIFIERS.register("gas_poison", gas_poison::new);
         lingering_infusion = Id_MODIFIERS.register("lingering_infusion", lingering_infusion::new);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        Id_MODIFIERS.register(modEventBus);
+        ID_ITEMS.register(modEventBus);
     }
 }

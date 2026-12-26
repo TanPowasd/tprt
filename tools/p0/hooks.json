@@ -1,0 +1,712 @@
+{
+  "advanced_greed": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.failedMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> failedMeleeHit"
+  ],
+  "affinity": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "all_permitted": [
+    "org.mylove.tprt.hooks.KillingHook.onKillLivingTarget(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lnet/minecraftforge/event/entity/living/LivingDeathEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;I)V -> onKillLivingTarget",
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook.addAttributes(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V -> addAttributes",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.beforeMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FFF)F -> beforeMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.failedMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> failedMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "amethyst_of_the_earth": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook.onEquip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentChangeContext;)V -> onEquip",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook.onEquipmentChange(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentChangeContext;Lnet/minecraft/world/entity/EquipmentSlot;)V -> onEquipmentChange",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook.onUnequip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentChangeContext;)V -> onUnequip",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked",
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook.addAttributes(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V -> addAttributes",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "amethyst_protection": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "ancient_sandstorm": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "ancient_spear": [
+    "org.mylove.tprt.hooks.LeftClickModifierHook.onLeftClickEmpty(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EquipmentSlot;)V -> onLeftClickEmpty",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "arcane_echo": [],
+  "arrogant": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken"
+  ],
+  "automation": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "before_i_vanish": [
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifierHook.onDamageTool(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;ILnet/minecraft/world/entity/LivingEntity;)I -> onDamageTool",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "blood_of_hydra": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "bloodstain": [
+    "org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks$SpellLevelModifierHook.getSpellLevel(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lorg/mylove/tprt/compat/IronsSpellBooks/hooks/TprtIssHooks$SpellAttackContext;II)I -> getSpellLevel",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "body_like_glass": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "break_the_path": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onFinishUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;)V -> onFinishUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onUsingTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onUsingTick",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "breaking_through": [
+    "marker"
+  ],
+  "breakphantom": [
+    "org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks$SpellLevelModifierHook.getSpellLevel(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lorg/mylove/tprt/compat/IronsSpellBooks/hooks/TprtIssHooks$SpellAttackContext;II)I -> getSpellLevel",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "breath_of_the_abyss": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "bulwark_of_the_flame": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse"
+  ],
+  "burning_flames": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "cinder_slash": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.beforeMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FFF)F -> beforeMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "combat_echo": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "cursed_sandstorm": [
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "cursed_spirit": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "cursed_spirit_arrow": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)Z -> onProjectileHitEntity",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "damage_buffer": [
+    "org.mylove.tprt.hooks.PoolModifierHook.contributePoolPolicy(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lorg/mylove/tprt/hooks/PoolModifierHook$PoolAggregationContext;)V -> contributePoolPolicy",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "dark_condensation": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats"
+  ],
+  "dimension_fragmentation": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "down_to_the_bone": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "dwarf_power": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "elegy_of_world_end": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "enchanting": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ModifierRemovalHook.onRemoved(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/Modifier;)Lnet/minecraft/network/chat/Component; -> onRemoved",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.beforeMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FFF)F -> beforeMeleeHit"
+  ],
+  "ender_armor": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "endless_life": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "even_as_the_sun_sets": [
+    "org.mylove.tprt.hooks.LeftClickModifierHook.onLeftClickBlock(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V -> onLeftClickBlock",
+    "org.mylove.tprt.hooks.LeftClickModifierHook.onLeftClickEmpty(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/EquipmentSlot;)V -> onLeftClickEmpty",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitsBlock(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/LivingEntity;)Z -> onProjectileHitsBlock",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileShootModifierHook [direct]"
+  ],
+  "fire_flow": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "flame_bathed": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken"
+  ],
+  "flame_ignition": [
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "flame_paradise": [
+    "org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks$SpellLevelModifierHook.getSpellLevel(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lorg/mylove/tprt/compat/IronsSpellBooks/hooks/TprtIssHooks$SpellAttackContext;II)I -> getSpellLevel",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "flaming_torus": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked"
+  ],
+  "flourishing": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ArmorWalkModifierHook [direct]"
+  ],
+  "fortune_curio": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "furnace_core": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook.modifyCurioAttribute(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Ljava/util/UUID;Ljava/util/function/BiConsumer;)V -> modifyCurioAttribute",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook.onDamageTargetPre(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraftforge/event/entity/living/LivingHurtEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V -> onDamageTargetPre",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook.onCurioEquip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V -> onCurioEquip",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook.onCurioUnequip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V -> onCurioUnequip",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook.onCurioTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V -> onCurioTick",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook.onCurioProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;)V -> onCurioProjectileLaunch"
+  ],
+  "gas_poison": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "gauntlet_of_guard": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onUsingTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onUsingTick"
+  ],
+  "glow_armor": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked",
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "happiest_girl_in_the_world": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "human_turpentine": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "imbued": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook.onEquip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentChangeContext;)V -> onEquip"
+  ],
+  "immolate": [],
+  "infernal_forge": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.BlockInteractionModifierHook.beforeBlockUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/item/context/UseOnContext;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> beforeBlockUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse"
+  ],
+  "infinite_dropping": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "kindled_rebirth": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "lance_charge": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onUsingTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onUsingTick"
+  ],
+  "lastone": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage"
+  ],
+  "light_the_fire": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity"
+  ],
+  "lightning_upgrade": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "lingering_infusion": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked"
+  ],
+  "luck_strike": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "machine_iron_casting": [
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook.addAttributes(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V -> addAttributes"
+  ],
+  "magic_arrow": [],
+  "mana_surge": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked"
+  ],
+  "meat_shredder": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onUsingTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onUsingTick",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "mechanical_star_arm": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked"
+  ],
+  "mechanical_star_att": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "mechanical_star_range": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "millennium": [
+    "org.mylove.tprt.hooks.DamageRedirectHook.redirectDamageSource(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;ILnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/world/damagesource/DamageSource; -> redirectDamageSource",
+    "org.mylove.tprt.hooks.KillingHook.onKillLivingTarget(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lnet/minecraftforge/event/entity/living/LivingDeathEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;I)V -> onKillLivingTarget",
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook.addAttributes(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V -> addAttributes",
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats",
+    "slimeknights.tconstruct.library.modifiers.hook.build.VolatileDataModifierHook.addVolatileData(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/nbt/ToolDataNBT;)V -> addVolatileData",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.beforeMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FFF)F -> beforeMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onFinishUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;)V -> onFinishUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "monstrous": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "necronomicon_spell_book": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "overlimit": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook.onCurioDamageTargetPost(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraftforge/event/entity/living/LivingDamageEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V -> onCurioDamageTargetPost",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook.onDamageTargetPre(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraftforge/event/entity/living/LivingHurtEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;)V -> onDamageTargetPre",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook.onCurioEquip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V -> onCurioEquip",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook.onCurioUnequip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V -> onCurioUnequip",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook.onCurioTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V -> onCurioTick",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook.onCurioTakeDamagePost(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraftforge/event/entity/living/LivingDamageEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)V -> onCurioTakeDamagePost",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook.onCurioTakeDamagePre(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraftforge/event/entity/living/LivingHurtEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;)V -> onCurioTakeDamagePre"
+  ],
+  "oxidation": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "persistence_of_nature": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook.onAttacked(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)V -> onAttacked"
+  ],
+  "poisonous_explosion": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "precision_stab": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage"
+  ],
+  "quenching": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken"
+  ],
+  "quenching_poison": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity"
+  ],
+  "ranged_greed": [
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "ranged_kindled_rebirth": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook.onProjectileLaunch(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/entity/projectile/AbstractArrow;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Z)V -> onProjectileLaunch"
+  ],
+  "reaper": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "release_spells": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse"
+  ],
+  "self_ignition": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "seniorious": [
+    "org.mylove.tprt.hooks.KillingHook.onKillLivingTarget(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lnet/minecraftforge/event/entity/living/LivingDeathEvent;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;I)V -> onKillLivingTarget",
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook.addAttributes(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V -> addAttributes",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.beforeMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FFF)F -> beforeMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.failedMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> failedMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "shine_at_night": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "soul_dodge": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken"
+  ],
+  "soul_puncture": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.behavior.ProcessLootModifierHook.processLoot(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ljava/util/List;Lnet/minecraft/world/level/storage/loot/LootContext;)V -> processLoot",
+    "slimeknights.tconstruct.library.modifiers.hook.build.ModifierRemovalHook.onRemoved(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/Modifier;)Lnet/minecraft/network/chat/Component; -> onRemoved",
+    "slimeknights.tconstruct.library.modifiers.hook.build.VolatileDataModifierHook.addVolatileData(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/nbt/ToolDataNBT;)V -> addVolatileData",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileLaunchModifierHook [direct]",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileShootModifierHook [direct]"
+  ],
+  "soul_render": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse"
+  ],
+  "soul_surge": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "source_alloy_charm": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "source_charge": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "spell_greed": [
+    "org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks$SpellCastModifierHook.onCast(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lorg/mylove/tprt/compat/IronsSpellBooks/hooks/TprtIssHooks$SpellAttackContext;Lio/redspace/ironsspellbooks/api/spells/CastSource;)V -> onCast",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook.modifyCurioAttribute(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Ljava/util/UUID;Ljava/util/function/BiConsumer;)V -> modifyCurioAttribute",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook.onCurioTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Ltop/theillusivec4/curios/api/SlotContext;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V -> onCurioTick"
+  ],
+  "storm_incarnation_arm": [],
+  "storm_incarnation_att": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "strengthen_for_charm_endurance": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "strengthen_for_charm_ranged": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "strong_but_pliable": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats"
+  ],
+  "tears_of_the_pearl_of_the_sea": [],
+  "tetanus": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "the_dragon_lord": [
+    "slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook.onUnequip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentChangeContext;)V -> onUnequip",
+    "slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook.modifyDamageTaken(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/EquipmentContext;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/damagesource/DamageSource;FZ)F -> modifyDamageTaken",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "the_dragon_power": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage"
+  ],
+  "the_incinerator": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onUsingTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onUsingTick"
+  ],
+  "the_shining_sun": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "thorough": [
+    "org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssHooks$SpellLevelModifierHook.getSpellLevel(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lorg/mylove/tprt/compat/IronsSpellBooks/hooks/TprtIssHooks$SpellAttackContext;II)I -> getSpellLevel",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "thunder": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseAction(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)Lnet/minecraft/world/item/UseAnim; -> getUseAction",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.getUseDuration(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;)I -> getUseDuration",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onStoppedUsing(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;I)V -> onStoppedUsing",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook.onToolUse(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lslimeknights/tconstruct/library/modifiers/hook/interaction/InteractionSource;)Lnet/minecraft/world/InteractionResult; -> onToolUse"
+  ],
+  "thunderous_momentum": [],
+  "tidal_surge": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "tide_guardian": [
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "tide_walker": [],
+  "undead_revive": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "unreal_image": [
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioAttributeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioDamageTargetPreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioEquipmentChangeModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioFortuneModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioInventoryTickModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioLootingModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileDamageModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioProjectileLaunchModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePostModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeDamagePreModifierHook [direct]",
+    "org.mylove.tprt.hooks.curio.TprtCurioHooks$CurioTakeHealModifierHook [direct]"
+  ],
+  "vital_reservoir": [
+    "org.mylove.tprt.hooks.PoolModifierHook.contributePoolPolicy(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/LivingEntity;Lorg/mylove/tprt/hooks/PoolModifierHook$PoolAggregationContext;)V -> contributePoolPolicy",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit",
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity"
+  ],
+  "void_armed": [
+    "slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook.addToolStats(Lslimeknights/tconstruct/library/tools/nbt/IToolContext;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/stat/ModifierStatsBuilder;)V -> addToolStats",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage",
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook.afterMeleeHit(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;F)V -> afterMeleeHit"
+  ],
+  "void_power": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip",
+    "slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook.onInventoryTick(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;IZZLnet/minecraft/world/item/ItemStack;)V -> onInventoryTick"
+  ],
+  "void_scatter": [
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitEntity(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;Z)Z -> onProjectileHitEntity",
+    "slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook.onProjectileHitsBlock(Lslimeknights/tconstruct/library/tools/nbt/ModifierNBT;Lslimeknights/tconstruct/library/tools/nbt/ModDataNBT;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/projectile/Projectile;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/LivingEntity;)Z -> onProjectileHitsBlock"
+  ],
+  "wall_breaker": [],
+  "what_do_you_do_at_the_end_of_the_world": [
+    "slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook.addTooltip(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lnet/minecraft/world/entity/player/Player;Ljava/util/List;Lslimeknights/mantle/client/TooltipKey;Lnet/minecraft/world/item/TooltipFlag;)V -> addTooltip"
+  ],
+  "wrath_of_flames": [
+    "slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook.getMeleeDamage(Lslimeknights/tconstruct/library/tools/nbt/IToolStackView;Lslimeknights/tconstruct/library/modifiers/ModifierEntry;Lslimeknights/tconstruct/library/tools/context/ToolAttackContext;FF)F -> getMeleeDamage"
+  ]
+}

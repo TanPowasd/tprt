@@ -1,0 +1,51 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "eventMove": {
+    "from": "Tprt.java",
+    "previous": "MinecraftForge.EVENT_BUS.register(org.mylove.tprt.compat.IronsSpellBooks.hooks.TprtIssEvents.class);",
+    "relocated": "MinecraftForge.EVENT_BUS.register(TprtIssEvents.class);",
+    "to": "compat/IronsSpellBooks/IssCompat.java"
+  },
+  "implementation": {
+    "Tprt.java": {
+      "after": "21637f67d83345261930618316eac88901ff2dd20f66b6b5bf4dbc9ea2b58a9f",
+      "before": "bed4376b278a061e0da7bed8d488768758e3d20c850eadaf934015055b200dd3"
+    },
+    "compat/Cataclysm/CataclysmCompat.java": {
+      "after": "331facabad57a12ad445299032fd1309b527739abe91843b40f5143306f258b0",
+      "before": "7c44f3b60083651507cd59aee213cd56ebd85e36b4732bb303883dd64bc5e170"
+    },
+    "compat/Cloudertinker/CTCompat.java": {
+      "after": "b54ef8e13a35c26fb957a969be6b38d653032f379eb8316fb072d21bf12f16c0",
+      "before": "f0257b0173c985134547751e9216e7dcc5ece402c13f9f71e3beaefd06538692"
+    },
+    "compat/Create/CreateCompat.java": {
+      "after": "6f427d2ed1e65548c69e56ca6e2db8485e0052fd43abb31f32b6c91f8bd571f6",
+      "before": "05901618b645b9d387c6d635297c91820c6dd774ba62288b9d842bbac2b5242e"
+    },
+    "compat/Goety/GoetyCompat.java": {
+      "after": "f5b0e8fd213ecafccd65ffc3d7ce2be4feae104c235e9073e83a94752461cdeb",
+      "before": "1f2ee014cc948163de49a89dbe0cf75f0a70780bb7e492f954b586f88c40a23f"
+    },
+    "compat/Iceandfire/Iceandfire_Compat.java": {
+      "after": "22678b3008561569bdc757b3aaf3703e774fe5ab15e862d7d42615387df5df7f",
+      "before": "661bf70f7e64e89424c3171dcea247bdb91e488923e2ec04d2c821dd0168858c"
+    },
+    "compat/Immortalers_Delight/Immortalers_Delight_Compat.java": {
+      "after": "14eb5ed5622876725923076028aba0ede8ba5bd3742c0c913fcf795519f12f0f",
+      "before": "3c7777b785b6864caa5050deaf450454761667116c0a8cdb52307b92f4d3458c"
+    },
+    "compat/IronsSpellBooks/IssCompat.java": {
+      "after": "5268231046b105829fce641e437fe6f7bbee2ff79a07b613158db7c39f433a56",
+      "before": "c79a7c49ac51d0160dfd57748f9af9a4e289f459e3043da4b59dc0b55834fd1e"
+    },
+    "compat/OptionalIntegrations.java": {
+      "after": "1ba39317147968db3dc3db31c5d6c545c4ade7dc4764c03b0aca0ed90eeb3e2c",
+      "before": null
+    },
+    "registries/CoreRegistries.java": {
+      "after": "135b421d9d76c70b4445341d25758b30673c7efe6280df2fec9d92c1c319d276",
+      "before": null
+    }
+  }
+}

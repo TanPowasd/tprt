@@ -29,7 +29,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Tprt;
-import org.mylove.tprt.hooks.TprtHooks;
 import org.mylove.tprt.registries.ModDamageSource;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
@@ -50,6 +49,7 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 
+import org.mylove.tprt.common.modifier.StolenPowerRules;
 import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
@@ -157,6 +157,9 @@ public class all_permitted extends TprtAllInOneModifier {
     private static final Map<LivingEntity, Long> STOLEN_TARGETS = Collections.synchronizedMap(new WeakHashMap<>());
     private static int serverTickCounter = 0;
 
+    private static final StolenPowerRules POWER = new StolenPowerRules(
+            MIN_QUALITY, TRANSFER_BASE, TRANSFER_EXP, MAX_TRANSFER_RATE, CONSUME_MAX_STEP, COMBO_BONUS);
+
     static {
         MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.ServerTickEvent.class, all_permitted::onServerTick);
     }
@@ -256,7 +259,7 @@ public class all_permitted extends TprtAllInOneModifier {
                     ? recorded
                     : Math.max(damageDealt, (float) attacker.getAttributeValue(Attributes.ATTACK_DAMAGE));
             float rate = transferRate(tool);
-            float trueDamage = swingDamage * realConsume * rate * (1.0f + combo * COMBO_BONUS);
+            float trueDamage = POWER.comboDamage(swingDamage, realConsume, rate, combo);
             if (trueDamage > 0.0f) {
                 target.invulnerableTime = 0;
                 target.hurt(pureSource(attacker), trueDamage);
@@ -464,8 +467,7 @@ public class all_permitted extends TprtAllInOneModifier {
 
         AttributeInstance targetAtkAttr = target.getAttribute(Attributes.ATTACK_DAMAGE);
         float baseAttack = targetAtkAttr != null ? Math.max(0.0f, (float) targetAtkAttr.getValue()) : 0.0f;
-        float hpFactor = Math.min(200.0f, Math.max(0.0f, target.getMaxHealth() - 20.0f) * 0.05f);
-        float quality = Math.max(MIN_QUALITY, baseArmor + baseToughness * 1.5f + baseAttack + hpFactor);
+        float quality = POWER.quality(baseArmor, baseToughness, baseAttack, target.getMaxHealth());
 
         // 偷取有效期内保留更高猎物质量与护甲快照, 避免小怪挡刀污染 Boss 转化率
         float savedArmor = stillActive ? Math.max(data.getFloat(STEAL_TARGET_ARMOR), baseArmor) : baseArmor;
@@ -485,20 +487,11 @@ public class all_permitted extends TprtAllInOneModifier {
     }
 
     private static float transferRate(IToolStackView tool) {
-        float quality = tool.getPersistentData().getFloat(STEAL_QUALITY);
-        if (quality <= 0.0f) {
-            quality = MIN_QUALITY;
-        }
-        float rate = TRANSFER_BASE * (float) Math.pow(quality, TRANSFER_EXP);
-        if (MAX_TRANSFER_RATE > 0.0f && rate > MAX_TRANSFER_RATE) {
-            return MAX_TRANSFER_RATE;
-        }
-        return rate;
+        return POWER.transferRate(tool.getPersistentData().getFloat(STEAL_QUALITY));
     }
 
     private static int currentConsume(IToolStackView tool) {
-        int step = Math.min(tool.getPersistentData().getInt(CONSUME_STEP), CONSUME_MAX_STEP);
-        return 1 << step;
+        return POWER.cost(tool.getPersistentData().getInt(CONSUME_STEP));
     }
 
     private static void addForbidden(IToolStackView tool, float delta, float cap) {

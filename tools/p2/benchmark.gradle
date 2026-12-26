@@ -1,0 +1,19 @@
+// Opt-in only. The game test runs in the same disposable world as the P0 default profile.
+allprojects { p ->
+    p.afterEvaluate {
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p2/java'))
+        def report = p.file('build/p2/timings.json')
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            doFirst { java.nio.file.Files.deleteIfExists(report.toPath()) }
+        }
+        p.tasks.register('p2Bench') {
+            group = 'verification'
+            description = 'Compare stable sort and one-pass targeting on real Minecraft entities.'
+            dependsOn 'p0Diagnostics'
+            doLast {
+                if (!report.isFile() || !report.length()) throw new GradleException('Missing targeting benchmark report')
+                logger.lifecycle("P2 report: " + report)
+            }
+        }
+    }
+}

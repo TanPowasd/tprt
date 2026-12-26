@@ -1,0 +1,1776 @@
+{
+  "anchor": {
+    "volatile": "{abilities:1,upgrades:3}",
+    "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1]",
+    "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}",
+    "mult": "{\"tconstruct:attack_damage\":1.5f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":3.25f}"
+  },
+  "blocks": [
+    "blazeforged_steel_fluid_fluid",
+    "forged_steel_fluid_fluid",
+    "lr_block",
+    "molten_advanced_manyullyn_fluid",
+    "molten_chtholly_fluid",
+    "molten_radiant_knightmetal_fluid",
+    "raw_lr_block"
+  ],
+  "damageTypes": [
+    "converted_fire",
+    "damage_pool",
+    "lancer_richer_damage_type",
+    "tprt_fire_damage_type",
+    "tprt_magic_damage_type",
+    "tprt_pure_damage_type"
+  ],
+  "effects": [
+    "attack_shield",
+    "moredamage",
+    "myl_girig_pro",
+    "overlimit_empowered",
+    "overlimit_progress",
+    "ranged_greed",
+    "spell_greed"
+  ],
+  "entities": [
+    "particle_provider_cinder_slash"
+  ],
+  "fluids": [
+    "blazeforged_steel_fluid",
+    "flowing_blazeforged_steel_fluid",
+    "flowing_forged_steel_fluid",
+    "flowing_molten_advanced_manyullyn",
+    "flowing_molten_chtholly",
+    "flowing_molten_radiant_knightmetal",
+    "forged_steel_fluid",
+    "molten_advanced_manyullyn",
+    "molten_chtholly",
+    "molten_radiant_knightmetal"
+  ],
+  "items": [
+    "advanced_manyullyn",
+    "anchor_sword",
+    "blazeforged_steel",
+    "blazeforged_steel_fluid_bucket",
+    "chtholly",
+    "forged_steel",
+    "forged_steel_fluid_bucket",
+    "lance",
+    "lr_block",
+    "molten_advanced_manyullyn_bucket",
+    "molten_chtholly_bucket",
+    "molten_radiant_knightmetal_bucket",
+    "pig_bun",
+    "radiant_knightmetal_ingot",
+    "raw_lr_block",
+    "red_turtle"
+  ],
+  "lance": {
+    "volatile": "{abilities:1,upgrades:3}",
+    "modifiers": "[tprt:lance_charge@1, tconstruct:cultivated@4]",
+    "stats": "{\"tconstruct:attack_damage\":7.0f,\"tconstruct:attack_speed\":0.99f,\"tconstruct:durability\":262.5f,\"tconstruct:mining_speed\":3.5f,\"tconstruct:use_item_speed\":1.0f}",
+    "mult": "{\"tconstruct:attack_damage\":1.4f,\"tconstruct:attack_speed\":0.9f,\"tconstruct:durability\":2.5f}"
+  },
+  "materials": {
+    "advanced_manyullyn": {
+      "hidden": false,
+      "tier": 4,
+      "traits": {
+        "default": [
+          "tprt:advanced_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:binding": [
+          "tprt:advanced_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:grip": [
+          "tprt:ranged_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:handle": [
+          "tprt:advanced_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:head": [
+          "tprt:advanced_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:limb": [
+          "tprt:ranged_greed@1",
+          "tconstruct:momentum@2"
+        ],
+        "tconstruct:maille": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ],
+        "tconstruct:plating_boots": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ],
+        "tconstruct:plating_chestplate": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ],
+        "tconstruct:plating_helmet": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ],
+        "tconstruct:plating_leggings": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ],
+        "tconstruct:plating_shield": [
+          "tprt:arrogant@1",
+          "tconstruct:recurrent_protection@2"
+        ]
+      },
+      "order": 4,
+      "craftable": false
+    },
+    "blazeforged_steel": {
+      "hidden": false,
+      "tier": 4,
+      "traits": {
+        "default": [],
+        "tconstruct:binding": [
+          "tprt:self_ignition@1",
+          "tprt:kindled_rebirth@1"
+        ],
+        "tconstruct:grip": [
+          "tprt:flame_ignition@1",
+          "tprt:ranged_kindled_rebirth@1"
+        ],
+        "tconstruct:handle": [
+          "tprt:self_ignition@1",
+          "tprt:kindled_rebirth@1"
+        ],
+        "tconstruct:head": [
+          "tprt:self_ignition@1",
+          "tprt:kindled_rebirth@1"
+        ],
+        "tconstruct:limb": [
+          "tprt:flame_ignition@1",
+          "tprt:ranged_kindled_rebirth@1"
+        ],
+        "tconstruct:maille": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ],
+        "tconstruct:plating_boots": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ],
+        "tconstruct:plating_chestplate": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ],
+        "tconstruct:plating_helmet": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ],
+        "tconstruct:plating_leggings": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ],
+        "tconstruct:plating_shield": [
+          "tprt:flame_bathed@1",
+          "tprt:quenching@1"
+        ]
+      },
+      "order": 3,
+      "craftable": false
+    },
+    "chtholly": {
+      "hidden": true,
+      "tier": 5,
+      "traits": {
+        "default": [
+          "tprt:seniorious@1"
+        ],
+        "tconstruct:arrow_head": [
+          "tprt:even_as_the_sun_sets@1"
+        ],
+        "tconstruct:arrow_shaft": [
+          "tprt:even_as_the_sun_sets@1"
+        ],
+        "tconstruct:binding": [
+          "tprt:before_i_vanish@1"
+        ],
+        "tconstruct:bowstring": [
+          "tprt:even_as_the_sun_sets@1"
+        ],
+        "tconstruct:cuirass": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:fletching": [
+          "tprt:even_as_the_sun_sets@1"
+        ],
+        "tconstruct:grip": [
+          "tprt:before_i_vanish@1"
+        ],
+        "tconstruct:handle": [
+          "tprt:before_i_vanish@1"
+        ],
+        "tconstruct:head": [
+          "tprt:seniorious@1"
+        ],
+        "tconstruct:limb": [
+          "tprt:even_as_the_sun_sets@1"
+        ],
+        "tconstruct:maille": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:plating_boots": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:plating_chestplate": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:plating_helmet": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:plating_leggings": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:plating_shield": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ],
+        "tconstruct:repair_kit": [
+          "tprt:seniorious@1"
+        ],
+        "tconstruct:shield_core": [
+          "tprt:what_do_you_do_at_the_end_of_the_world@1"
+        ]
+      },
+      "order": 1,
+      "craftable": false
+    },
+    "forged_steel": {
+      "hidden": false,
+      "tier": 4,
+      "traits": {
+        "default": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:binding": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:grip": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:handle": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:head": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:limb": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:maille": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:plating_boots": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:plating_chestplate": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:plating_helmet": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:plating_leggings": [
+          "tprt:be_thoroughly_tempered@1"
+        ],
+        "tconstruct:plating_shield": [
+          "tprt:be_thoroughly_tempered@1"
+        ]
+      },
+      "order": 2,
+      "craftable": false
+    },
+    "radiant_knightmetal": {
+      "hidden": false,
+      "tier": 5,
+      "traits": {
+        "default": [
+          "tprt:shine_at_night@1"
+        ],
+        "tconstruct:binding": [
+          "tprt:shine_at_night@1"
+        ],
+        "tconstruct:handle": [
+          "tprt:shine_at_night@1"
+        ],
+        "tconstruct:head": [
+          "tprt:shine_at_night@1"
+        ],
+        "tconstruct:maille": [
+          "tprt:glow_armor@1"
+        ],
+        "tconstruct:plating_boots": [
+          "tprt:glow_armor@1"
+        ],
+        "tconstruct:plating_chestplate": [
+          "tprt:glow_armor@1"
+        ],
+        "tconstruct:plating_helmet": [
+          "tprt:glow_armor@1"
+        ],
+        "tconstruct:plating_leggings": [
+          "tprt:glow_armor@1"
+        ],
+        "tconstruct:plating_shield": [
+          "tprt:glow_armor@1"
+        ]
+      },
+      "order": 2,
+      "craftable": false
+    }
+  },
+  "modifiers": {
+    "advanced_cheer_up": {
+      "hooks": [
+        "tconstruct:equipment_change",
+        "tconstruct:requirements",
+        "tconstruct:tooltip",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tprt:advanced_cheer_up@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:advanced_cheer_up@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "advanced_greed": {
+      "hooks": [
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:advanced_greed@1]"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:advanced_greed@2]"
+      },
+      "priority": 99,
+      "tags": []
+    },
+    "advanced_luck": {
+      "hooks": [
+        "tconstruct:armor_looting",
+        "tconstruct:enchantments",
+        "tconstruct:harvest_enchantments",
+        "tconstruct:modifier_stats",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade",
+        "tconstruct:weapon_looting"
+      ],
+      "level1": {
+        "modifiers": "[tprt:advanced_luck@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:sea_luck\":2.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:advanced_luck@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:sea_luck\":4.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "advanced_melting": {
+      "hooks": [
+        "tconstruct:launcher_hit",
+        "tconstruct:melee_hit",
+        "tconstruct:modifier_stats",
+        "tconstruct:modifier_traits",
+        "tconstruct:monster_melee_hit",
+        "tconstruct:process_loot"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:tank_handler@3, tprt:advanced_melting@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":10000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:tank_handler@3, tprt:advanced_melting@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":10000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/harvest"
+      ]
+    },
+    "advanced_power": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tprt:advanced_power@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":2.2f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:advanced_power@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":2.4f}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/ranged"
+      ]
+    },
+    "advanced_sharpness": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tprt:advanced_sharpness@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.900001f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:advanced_sharpness@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":10.8f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "advanced_swiftstrike": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tprt:advanced_swiftstrike@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.88000005f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:advanced_swiftstrike@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.96000004f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "all_permitted": {
+      "hooks": [
+        "tconstruct:attributes",
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit",
+        "tconstruct:tooltip",
+        "tprt:hook_killing"
+      ],
+      "level1": {
+        "modifiers": "[tprt:all_permitted@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:all_permitted@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 500,
+      "tags": []
+    },
+    "armor_fragmentation": {
+      "hooks": [
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:armor_fragmentation@1]",
+        "volatile": "{abilities:1,upgrades:4}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:armor_fragmentation@2]",
+        "volatile": "{abilities:1,upgrades:5}"
+      },
+      "priority": 50,
+      "tags": []
+    },
+    "arrogant": {
+      "hooks": [
+        "tconstruct:equipment_change",
+        "tconstruct:modify_damage"
+      ],
+      "level1": {
+        "modifiers": "[tprt:arrogant@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:arrogant@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "automation": {
+      "hooks": [
+        "tconstruct:inventory_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:automation@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:automation@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/ranged"
+      ]
+    },
+    "before_i_vanish": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_hit",
+        "tconstruct:projectile_hit",
+        "tconstruct:projectile_launch",
+        "tconstruct:tool_damage",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:before_i_vanish@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:before_i_vanish@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "blood_of_hydra": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:blood_of_hydra@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:blood_of_hydra@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "break_the_path": {
+      "hooks": [
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:break_the_path@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:break_the_path@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "breaking_through": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:breaking_through@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:breaking_through@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "bulk_quiver": {
+      "hooks": [
+        "tconstruct:armor_interact",
+        "tconstruct:bow_ammo",
+        "tconstruct:display_name",
+        "tconstruct:general_interact",
+        "tconstruct:inventory",
+        "tconstruct:remove",
+        "tconstruct:slot_stack",
+        "tconstruct:validate",
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tprt:bulk_quiver@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "volatile": "{abilities:1,\"tconstruct:total_item_slots\":5,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tprt:bulk_quiver@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "volatile": "{abilities:1,\"tconstruct:total_item_slots\":5,upgrades:3}"
+      },
+      "priority": 120,
+      "tags": [
+        "tconstruct:upgrades/ranged"
+      ]
+    },
+    "burning_ash": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:burning_ash@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:burning_ash@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "calibrate": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:calibrate@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:accuracy\":1.0f,\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:calibrate@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:accuracy\":1.0f,\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/ranged"
+      ]
+    },
+    "combat_echo": {
+      "hooks": [
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:combat_echo@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:combat_echo@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "damage_buffer": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:pool_policy"
+      ],
+      "level1": {
+        "modifiers": "[tprt:damage_buffer@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:damage_buffer@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "deep_darkness": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:deep_darkness@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:deep_darkness@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "down_to_the_bone": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:down_to_the_bone@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:down_to_the_bone@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "dwarf_power": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:dwarf_power@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:dwarf_power@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "elegy_of_world_end": {
+      "hooks": [
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:elegy_of_world_end@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:elegy_of_world_end@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "enchanting": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:enchanting@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:enchanting@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "endless_life": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:endless_life@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:endless_life@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "even_as_the_sun_sets": {
+      "hooks": [
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick",
+        "tconstruct:projectile_hit",
+        "tconstruct:projectile_launch",
+        "tconstruct:projectile_shot",
+        "tconstruct:projectile_thrown",
+        "tconstruct:tooltip",
+        "tprt:left_click"
+      ],
+      "level1": {
+        "modifiers": "[tprt:even_as_the_sun_sets@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:even_as_the_sun_sets@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "fear_nothing": {
+      "hooks": [
+        "tconstruct:attributes",
+        "tconstruct:protection",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:fear_nothing@2, tconstruct:cultivated@4]"
+      },
+      "level2": {
+        "modifiers": "[tprt:fear_nothing@3, tconstruct:cultivated@4]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "final_melting": {
+      "hooks": [
+        "tconstruct:launcher_hit",
+        "tconstruct:melee_hit",
+        "tconstruct:modifier_stats",
+        "tconstruct:modifier_traits",
+        "tconstruct:monster_melee_hit",
+        "tconstruct:process_loot",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:tank_handler@5, tprt:final_melting@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":30000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:tank_handler@5, tprt:final_melting@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":30000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "final_tank": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:modifier_traits",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:tank_handler@1, tprt:final_tank@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":120000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:tank_handler@1, tprt:final_tank@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:tank_capacity\":300000.0f}",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/armor",
+        "tconstruct:upgrades/armor/general"
+      ]
+    },
+    "flame_bathed": {
+      "hooks": [
+        "tconstruct:equipment_change",
+        "tconstruct:modify_damage"
+      ],
+      "level1": {
+        "modifiers": "[tprt:flame_bathed@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:flame_bathed@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "flame_ignition": {
+      "hooks": [
+        "tconstruct:projectile_launch"
+      ],
+      "level1": {
+        "modifiers": "[tprt:flame_ignition@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:flame_ignition@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "fortune_curio": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:fortune_curio@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:fortune_curio@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "furnace_core": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:furnace_core@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:furnace_core@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "gild": {
+      "hooks": [
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:gild@1]",
+        "volatile": "{abilities:1,upgrades:4}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:gild@2]",
+        "volatile": "{abilities:1,upgrades:5}"
+      },
+      "priority": 50,
+      "tags": []
+    },
+    "glow_armor": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:modifier_stats",
+        "tconstruct:modify_damage",
+        "tconstruct:on_attacked",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:glow_armor@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tprt:polish\":50.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:glow_armor@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tprt:polish\":100.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "happiest_girl_in_the_world": {
+      "hooks": [
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:happiest_girl_in_the_world@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:happiest_girl_in_the_world@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "heart_of_life": {
+      "hooks": [
+        "tconstruct:attributes"
+      ],
+      "level1": {
+        "modifiers": "[tprt:heart_of_life@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:heart_of_life@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "infinite_dropping": {
+      "hooks": [
+        "tconstruct:melee_hit",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:infinite_dropping@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:infinite_dropping@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "karate": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:karate@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":27.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:karate@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":54.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "kindled_rebirth": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_damage",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:kindled_rebirth@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:kindled_rebirth@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "lance_charge": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:lance_charge@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:lance_charge@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "lastone": {
+      "hooks": [
+        "tconstruct:melee_damage"
+      ],
+      "level1": {
+        "modifiers": "[tprt:lastone@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:lastone@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "lightweight": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:lightweight@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:lightweight@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "luck_strike": {
+      "hooks": [
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:luck_strike@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:luck_strike@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "millennium": {
+      "hooks": [
+        "tconstruct:attributes",
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit",
+        "tconstruct:modifier_stats",
+        "tconstruct:tooltip",
+        "tconstruct:volatile_data",
+        "tprt:hook_killing",
+        "tprt:hook_living_hurt"
+      ],
+      "level1": {
+        "modifiers": "[tprt:millennium@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:millennium@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 1000,
+      "tags": []
+    },
+    "nature_affinity": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:nature_affinity@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:nature_affinity@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "overlimit": {
+      "hooks": [
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:overlimit@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:overlimit@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "oxidation": {
+      "hooks": [
+        "tconstruct:inventory_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:oxidation@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:oxidation@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "persistence_of_nature": {
+      "hooks": [
+        "tconstruct:on_attacked"
+      ],
+      "level1": {
+        "modifiers": "[tprt:persistence_of_nature@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:persistence_of_nature@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "poisonous_explosion": {
+      "hooks": [
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:poisonous_explosion@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:poisonous_explosion@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "polish": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:polish@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":2.4750001f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:polish@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":3.0f}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/ranged"
+      ]
+    },
+    "precision_stab": {
+      "hooks": [
+        "tconstruct:melee_damage"
+      ],
+      "level1": {
+        "modifiers": "[tprt:precision_stab@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:precision_stab@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "quenching": {
+      "hooks": [
+        "tconstruct:equipment_change",
+        "tconstruct:modify_damage"
+      ],
+      "level1": {
+        "modifiers": "[tprt:quenching@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:quenching@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "quenching_poison": {
+      "hooks": [
+        "tconstruct:melee_hit",
+        "tconstruct:projectile_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:quenching_poison@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:quenching_poison@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "ranged_greed": {
+      "hooks": [
+        "tconstruct:projectile_launch"
+      ],
+      "level1": {
+        "modifiers": "[tprt:ranged_greed@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:ranged_greed@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "ranged_kindled_rebirth": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:monster_melee_damage",
+        "tconstruct:projectile_launch",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:ranged_kindled_rebirth@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:ranged_kindled_rebirth@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "reaper": {
+      "hooks": [
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:reaper@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:reaper@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "ruthless_and_tyrannical": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:ruthless_and_tyrannical@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:ruthless_and_tyrannical@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "self_ignition": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:self_ignition@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:self_ignition@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "seniorious": {
+      "hooks": [
+        "tconstruct:attributes",
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_hit",
+        "tconstruct:tooltip",
+        "tprt:hook_killing"
+      ],
+      "level1": {
+        "modifiers": "[tprt:seniorious@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:seniorious@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 500,
+      "tags": []
+    },
+    "shielding": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:shielding@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:shielding@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "shine_at_night": {
+      "hooks": [
+        "tconstruct:inventory_tick",
+        "tconstruct:melee_damage",
+        "tconstruct:melee_hit",
+        "tconstruct:modifier_stats",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:shine_at_night@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tprt:polish\":25.0f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:shine_at_night@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tprt:polish\":50.0f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "skeleton_affinity": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:skeleton_affinity@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:skeleton_affinity@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "sky_affinity": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:sky_affinity@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:sky_affinity@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "solid_armor": {
+      "hooks": [
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:solid_armor@1]",
+        "volatile": "{abilities:1,defense:1,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:solid_armor@2]",
+        "volatile": "{abilities:1,defense:2,upgrades:3}"
+      },
+      "priority": 50,
+      "tags": []
+    },
+    "strengthen_for_charm_armor": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:strengthen_for_charm_armor@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:strengthen_for_charm_armor@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "strengthen_for_charm_attack_damage": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:strengthen_for_charm_attack_damage@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:strengthen_for_charm_attack_damage@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "strengthen_for_charm_endurance": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:strengthen_for_charm_endurance@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:strengthen_for_charm_endurance@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "strengthen_for_charm_luck": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:strengthen_for_charm_luck@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:strengthen_for_charm_luck@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "strengthen_for_charm_ranged": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:strengthen_for_charm_ranged@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:strengthen_for_charm_ranged@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "sunlit": {
+      "hooks": [
+        "tconstruct:tooltip",
+        "tprt:curio_attribute"
+      ],
+      "level1": {
+        "modifiers": "[tprt:sunlit@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:sunlit@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "swift": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:swift@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:velocity\":1.15f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:swift@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:velocity\":1.3f}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/ranged"
+      ]
+    },
+    "tank_expansion": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:modifier_traits",
+        "tconstruct:requirements",
+        "tconstruct:validate_upgrade"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:tank_handler@1, tprt:tank_expansion@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:tank_handler@1, tprt:tank_expansion@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "volatile": "{abilities:1,\"tconstruct:total_tanks\":1,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:upgrades/armor",
+        "tconstruct:upgrades/armor/general"
+      ]
+    },
+    "tears_of_the_pearl_of_the_sea": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:tears_of_the_pearl_of_the_sea@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:tears_of_the_pearl_of_the_sea@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "tetanus": {
+      "hooks": [
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:tetanus@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:tetanus@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "the_shining_sun": {
+      "hooks": [
+        "tprt:curio_attribute",
+        "tprt:curio_damage_target_post",
+        "tprt:curio_damage_target_pre",
+        "tprt:curio_equipment_change",
+        "tprt:curio_fortune",
+        "tprt:curio_looting",
+        "tprt:curio_projectile_damage",
+        "tprt:curio_projectile_launch",
+        "tprt:curio_take_damage_post",
+        "tprt:curio_take_damage_pre",
+        "tprt:curio_take_heal",
+        "tprt:curio_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:the_shining_sun@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:the_shining_sun@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "thunderous_momentum": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:thunderous_momentum@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:thunderous_momentum@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "vital_reservoir": {
+      "hooks": [
+        "tconstruct:melee_hit",
+        "tconstruct:projectile_hit",
+        "tconstruct:tooltip",
+        "tprt:pool_policy"
+      ],
+      "level1": {
+        "modifiers": "[tprt:vital_reservoir@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:vital_reservoir@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "wall_breaker": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:wall_breaker@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:wall_breaker@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/harvest"
+      ]
+    },
+    "what_do_you_do_at_the_end_of_the_world": {
+      "hooks": [
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tprt:what_do_you_do_at_the_end_of_the_world@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:what_do_you_do_at_the_end_of_the_world@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": []
+    }
+  },
+  "recipes": {
+    "fuel/blazing_blood": "tconstruct:alloy",
+    "materials/cataclysm/evil_beast_alloy/evil_beast_alloy_from_table/evil_beast_alloy_boots": "tconstruct:item_part_builder",
+    "materials/cataclysm/evil_beast_alloy/evil_beast_alloy_from_table/evil_beast_alloy_chestplate": "tconstruct:item_part_builder",
+    "materials/cataclysm/evil_beast_alloy/evil_beast_alloy_from_table/evil_beast_alloy_helmet": "tconstruct:item_part_builder",
+    "materials/cataclysm/evil_beast_alloy/evil_beast_alloy_from_table/evil_beast_alloy_leggings": "tconstruct:item_part_builder",
+    "materials/cataclysm/void_power_alloy/void_power_alloy_from_table/void_power_alloy_boots": "tconstruct:item_part_builder",
+    "materials/cataclysm/void_power_alloy/void_power_alloy_from_table/void_power_alloy_chestplate": "tconstruct:item_part_builder",
+    "materials/cataclysm/void_power_alloy/void_power_alloy_from_table/void_power_alloy_helmet": "tconstruct:item_part_builder",
+    "materials/cataclysm/void_power_alloy/void_power_alloy_from_table/void_power_alloy_leggings": "tconstruct:item_part_builder",
+    "materials/cataclysm/witherite/witherite_from_table/witherite_boots": "tconstruct:item_part_builder",
+    "materials/cataclysm/witherite/witherite_from_table/witherite_chestplate": "tconstruct:item_part_builder",
+    "materials/cataclysm/witherite/witherite_from_table/witherite_helmet": "tconstruct:item_part_builder",
+    "materials/cataclysm/witherite/witherite_from_table/witherite_leggings": "tconstruct:item_part_builder",
+    "materials/iceandfire/composite_dragon_scales/composite_dragon_scales_from_table/composite_dragon_scales_boots": "tconstruct:item_part_builder",
+    "materials/iceandfire/composite_dragon_scales/composite_dragon_scales_from_table/composite_dragon_scales_chestplate": "tconstruct:item_part_builder",
+    "materials/iceandfire/composite_dragon_scales/composite_dragon_scales_from_table/composite_dragon_scales_helmet": "tconstruct:item_part_builder",
+    "materials/iceandfire/composite_dragon_scales/composite_dragon_scales_from_table/composite_dragon_scales_leggings": "tconstruct:item_part_builder",
+    "materials/tprt/advanced_manyullyn/advanced_manyullyn": "tconstruct:melting",
+    "materials/tprt/advanced_manyullyn/advanced_manyullyn_material_casting": "tconstruct:material_fluid",
+    "materials/tprt/advanced_manyullyn/advanced_manyullyn_material_melting": "tconstruct:material_melting",
+    "materials/tprt/advanced_manyullyn/advanced_manyullyn_multi_cast": "tconstruct:casting_table",
+    "materials/tprt/advanced_manyullyn/advanced_manyullyn_single_casting": "tconstruct:casting_table",
+    "materials/tprt/advanced_manyullyn/alloy": "tconstruct:alloy",
+    "materials/tprt/advanced_manyullyn/material": "tconstruct:material",
+    "materials/tprt/blazeforged_steel/alloy": "tconstruct:alloy",
+    "materials/tprt/blazeforged_steel/blazeforged_steel": "tconstruct:melting",
+    "materials/tprt/blazeforged_steel/blazeforged_steel_material_casting": "tconstruct:material_fluid",
+    "materials/tprt/blazeforged_steel/blazeforged_steel_material_melting": "tconstruct:material_melting",
+    "materials/tprt/blazeforged_steel/blazeforged_steel_multi_cast": "tconstruct:casting_table",
+    "materials/tprt/blazeforged_steel/blazeforged_steel_single_casting": "tconstruct:casting_table",
+    "materials/tprt/blazeforged_steel/material": "tconstruct:material",
+    "materials/tprt/chtholly/chtholly": "tconstruct:melting",
+    "materials/tprt/chtholly/chtholly_material_casting": "tconstruct:material_fluid",
+    "materials/tprt/chtholly/chtholly_material_melting": "tconstruct:material_melting",
+    "materials/tprt/chtholly/chtholly_multi_cast": "tconstruct:casting_table",
+    "materials/tprt/chtholly/chtholly_single_casting": "tconstruct:casting_table",
+    "materials/tprt/chtholly/material": "tconstruct:material",
+    "materials/tprt/forged_steel/forged_steel": "tconstruct:melting",
+    "materials/tprt/forged_steel/forged_steel_material_casting": "tconstruct:material_fluid",
+    "materials/tprt/forged_steel/forged_steel_material_melting": "tconstruct:material_melting",
+    "materials/tprt/forged_steel/forged_steel_multi_cast": "tconstruct:casting_table",
+    "materials/tprt/forged_steel/forged_steel_single_cast": "tconstruct:casting_table",
+    "materials/tprt/forged_steel/forging": "minecraft:smithing_transform",
+    "materials/tprt/forged_steel/material": "tconstruct:material",
+    "materials/tprt/radiant_knightmetal/material": "tconstruct:material",
+    "materials/tprt/radiant_knightmetal/radiant_knightmetal": "tconstruct:melting",
+    "materials/tprt/radiant_knightmetal/radiant_knightmetal_ingot_multi_cast": "tconstruct:casting_table",
+    "materials/tprt/radiant_knightmetal/radiant_knightmetal_ingot_single_casting": "tconstruct:casting_table",
+    "materials/tprt/radiant_knightmetal/radiant_knightmetal_material_casting": "tconstruct:material_fluid",
+    "materials/tprt/radiant_knightmetal/radiant_knightmetal_material_melting": "tconstruct:material_melting",
+    "tables/chainmail_boots": "minecraft:crafting_shaped",
+    "tables/chainmail_chestplate": "minecraft:crafting_shaped",
+    "tables/chainmail_helmet": "minecraft:crafting_shaped",
+    "tables/chainmail_leggings": "minecraft:crafting_shaped",
+    "tables/reinforced_deepslate": "minecraft:crafting_shaped",
+    "tools/building/anchor_sword": "tconstruct:tool_building",
+    "tools/building/lance": "tconstruct:tool_building",
+    "tools/modifiers/ability/karate": "tconstruct:modifier",
+    "tools/modifiers/ability/poisonous_explosion": "tconstruct:modifier",
+    "tools/modifiers/ability/thunderous_momentum": "tconstruct:modifier",
+    "tools/modifiers/ability/vital_reservoir": "tconstruct:modifier",
+    "tools/modifiers/ability/wall_breaker": "tconstruct:modifier",
+    "tools/modifiers/defense/armor_fragmentation": "tconstruct:modifier",
+    "tools/modifiers/defense/damage_buffer": "tconstruct:modifier",
+    "tools/modifiers/salvage/ability/advanced_cheer_up": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/advanced_luck": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/advanced_melting": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/automation": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/break_the_path": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/bulwark_of_the_flame": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/burning_flames": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/final_melting": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/gauntlet_of_guard": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/imbued": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/immolate": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/infernal_forge": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/karate": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/meat_shredder": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/monstrous": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/persistence_of_nature": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/poisonous_explosion": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/protection": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/soul_render": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/the_incinerator": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/thunder": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/thunderous_momentum": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/vital_reservoir": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/ability/wall_breaker": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/defense/armor_fragmentation": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/defense/damage_buffer": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/advanced_power": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/advanced_sharpness": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/advanced_swiftstrike": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/ancient_spear": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/breaking_through": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/bulk_quiver": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/calibrate": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/enchantment": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/final_tank": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/polish": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/pyrium": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/quenching_poison": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/solid_armor": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/swift": "tconstruct:modifier_salvage",
+    "tools/modifiers/salvage/upgrades/tank_expansion": "tconstruct:modifier_salvage",
+    "tools/modifiers/slotless/enhanced_arrow_tprt": "tconstruct:modifier",
+    "tools/modifiers/slotless/gild": "tconstruct:modifier",
+    "tools/modifiers/slotless/heart_of_life": "tconstruct:modifier",
+    "tools/modifiers/upgrades/advanced_power": "tconstruct:modifier",
+    "tools/modifiers/upgrades/advanced_sharpness": "tconstruct:modifier",
+    "tools/modifiers/upgrades/advanced_swiftstrike": "tconstruct:modifier",
+    "tools/modifiers/upgrades/bulk_quiver": "tconstruct:modifier",
+    "tools/modifiers/upgrades/calibrate": "tconstruct:modifier",
+    "tools/modifiers/upgrades/final_tank": "tconstruct:modifier",
+    "tools/modifiers/upgrades/polish": "tconstruct:modifier",
+    "tools/modifiers/upgrades/quenching_poison": "tconstruct:modifier",
+    "tools/modifiers/upgrades/solid_armor": "tconstruct:modifier",
+    "tools/modifiers/upgrades/swift": "tconstruct:modifier",
+    "tools/modifiers/upgrades/tank_expansion": "tconstruct:modifier"
+  },
+  "serializers": [],
+  "sounds": [
+    "laser_loop"
+  ]
+}

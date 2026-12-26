@@ -125,7 +125,7 @@ public class TprtAllInOneModifierTest {
      * Dynamically scans Tinkers' Construct and TPRT hook packages from the classpath (without triggering
      * {@code ModifierHooks.<clinit>} / Minecraft bootstrap) so the test does not hardcode a hook table.
      */
-    private static List<ModuleHook<?>> discoverClasspathHookInterfaces() throws IOException {
+    static List<ModuleHook<?>> discoverClasspathHookInterfaces() throws IOException {
         Map<Class<?>, ModuleHook<?>> discovered = new LinkedHashMap<>();
         ClassLoader cl = TprtAllInOneModifierTest.class.getClassLoader();
         for (String pkg : List.of("slimeknights/tconstruct/library/modifiers/hook", "org/mylove/tprt/hooks")) {

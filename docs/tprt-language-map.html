@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TPRT · 多语言调用图</title>
+<style>
+:root{--ink:#142e38;--sub:#486371;--bg:#f4f5f0;--line:#d6dfde;--mint:#137869;--light:#a6f2cc;--navy:#112e37;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.68}
+main{max-width:1216px;padding:26px 40px 40px;margin:auto}
+header,.heading,.fields,.bar,.mode{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:19px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+mark{background:var(--navy);color:var(--light);padding:6px 10px;letter-spacing:2px;font:700 16px var(--mono);margin-right:12px}
+a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.3vw,39px);letter-spacing:-1px;line-height:1.3}
+.heading{margin:24px 0 21px;flex-wrap:wrap;align-items:end}
+.heading p{color:var(--sub);margin-top:6px}
+nav{display:flex;gap:4px;padding:4px;background:#e4eae7;border-radius:10px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{background:transparent;border:0;padding:8px 14px;border-radius:7px;font-size:14px;font-weight:600}
+button[aria-pressed=true]{color:white;background:var(--mint)}
+button:hover{box-shadow:inset 0 0 0 1px #67a294}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd7125;outline-offset:3px}
+.panel,.control{background:#fff;border:1px solid var(--line);border-radius:14px}
+.control{padding:17px 22px;margin-bottom:15px}
+.fields{display:grid;grid-template-columns:1.2fr 1fr 1.2fr 1.6fr;gap:19px}
+label,.label{display:block;color:var(--sub);font-size:13px;font-weight:600}
+select{border:1px solid #c6d3d4;background:white;color:var(--ink);width:100%;padding:9px 8px;border-radius:7px;margin-top:6px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--mint);margin:11px 0 0}
+input[type=number]{font:600 17px var(--mono);border:1px solid #c6d3d4;border-radius:5px;width:76px;padding:3px 4px}
+.bar{gap:8px}
+.pills{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:13px;color:var(--sub);font-size:13px}
+.pills button{font:600 13px var(--mono);background:#eef4f1;padding:5px 12px;color:#1c695e}
+#reset{font:600 13px "Microsoft YaHei",sans-serif;margin-left:auto}
+[hidden]{display:none!important}
+#poolControls{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#poolControls label{min-width:200px}
+#poolControls p{flex:1;min-width:220px;color:var(--sub)}
+.scene{color:#f9fffc;background:var(--navy);border-radius:16px;padding:25px 26px 22px}
+.mode{align-items:flex-start;flex-wrap:wrap}
+.kicker{color:var(--light);text-transform:uppercase;letter-spacing:1px;font:600 13px var(--mono)}
+h2{font-size:25px;line-height:1.5;margin-top:6px}
+#tag{border:1px solid #507267;border-radius:26px;padding:6px 14px;font-size:13px;color:var(--light);font-family:var(--mono)}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:29px;margin:21px 0}
+.step{position:relative;border-top:3px solid var(--c);background:#1c3e48;padding:16px;border-radius:7px;min-height:164px}
+.step:not(:last-child):after{content:"→";font-size:23px;position:absolute;top:calc(50% - 20px);right:-26px;color:#87b8b3}
+.step b{font:600 14px var(--mono);color:var(--c)}
+.step h3{font-size:18px;line-height:1.45;margin:7px 0}
+.step p{font-size:14px;color:#d3e2df;overflow-wrap:anywhere}
+#why{font-size:14px;color:#c4dcd7;border-top:1px solid #3b5860;padding-top:15px}
+#why strong{color:var(--light);margin-right:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.panel{padding:18px 22px}
+.panel h3{font-size:16px}
+.panel p{color:var(--sub);font-size:14px;margin-top:5px}
+footer{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{margin-right:12px}
+@media(max-width:900px){main{padding:20px}.fields{grid-template-columns:1fr 1fr}#steps{grid-template-columns:1fr;gap:24px}.step{min-height:0;padding:11px 16px}.step:not(:last-child):after{content:"↓";top:auto;left:20px;right:auto;bottom:-29px}.step h3{display:inline;margin-left:12px;font-size:16px}.step p{margin-top:5px}}
+@media(max-width:580px){main{padding:13px}nav{width:100%}nav button{flex:1;padding:8px 5px}.scene{padding:18px 15px}.grid,.fields{grid-template-columns:1fr}.control{padding:13px 15px}header{font-size:12px}.heading{margin:20px 0 14px}.heading p{font-size:14px}h2{font-size:21px}.step h3{display:block;margin:4px 0}.pills{gap:3px}.pills button{padding:5px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><mark>TPRT</mark>工程设计　/　多语言协作</div><a href="tprt-language-design.md">设计文档 ↗</a></header>
+<div class="heading"><div><h1>一次调用，交给谁处理？</h1><p>切换场景与运行条件，查看数据如何跨语言传递。</p></div>
+<nav aria-label="场景"><button data-tab="ops" aria-pressed="true">批量计算</button><button data-tab="pool" aria-pressed="false">双池结算</button><button data-tab="dev" aria-pressed="false">开发验收</button></nav></div>
+<section class="control" id="opsControls">
+<div class="fields">
+<label>计算任务<select id="operation"><option value="aim">万魂穿心 · 双锥索敌</option><option value="filter">圆锥范围筛选</option><option value="best">视角与距离评分</option><option value="scale">批量数值缩放</option></select></label>
+<label>调度模式<select id="mode"><option value="auto">自动</option><option value="java">强制 Java</option><option value="native">优先原生</option></select></label>
+<label>运行环境<select id="platform"><option value="simd">Rust + C · AVX2 / FMA</option><option value="avx">Rust + C · 仅 AVX2</option><option value="c">Rust + C · 标量</option><option value="rust">仅 Rust 内核</option><option value="legacy">C 标量 · 无直接缓冲区能力</option><option value="noops">算子 ABI 不匹配</option><option value="none">原生库不可用</option></select></label>
+<div><div class="bar"><label for="n">本批数量</label><input type="number" min="0" max="512" id="n" value="24"></div><input type="range" aria-label="调整批量" min="0" max="512" value="24" id="range"></div>
+</div>
+<div class="pills"><span>临界点</span><span id="quick"></span><button id="reset">恢复默认</button></div>
+</section>
+<section id="poolControls" class="control" hidden>
+<label>本次启动的池后端<select id="backend"><option value="rust">Rust 原生库可用</option><option value="java">启动时使用 Java</option></select></label>
+<p>独立场景。先存入 12.5 点伤害，再存入 3.25 点治疗。两笔交易的顺序与 P0 用例一致。</p>
+</section>
+<section class="scene" aria-live="polite">
+<div class="mode"><div><div id="op" class="kicker"></div><h2 id="title"></h2></div><span id="tag"></span></div>
+<div id="steps"></div><div id="why"></div>
+</section>
+<div class="grid"><div class="panel"><h3 id="leftTitle"></h3><p id="left"></p></div><div class="panel"><h3 id="rightTitle"></h3><p id="right"></p></div></div>
+<footer><span>按实验分支 236946f 的默认规则演示 · 不连接游戏或测量性能</span>
+<span><a href="tprt-p0.md">回归测试说明</a><a href="tprt-p0-coverage.md">214 项覆盖表</a></span></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const operators = {
+ aim:{id:"aim_cone_best",limit:12,task:"候选中点坐标、玩家视线和箭矢飞行方向",output:"返回最佳目标在原列表中的索引。没有目标时返回 −1。"},
+ filter:{id:"cone_filter",limit:16,task:"候选坐标、圆锥轴向、角度阈值和距离范围",output:"按输入顺序返回命中索引。只消费结果中有效的前缀。"},
+ best:{id:"cone_best_prioritized",limit:16,task:"候选坐标、眼部高度、视角与距离权重",output:"取评分最小的索引。评分相同时保留最早的候选。"},
+ scale:{id:"batch_softcap_scale",limit:32,task:"数值数组、倍率和上下限",output:"返回同序的浮点数值。当前分支已注册此算子，暂未找到正式玩法调用。"}
+};
+let tab="ops";
+const color={Java:"#ffbb77",Rust:"#f9a58f",C:"#94c5ff",Python:"#fbd879","Gradle + Cargo":"#b2abff","JS + Python":"#a0efd6","Java / Forge":"#ffbb77","Java + JSON":"#a0efd6"};
+function path(key,n,mode,platform) {
+ const op=operators[key], direct=key!=="scale";
+ if(n===0)return ["empty","空批次直接返回，不分配计算任务。"];
+ if(mode==="java")return ["java","手动选择 Java，跳过原生调用。"];
+ if(platform==="none")return ["java","原生库未加载。即使优先原生，也会走 Java 参考实现。"];
+ if(platform==="noops")return ["java","算子 ABI 不兼容，不能调用这组原生方法。"];
+ if(mode==="auto"&&n<op.limit)return ["java","当前批量 "+n+" 小于默认阈值 "+op.limit+"，留在 JVM 内计算。"];
+ if(platform==="legacy"&&direct)return ["java","这个入口使用空间工作区，缺少直接缓冲区能力时沿用 Java 路径。"];
+ const prefix=mode==="native"?"手动优先原生，跳过批量阈值。":"当前批量达到默认阈值 "+op.limit+"。";
+ if(platform==="rust")return ["rust",prefix+"未链接 C 内核，由 Rust 标量实现计算。"];
+ if(key==="best")return ["c",prefix+"这个评分函数目前只有标量 C 实现。"];
+ const simd=key==="scale"?["simd","avx"].includes(platform)&&n>=8:platform==="simd"&&n>=4;
+ if(simd)return ["simd",prefix+(direct?"满足 AVX2、FMA 与四项起步条件。":"满足 AVX2 与八项起步条件。")];
+ return ["c",prefix+"未满足该算子的向量指令或最小批量条件，使用 C 标量实现。"];
+}
+function show(op,title,tag,steps,why,left,right){
+ $("op").textContent=op;$("title").textContent=title;$("tag").textContent=tag;
+ $("steps").replaceChildren(...steps.map(([lang,heading,info],i)=>{
+  let box=document.createElement("div");box.className="step";box.style.setProperty("--c",color[lang]||"#a8ebc8");
+  for(let [el,txt] of [["b","0"+(i+1)+" / "+lang],["h3",heading],["p",info]]){let t=document.createElement(el);t.textContent=txt;box.append(t)}
+  return box;
+ }));
+ const strong=document.createElement("strong");strong.textContent="判断依据";$("why").replaceChildren(strong,why);
+ for(let [id,info] of [["left",left],["right",right]]){$(id+"Title").textContent=info[0];$(id).textContent=info[1]}
+}
+function draw(){
+ document.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-pressed",String(tab===el.dataset.tab)));
+ $("opsControls").hidden=tab!=="ops";$("poolControls").hidden=tab!=="pool";
+ if(tab==="dev"){
+  show("BUILD / VERIFICATION","新词条如何进入回归测试","仅开发期",
+  [["Java + JSON","描述词条","记录 ID、装备条件、数值边界和特殊触发。新增用例同时保留不触发的对照。"],
+  ["Python","整理基准","检查 214 行词条清单、条件组合、资源与历史差异。期望值来自固定版本。"],
+  ["Gradle + Cargo","构建与执行","构建 Rust 动态库，按平台链接 C。运行 JUnit 和独立 Forge 测试服。"],
+  ["JS + Python","复核差异","Python 输出差异报告。建议现有开发看板展示首次分歧的输入、后端和触发结果。"]],
+  "这是建议的协作顺序。开发工具和数据校验不进入玩家的战斗线程，作者可以只写 Java 与 JSON。",
+  ["已完成的 P0","三套参考环境各有 16 个 GameTest。209 个词条 ID 在扩展服实测，另有两项独立模块计算和三个保留名称。"],
+  ["下一步建议","以圆锥筛选为样例，用一份固定向量对照 Java、Rust 与 C 的返回顺序，再把各实现的偏差接入看板。"]);return;
+ }
+ if(tab==="pool"){
+  const rust=$("backend").value==="rust", lang=rust?"Rust":"Java";
+  show("POOL / STATEFUL","一次抵消，只有一个账本",rust?"Rust · LedgerState":"Java · JavaFallbackPoolBackend",
+  [["Java / Forge","收集事件","从装备和 Hook 聚合策略。确定入池量以及玩家身份。"],
+  [lang,"记入伤害","伤害池加 12.5，恢复池为 0。当前后端是本次运行的唯一写入者。"],
+  [lang,"抵消治疗","恢复池加入 3.25，与已存伤害逐点抵消。剩余伤害 9.25，恢复池归零。"],
+  ["Java","读回与保存","在正确的事件阶段应用结算结果。保存玩家数据并同步 HUD。"]],
+  "这笔治疗已经抵消了 3.25 点伤害。如果再执行一次，余额会变成 6。纯计算的回退规则不能直接用于有状态写入。",
+  ["何时选后端","PoolEngine 首次访问时选择实现。原生库无法使用时，启动即选 Java。这里的开关演示两次不同的启动。"],
+  ["运行中的边界","不让两个后端同时写入。若不确定上一笔是否提交，应先停下该笔重复执行并核对记录。已有玩家快照不包含整个运行时账本。"]);return;
+ }
+ const key=$("operation").value,op=operators[key],n=Number($("range").value),mode=$("mode").value,platform=$("platform").value;
+ const [result,reason]=path(key,n,mode,platform),nat=!["empty","java"].includes(result),direct=key!=="scale";
+ const route={empty:"空批次",java:"Java 本地实现",rust:"Rust 标量",c:"C 标量",simd:key==="scale"?"C · AVX2":"C · AVX2 + FMA"}[result];
+ const levels=[0,op.limit-1,op.limit,op.limit+1,64,512];
+ $("quick").replaceChildren(...levels.map(num=>{let b=document.createElement("button");b.textContent=num;b.onclick=()=>setN(num);return b}));
+ const input=n?op.task+"，本批共 "+n+" 项。":"没有候选，不读取工作区。";
+ const local= n?"不经过 JNI，避免本次跨语言调用。":"不进入任何内核。";
+ show("tprt:"+op.id,n+" 项 · "+route,nat?(direct?"JNI / 直接缓冲区":"JNI / 数组"):"JVM 内完成",
+ [["Java",key==="scale"?"准备输入":"固定候选顺序",input],
+ [nat?"Rust":"Java",nat?"校验输入":"调度判断",nat?(direct?"借用当前线程的直接缓冲区，校验数量、跨度和容量。":"从 Java 数组读取浮点值，准备输出区。"):local],
+ [nat?(result==="rust"?"Rust":"C"):"Java",n?route:"提前返回",n?(result==="simd"?"成组计算，剩余项交给尾部逻辑。":"沿原输入次序完成数值判断。"):"返回空集合、无目标或直接结束。"],
+ ["Java",key==="scale"?"取回数值":"使用本次结果",op.output]],reason,
+ ["如何验证","切换 "+(op.limit-1)+" 与 "+op.limit+" 项可观察默认阈值。用同一批输入分别跑 Java 和原生路径，再核对输出及顺序。"],
+ ["边界与代价",direct?"直接缓冲区省去部分过界复制。收集实体、整理坐标和把索引映射回目标仍有开销。":"本算子走数组入口。仅切换原生模式并不会自动变成直接缓冲区调用。"]);
+}
+function setN(value){let n=Math.max(0,Math.min(512,Math.round(Number(value)||0)));$("range").value=n;$("n").value=n;draw()}
+$("range").oninput=e=>setN(e.target.value);
+$("n").onchange=e=>setN(e.target.value);
+document.querySelectorAll("select").forEach(el=>el.onchange=draw);
+document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{tab=el.dataset.tab;draw()});
+$("reset").onclick=()=>{for(let id of ["operation","mode","platform"])$(id).selectedIndex=0;setN(24)};
+draw();
+</script>
+</body>
+</html>

@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
@@ -41,7 +40,6 @@ import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -117,19 +115,7 @@ public class before_i_vanish extends TprtAllInOneModifier {
         ModDataNBT data = tool.getPersistentData();
 
         // 兼容旧存档一次性迁移 (彻底消除原先长达 60 秒每 tick 改 NBT 导致无法挖掘方块的问题)
-        migrateLegacyTimersIfNeeded(data, now);
-
-        long vanishUntil = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_VANISH_UNTIL);
-        boolean inGrace = ChthollyDataKeys.isTimerActive(now, vanishUntil, VANISHING_DURATION_TICKS);
-        if (vanishUntil > 0L && !inGrace) {
-            data.remove(ChthollyDataKeys.BV_VANISH_UNTIL);
-            data.remove(ChthollyDataKeys.BV_VANISHING_HITS);
-        }
-
-        long cdUntil = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_CD_UNTIL);
-        if (cdUntil > 0L && !ChthollyDataKeys.isTimerActive(now, cdUntil, VANISHING_COOLDOWN_TICKS + VANISHING_DURATION_TICKS)) {
-            data.remove(ChthollyDataKeys.BV_CD_UNTIL);
-        }
+        boolean inGrace = VanishTimers.update(data, now);
 
         if (tool.isBroken() && !inGrace) {
             return;
@@ -166,12 +152,7 @@ public class before_i_vanish extends TprtAllInOneModifier {
                 entity -> isValidSlashTarget(player, entity));
         if (candidates.isEmpty()) return;
 
-        // 优先锁定正在以玩家为目标的怪物, 其次按距离最近排序
-        candidates.sort(Comparator
-                .<LivingEntity, Boolean>comparing(e -> !(e instanceof Mob mob && mob.getTarget() == player))
-                .thenComparingDouble(player::distanceToSqr));
-
-        LivingEntity target = candidates.get(0);
+        LivingEntity target = TargetSelection.forSlash(player, candidates);
         ChthollyCombatHelper.performOffSlotAttacks(player, swordStack, tool, target, 1, AUTO_SLASH_KNOCKBACK,
                 idx -> spawnAutoSlashParticles(serverLevel, player, target));
     }
@@ -186,7 +167,7 @@ public class before_i_vanish extends TprtAllInOneModifier {
         long now = holder != null ? holder.level().getGameTime() : 0L;
         ModDataNBT data = tool.getPersistentData();
         if (now > 0L) {
-            migrateLegacyTimersIfNeeded(data, now);
+            VanishTimers.migrateLegacy(data, now);
         }
 
         // 若已处于【消逝前夕】15 秒内, 完全免除一切耐久损耗, 绝不碎裂
@@ -198,10 +179,7 @@ public class before_i_vanish extends TprtAllInOneModifier {
         // 当本次耐久损耗足以使武器损坏归零 ("即将消失") 时:
         if (currentDurability - amount <= 0 && now > 0L) {
             if (!isCooldownActive(data, now)) {
-                ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_VANISH_UNTIL, now + VANISHING_DURATION_TICKS);
-                ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_CD_UNTIL,
-                        now + VANISHING_DURATION_TICKS + VANISHING_COOLDOWN_TICKS);
-                data.putInt(ChthollyDataKeys.BV_VANISHING_HITS, 0);
+                VanishTimers.startGrace(data, now);
 
                 if (holder instanceof Player player && !player.level().isClientSide) {
                     player.displayClientMessage(
@@ -272,16 +250,13 @@ public class before_i_vanish extends TprtAllInOneModifier {
                         int toolHits = toolData.getInt(ChthollyDataKeys.BV_VANISHING_HITS) + 1;
                         if (shouldReforge || toolHits >= REFORGE_REQUIRED_HITS) {
                             reforgeSword(player, matchedTool, toolData, now);
-                            persistentData.remove(ChthollyDataKeys.BV_VANISH_UNTIL);
-                            persistentData.remove(ChthollyDataKeys.BV_VANISHING_HITS);
+                            VanishTimers.clearGrace(persistentData);
                         } else {
                             toolData.putInt(ChthollyDataKeys.BV_VANISHING_HITS, toolHits);
                         }
                     }
                 } else if (shouldReforge) {
-                    persistentData.remove(ChthollyDataKeys.BV_VANISH_UNTIL);
-                    persistentData.remove(ChthollyDataKeys.BV_VANISHING_HITS);
-                    ChthollyDataKeys.putLong(persistentData, ChthollyDataKeys.BV_CD_UNTIL, now + VANISHING_COOLDOWN_TICKS);
+                    VanishTimers.finishGrace(persistentData, now);
                 }
             }
         }
@@ -338,9 +313,7 @@ public class before_i_vanish extends TprtAllInOneModifier {
      * 铭心重铸: 恢复 35% 最大耐久度并开启 45 秒冷却
      */
     private static void reforgeSword(Player player, IToolStackView tool, ModDataNBT data, long now) {
-        data.remove(ChthollyDataKeys.BV_VANISH_UNTIL);
-        data.remove(ChthollyDataKeys.BV_VANISHING_HITS);
-        ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_CD_UNTIL, now + VANISHING_COOLDOWN_TICKS);
+        VanishTimers.finishGrace(data, now);
 
         int maxDurability = tool.getStats().getInt(ToolStats.DURABILITY);
         int restore = Math.max(10, Math.round(maxDurability * REFORGE_DURABILITY_RATIO));
@@ -402,34 +375,27 @@ public class before_i_vanish extends TprtAllInOneModifier {
     // ============================================================
 
     public static boolean isGraceActive(IModDataView data, long now) {
-        long until = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_VANISH_UNTIL);
-        return ChthollyDataKeys.isTimerActive(now, until, VANISHING_DURATION_TICKS);
+        return VanishTimers.isGraceActive(data, now);
     }
 
     public static boolean isCooldownActive(IModDataView data, long now) {
-        long until = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_CD_UNTIL);
-        return ChthollyDataKeys.isTimerActive(now, until, VANISHING_COOLDOWN_TICKS + VANISHING_DURATION_TICKS);
+        return VanishTimers.isCooldownActive(data, now);
     }
 
     public static int getGraceRemainingTicks(IModDataView data, long now) {
-        long until = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_VANISH_UNTIL);
-        return ChthollyDataKeys.getRemainingTicks(now, until, VANISHING_DURATION_TICKS);
+        return VanishTimers.getGraceRemainingTicks(data, now);
     }
 
     public static int getGraceRemainingSeconds(IModDataView data, long now) {
-        int ticks = getGraceRemainingTicks(data, now);
-        return ticks > 0 ? (ticks + 19) / 20 : 0;
+        return VanishTimers.getGraceRemainingSeconds(data, now);
     }
 
     public static int getCooldownRemainingTicks(IModDataView data, long now) {
-        if (isGraceActive(data, now)) return 0;
-        long until = ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_CD_UNTIL);
-        return ChthollyDataKeys.getRemainingTicks(now, until, VANISHING_COOLDOWN_TICKS + VANISHING_DURATION_TICKS);
+        return VanishTimers.getCooldownRemainingTicks(data, now);
     }
 
     public static int getCooldownRemainingSeconds(IModDataView data, long now) {
-        int ticks = getCooldownRemainingTicks(data, now);
-        return ticks > 0 ? (ticks + 19) / 20 : 0;
+        return VanishTimers.getCooldownRemainingSeconds(data, now);
     }
 
     /** 判断指定 ItemStack 是否正作为玩家的第一把脱手悬浮守护圣剑生效 */
@@ -544,22 +510,6 @@ public class before_i_vanish extends TprtAllInOneModifier {
                 == ChthollyDataKeys.getLong(targetTool.getPersistentData(), ChthollyDataKeys.BV_VANISH_UNTIL)
                 && ChthollyDataKeys.getLong(tool.getPersistentData(), ChthollyDataKeys.BV_CD_UNTIL)
                 == ChthollyDataKeys.getLong(targetTool.getPersistentData(), ChthollyDataKeys.BV_CD_UNTIL);
-    }
-
-    private static void migrateLegacyTimersIfNeeded(ModDataNBT data, long now) {
-        int legacyGrace = data.getInt(ChthollyDataKeys.LEGACY_BV_VANISHING_TICKS);
-        if (legacyGrace > 0) {
-            data.remove(ChthollyDataKeys.LEGACY_BV_VANISHING_TICKS);
-            ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_VANISH_UNTIL, now + legacyGrace);
-        }
-        int legacyCd = data.getInt(ChthollyDataKeys.LEGACY_BV_VANISHING_CD);
-        if (legacyCd > 0) {
-            data.remove(ChthollyDataKeys.LEGACY_BV_VANISHING_CD);
-            ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_CD_UNTIL, now + legacyCd);
-        }
-        if (data.getBoolean(ChthollyDataKeys.LEGACY_BV_GUARDIAN_ACTIVE)) {
-            data.remove(ChthollyDataKeys.LEGACY_BV_GUARDIAN_ACTIVE);
-        }
     }
 
     private static boolean isValidSlashTarget(Player player, LivingEntity candidate) {

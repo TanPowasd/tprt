@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "Modifiers/re/TargetSelection.java": {
+      "before": null,
+      "after": "989f0c16f55fd68cec8539187529de1b651f45d5087284d2220f8608e7f39b83"
+    },
+    "Modifiers/re/before_i_vanish.java": {
+      "before": "2514d3a4f613dfea3e37a84553d64002b80ba6d6d805bc171436482994b25ea2",
+      "after": "2673fc7241eaf7d04270e8315d9ba939541023f4db1cd0a476eada8d244fd406"
+    },
+    "Modifiers/re/even_as_the_sun_sets.java": {
+      "before": "522fd015abfb6334cfec4f28f8cc55845435cc52b1a0d7b8c220320d0dda277d",
+      "after": "e33378bfdba8588bed2bbe5d3ba91a42d32fb2dca25ecec7867804a827d2d6d4"
+    }
+  }
+}

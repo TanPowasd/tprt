@@ -1,5 +1,6 @@
 package org.mylove.tprt.compat.Cloudertinker;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import org.mylove.tprt.Tprt;
 import org.mylove.tprt.compat.Cloudertinker.Modifiers.Curios.Body_like_glass;
 import org.mylove.tprt.compat.Cloudertinker.Modifiers.Curios.Unreal_Image;
@@ -14,5 +15,9 @@ public class CTCompat {
     static {
         Body_like_glass = CT_MODIFIERS.register("body_like_glass", Body_like_glass::new);
         Unreal_Image = CT_MODIFIERS.register("unreal_image", Unreal_Image::new);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        CT_MODIFIERS.register(modEventBus);
     }
 }

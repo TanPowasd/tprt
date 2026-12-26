@@ -1,0 +1,295 @@
+{
+  "modifiers": {
+    "be_thoroughly_tempered": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tprt:be_thoroughly_tempered@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:armor\":3.0f,\"tconstruct:armor_toughness\":2.0f,\"tconstruct:attack_damage\":11.25f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":380.25f,\"tconstruct:harvest_tier\":\"minecraft:netherite\",\"tconstruct:knockback_resistance\":0.05f,\"tconstruct:mining_speed\":3.8999999f,\"tconstruct:velocity\":1.25f}",
+        "volatile": "{abilities:1,\"tconstruct:indestructible\":1b,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tprt:be_thoroughly_tempered@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:armor\":3.0f,\"tconstruct:armor_toughness\":2.0f,\"tconstruct:attack_damage\":11.25f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":380.25f,\"tconstruct:harvest_tier\":\"minecraft:netherite\",\"tconstruct:knockback_resistance\":0.05f,\"tconstruct:mining_speed\":3.8999999f,\"tconstruct:velocity\":1.25f}",
+        "volatile": "{abilities:1,\"tconstruct:indestructible\":1b,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "brave_waves": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:projectile_hit",
+        "tconstruct:projectile_launch",
+        "tconstruct:projectile_shot",
+        "tconstruct:tooltip"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:brave_waves@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:sea_luck\":3.0f,\"tconstruct:water_inertia\":0.99f}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:brave_waves@2]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:sea_luck\":6.0f,\"tconstruct:water_inertia\":0.99f}"
+      },
+      "priority": 75,
+      "tags": []
+    },
+    "bulwark_of_the_flame": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:bulwark_of_the_flame@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:bulwark_of_the_flame@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "gauntlet_of_guard": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:gauntlet_of_guard@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:gauntlet_of_guard@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "infernal_forge": {
+      "hooks": [
+        "tconstruct:block_interact",
+        "tconstruct:general_interact",
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:infernal_forge@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:infernal_forge@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "meat_shredder": {
+      "hooks": [
+        "tconstruct:general_interact",
+        "tconstruct:inventory_tick"
+      ],
+      "level1": {
+        "modifiers": "[tprt:meat_shredder@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:meat_shredder@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "metallization": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:projectile_shot",
+        "tconstruct:projectile_thrown",
+        "tconstruct:schedule_projectile_task"
+      ],
+      "level1": {
+        "modifiers": "[tprt:metallization@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:accuracy\":0.5f,\"tconstruct:attack_damage\":13.5f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":438.75f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":3.5f,\"tconstruct:velocity\":1.3f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:metallization@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:accuracy\":0.5f,\"tconstruct:attack_damage\":13.5f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":438.75f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":3.5f,\"tconstruct:velocity\":1.3f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "mixeddragon_ranged": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:mixeddragon_ranged@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":5.0f,\"tconstruct:velocity\":2.5f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:mixeddragon_ranged@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":7.0f,\"tconstruct:velocity\":3.5f}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "philosophers_stone": {
+      "hooks": [
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:philosophers_stone@1]",
+        "volatile": "{abilities:2,defense:1,upgrades:4}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:philosophers_stone@2]",
+        "volatile": "{abilities:3,defense:2,upgrades:5}"
+      },
+      "priority": 50,
+      "tags": []
+    },
+    "poisonous_explosion": {
+      "hooks": [
+        "tconstruct:melee_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:poisonous_explosion@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:poisonous_explosion@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "soul_render": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:soul_render@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:soul_render@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "the_gaze_of_the_cyclops": {
+      "hooks": [
+        "tconstruct:melee_hit",
+        "tconstruct:projectile_hit"
+      ],
+      "level1": {
+        "modifiers": "[tprt:the_gaze_of_the_cyclops@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:the_gaze_of_the_cyclops@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "the_incinerator": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:the_incinerator@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:the_incinerator@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "the_power_of_nine_dragons": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:the_power_of_nine_dragons@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.809999f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}",
+        "volatile": "{abilities:1,defense:1,upgrades:4}"
+      },
+      "level2": {
+        "modifiers": "[tconstruct:cultivated@4, tprt:fear_nothing@1, tprt:the_power_of_nine_dragons@2]",
+        "stats": "{\"tconstruct:attack_damage\":9.809999f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f}",
+        "volatile": "{abilities:1,defense:2,upgrades:5}"
+      },
+      "priority": 50,
+      "tags": []
+    },
+    "the_prestige_of_dragon": {
+      "hooks": [
+        "tconstruct:modifier_stats",
+        "tconstruct:volatile_data"
+      ],
+      "level1": {
+        "modifiers": "[tprt:the_prestige_of_dragon@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":11.812499f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":336.375f,\"tconstruct:mining_speed\":3.3000002f}",
+        "volatile": "{abilities:1,\"tconstruct:indestructible\":1b,upgrades:3}"
+      },
+      "level2": {
+        "modifiers": "[tprt:the_prestige_of_dragon@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":13.200001f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":351.0f,\"tconstruct:mining_speed\":3.4499998f}",
+        "volatile": "{abilities:1,\"tconstruct:indestructible\":1b,upgrades:3}"
+      },
+      "priority": 100,
+      "tags": []
+    },
+    "thunder": {
+      "hooks": [
+        "tconstruct:general_interact"
+      ],
+      "level1": {
+        "modifiers": "[tprt:thunder@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:thunder@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "thunderous_momentum": {
+      "hooks": [],
+      "level1": {
+        "modifiers": "[tprt:thunderous_momentum@1, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "level2": {
+        "modifiers": "[tprt:thunderous_momentum@2, tconstruct:cultivated@4, tprt:fear_nothing@1]"
+      },
+      "priority": 100,
+      "tags": [
+        "tconstruct:abilities/melee"
+      ]
+    },
+    "wrath_of_the_dragon": {
+      "hooks": [
+        "tconstruct:modifier_stats"
+      ],
+      "level1": {
+        "modifiers": "[tprt:wrath_of_the_dragon@1, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":2.6f}"
+      },
+      "level2": {
+        "modifiers": "[tprt:wrath_of_the_dragon@2, tconstruct:cultivated@4, tprt:fear_nothing@1]",
+        "stats": "{\"tconstruct:attack_damage\":9.0f,\"tconstruct:attack_speed\":0.8f,\"tconstruct:durability\":292.5f,\"tconstruct:mining_speed\":3.0f,\"tconstruct:projectile_damage\":3.2f}"
+      },
+      "priority": 100,
+      "tags": []
+    }
+  },
+  "recipes": {
+    "materials/iceandfire/sea_serpent_scales/material": "tconstruct:material"
+  }
+}

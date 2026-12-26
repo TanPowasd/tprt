@@ -1,5 +1,6 @@
 package org.mylove.tprt.compat.Cataclysm;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -157,5 +158,15 @@ public class CataclysmCompat {
 
 
         Soul_casting_blade=Cataclysm_MODEFFECTS.register("soul_casting_blade", Soul_casting_blade::new);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        Cataclysm_MODIFIERS.register(modEventBus);
+        CATACLYSM_RECIPE_SERIALIZERS.register(modEventBus);
+        CATACLYSM_ENTITIES.register(modEventBus);
+        CursedSpiritArrowModifier.registerEvents();
+        Cataclysm_MODEFFECTS.register(modEventBus);
+        CATACLYSM_ITEMS.register(modEventBus);
+        CATACLYSM_FLUIDS.register(modEventBus);
     }
 }

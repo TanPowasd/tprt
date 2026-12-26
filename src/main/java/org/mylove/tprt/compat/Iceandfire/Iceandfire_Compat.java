@@ -1,5 +1,6 @@
 package org.mylove.tprt.compat.Iceandfire;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
@@ -41,5 +42,11 @@ public class Iceandfire_Compat {
         the_dragon_power = Iceandfire_MODIFIERS.register("the_dragon_power", the_dragon_power::new);
         The_dragon_lord = Iceandfire_MODIFIERS.register("the_dragon_lord", The_dragon_lord::new);
         Tide_Guardian = Iceandfire_MODIFIERS.register("tide_guardian", Tide_Guardian::new);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        Iceandfire_MODIFIERS.register(modEventBus);
+        ICEANDFIRE_ITEMS.register(modEventBus);
+        ICEANDFIRE_FLUIDS.register(modEventBus);
     }
 }
