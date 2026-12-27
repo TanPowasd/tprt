@@ -1,0 +1,21 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "Modifiers/re/ChthollyCarrier.java": {
+      "before": null,
+      "after": "86230887db892c5247a3b6be80e431d6542dfb1c6bfcdee925e26ba184e87007"
+    },
+    "Modifiers/re/elegy_of_world_end.java": {
+      "before": "35919dc02de9084b94cdc707ef6656656a3fa3afada50845065c67f912999023",
+      "after": "8e6d0650021add3ebd1b38644a2ca751e8104022fc1625fe9c220ea3cbb14281"
+    },
+    "Modifiers/re/even_as_the_sun_sets.java": {
+      "before": "ec2f574afff17e110e03732d0433ab36e75d3d6ceff1b43629e0e2f7e3dd11a9",
+      "after": "cc09fc4091da6651ead57d6b4c9b6636b4ae793064b6d63d62e87de399ff16da"
+    },
+    "Modifiers/re/happiest_girl_in_the_world.java": {
+      "before": "16c1fc80b2f83a52bfa3259cd49154a3c637bb82578d1b23921eb1eddf4f5c21",
+      "after": "38fd8652e8d97b901e616f47d61e7bb8a1b401f8555289fa4dc6d8abee4f335d"
+    }
+  }
+}

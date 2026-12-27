@@ -795,11 +795,7 @@ public class even_as_the_sun_sets extends TprtAllInOneModifier implements Projec
     }
 
     private static boolean hasSunSetsModifier(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-            return false;
-        }
-        ToolStack tool = ToolStack.from(stack);
-        return !tool.isBroken() && tool.getModifierLevel(ModifierIds.even_as_the_sun_sets) > 0;
+        return ChthollyCarrier.SUNSET.isPresentOn(stack);
     }
 
     private static boolean hasNearbyHostile(Player player, double radius) {

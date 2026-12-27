@@ -173,7 +173,7 @@ def changes(before, after, path=''):
         yield f'{path} {str(before)[:180]} -> {str(after)[:180]}'
 
 
-REVIEWS = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json')
+REVIEWS = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json', 'p4-carriers.json')
 
 
 def trait_declarations(raw):

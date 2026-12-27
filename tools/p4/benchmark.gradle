@@ -1,0 +1,67 @@
+// Opt-in GameTest benchmarks, never part of the shipped mod or ordinary P0 runs.
+allprojects { p ->
+    p.afterEvaluate {
+        def dir = p.file('build/p4')
+        def report = new File(dir, 'profile.json')
+        def ticks = new File(dir, 'ticks.json')
+        def baseline = p.findProperty('p4Reference') == 'true'
+        // Compile the three original classes instead of the working copies in the reference JVM.
+        // The normal build and its JAR never see the benchmark's replacement sources or outputs.
+        if (baseline) {
+            def revision = 'c562fbf6d967a12a90b9c79b2a4de98fd2a0745c'
+            def paths = ['happiest_girl_in_the_world', 'elegy_of_world_end', 'even_as_the_sun_sets']
+                    .collect { "org/mylove/tprt/Modifiers/re/${it}.java".toString() }
+            def root = new File(dir, 'reference')
+            def original = p.tasks.register('p4Original') {
+                inputs.property('revision', revision)
+                outputs.files(paths.collect { new File(root, it) })
+                doLast {
+                    paths.each { path ->
+                        def output = new File(root, path)
+                        output.parentFile.mkdirs()
+                        output.withOutputStream { dest ->
+                            p.exec {
+                                commandLine 'git', 'show', "${revision}:src/main/java/${path}"
+                                standardOutput = dest
+                            }
+                        }
+                    }
+                }
+            }
+            def replaced = paths.collect { p.file("src/main/java/${it}") }
+            replaced.add(p.file('src/main/java/org/mylove/tprt/Modifiers/re/ChthollyCarrier.java'))
+            p.sourceSets.main.java.exclude { replaced.contains(it.file) }
+            p.sourceSets.main.java.srcDir(root)
+            // Forge builds MOD_CLASSES from the source set, independently of the compiler task.
+            p.sourceSets.main.java.destinationDirectory.set(new File(dir, 'reference-classes'))
+            p.tasks.named('compileJava').configure { dependsOn original }
+        }
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p4/java'))
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            minHeapSize = '2G'
+            maxHeapSize = '2G'
+            systemProperty 'tprt.p4.reference', baseline
+            systemProperty 'tprt.p4.sustained', p.findProperty('p4Sustained') ?: 'false'
+            if (p.findProperty('p4Jfr') == 'true') {
+                // Separate attribution runs. Keep recording overhead out of the timing series.
+                def config = p.file('tools/p4/hud.jfc')
+                def recording = new File(dir, baseline ? 'reference.jfr' : 'candidate.jfr')
+                jvmArgs "-XX:StartFlightRecording=settings=${config},filename=${recording},dumponexit=true"
+            }
+            doFirst {
+                dir.mkdirs()
+                java.nio.file.Files.deleteIfExists(report.toPath())
+                java.nio.file.Files.deleteIfExists(ticks.toPath())
+            }
+        }
+        p.tasks.register('p4Bench') {
+            group = 'verification'
+            description = 'Measure accessory event dispatch, HUD snapshots and pool updates in a disposable Forge world.'
+            dependsOn 'p0Diagnostics'
+            doLast {
+                if (!report.length() || !ticks.length()) throw new GradleException('Missing P4 measurements')
+                logger.lifecycle("P4 profile: " + report)
+            }
+        }
+    }
+}

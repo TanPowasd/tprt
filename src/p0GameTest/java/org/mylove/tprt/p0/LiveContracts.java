@@ -114,13 +114,17 @@ final class LiveContracts {
             var tool = base.copy();
             tool.addModifier(id, level);
             var state = toolState(tool);
-            var data = tool.createStack().save(new CompoundTag());
-            var restored = ToolStack.from(ItemStack.of(data));
+            var stack = tool.createStack();
+            HudEquipmentTests.checkPresence(stack, id + " equipped @ " + level);
+            var saved = ItemStack.of(stack.save(new CompoundTag()));
+            HudEquipmentTests.checkPresence(saved, id + " reloaded @ " + level);
+            var restored = ToolStack.from(saved);
             if (restored.getUpgrades().getLevel(id) != base.getUpgrades().getLevel(id) + level
                     || !state.equals(toolState(restored))) {
                 throw new IllegalStateException(id + " changed during save/load @ " + level);
             }
             restored.removeModifier(id, level);
+            HudEquipmentTests.checkPresence(restored.createStack(), id + " removed @ " + level);
             if (!original.equals(toolState(restored))) {
                 throw new IllegalStateException(id + " changed the base tool after removal @ " + level);
             }

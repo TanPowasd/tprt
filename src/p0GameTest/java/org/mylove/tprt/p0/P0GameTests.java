@@ -24,12 +24,17 @@ public class P0GameTests {
     @GameTest(template = "p0", batch = "reload", timeoutTicks = 600)
     public static void beforeAndAfterDatapackReload(GameTestHelper helper) throws Exception {
         // Forge may run the reload batch first. Both observations must be in this method.
-        LiveContracts.verify(helper.getLevel(), false);
-        var server = helper.getLevel().getServer();
-        var reload = server.reloadResources(java.util.List.copyOf(server.getPackRepository().getSelectedIds()));
-        server.managedBlock(reload::isDone);
-        reload.join();
-        LiveContracts.verify(helper.getLevel(), true);
+        try (var fixture = new HudFixture(helper.getLevel(), 1)) {
+            fixture.replace(0, HudFixture.item("dwarf_power", "happiest_girl_in_the_world", "elegy_of_world_end"));
+            HudEquipmentTests.verifyWorn(helper, fixture, true, true);
+            LiveContracts.verify(helper.getLevel(), false);
+            var server = helper.getLevel().getServer();
+            var reload = server.reloadResources(java.util.List.copyOf(server.getPackRepository().getSelectedIds()));
+            server.managedBlock(reload::isDone);
+            reload.join();
+            LiveContracts.verify(helper.getLevel(), true);
+            HudEquipmentTests.verifyWorn(helper, fixture, true, true);
+        }
         helper.succeed();
     }
 }

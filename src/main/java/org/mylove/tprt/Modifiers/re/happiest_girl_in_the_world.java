@@ -39,12 +39,9 @@ import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
 import org.mylove.tprt.perf.cache.TprtEntityStateCache;
-import org.mylove.tprt.registries.ModifierIds;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -784,11 +781,7 @@ public class happiest_girl_in_the_world extends TprtAllInOneModifier {
     }
 
     private static boolean hasHappiestGirlModifier(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-            return false;
-        }
-        ToolStack tool = ToolStack.from(stack);
-        return !tool.isBroken() && tool.getModifierLevel(ModifierIds.happiest_girl_in_the_world) > 0;
+        return ChthollyCarrier.CHARM.isPresentOn(stack);
     }
 
     private static PlayerState getOrCreateState(Player player) {

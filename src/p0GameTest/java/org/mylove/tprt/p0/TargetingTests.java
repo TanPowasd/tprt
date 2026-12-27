@@ -124,7 +124,7 @@ public class TargetingTests {
         h.succeed();
     }
 
-    private static Arrow launch(GameTestHelper h, Player player) {
+    static Arrow launch(GameTestHelper h, Player player) {
         var weapon = weapon("even_as_the_sun_sets");
         ModifierEntry mod = weapon.getModifiers().getEntry(new ModifierId("tprt", "even_as_the_sun_sets"));
         var arrow = new Arrow(h.getLevel(), player);

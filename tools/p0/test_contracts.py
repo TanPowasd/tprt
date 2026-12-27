@@ -178,6 +178,27 @@ class Baseline(unittest.TestCase):
         self.assertEqual(self.ref['network'], self.got['network'])
         self.assertEqual(self.ref['mixins'], self.got['mixins'])
 
+    def test_p4_only_changes_three_presence_queries_and_their_helper(self):
+        stages = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json')
+        prior = c.reviewed_reference(self.ref, stages)
+        current = c.reviewed_reference(self.ref, (*stages, 'p4-carriers.json'))
+        paths = {'Modifiers/re/' + name + '.java' for name in
+                 ('ChthollyCarrier', 'elegy_of_world_end', 'even_as_the_sun_sets', 'happiest_girl_in_the_world')}
+        self.assertEqual(paths, {k for k, v in current['implementation'].items()
+                                 if prior['implementation'].get(k) != v})
+        for key in current.keys() - {'implementation'}:
+            self.assertEqual(prior[key], current[key], key)
+        for path, old, new in [
+            ('Modifiers/re/ChthollyCarrier.java', b'getLevel() > 0', b'getLevel() >= 0'),
+            ('Modifiers/re/ChthollyCarrier.java', b'ToolStack.from(stack).isBroken()', b'false'),
+            ('Modifiers/re/elegy_of_world_end.java', b'ChthollyCarrier.ELEGY', b'ChthollyCarrier.CHARM'),
+            ('common/chtholly/ChthollyHudSyncManager.java', b'SYNC_INTERVAL_TICKS = 4', b'SYNC_INTERVAL_TICKS = 5'),
+        ]:
+            src = self.files[c.JAVA + path]
+            self.assertIn(old, src)
+            altered = c.inventory({c.JAVA + path: src.replace(old, new, 1)})
+            self.assertNotEqual(current['implementation'][path], altered['implementation'][path])
+
     def test_resource_mutations(self):
         for k, old, new in [
             (c.LANG + 'zh_cn.json', b'"modifier.tprt.millennium.flavor": ""', b'"other": ""'),

@@ -30,13 +30,10 @@ import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
 import org.mylove.tprt.perf.cache.TprtEntityStateCache;
-import org.mylove.tprt.registries.ModifierIds;
 import org.mylove.tprt.utils.ModListUtil;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.Iterator;
 import java.util.List;
@@ -374,11 +371,7 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
     }
 
     private static boolean hasElegyModifier(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-            return false;
-        }
-        ToolStack tool = ToolStack.from(stack);
-        return !tool.isBroken() && tool.getModifierLevel(ModifierIds.elegy_of_world_end) > 0;
+        return ChthollyCarrier.ELEGY.isPresentOn(stack);
     }
 
     private static void spawnMarkImprintParticles(LivingEntity target) {
