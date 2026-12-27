@@ -56,12 +56,26 @@ public class TargetingTests {
         mod.getHook(ModifierHooks.INVENTORY_TICK).onInventoryTick(tool, mod, level, player, 1, false, false, stack);
     }
 
-    @GameTest(template = "p0")
+    @GameTest(template = "p0", batch = "p2-slash")
     public static void slashCadenceAndTie(GameTestHelper h) {
+        for (int trial = 0; trial < 4; trial++) checkSlash(h, trial);
+        h.succeed();
+    }
+
+    private static void checkSlash(GameTestHelper h, int trial) {
         Player player = player(h);
         var first = hostile(h, 1, 4);
         var second = hostile(h, 3, 4);
         var near = hostile(h, 2, 3);
+        // Keep the real AABB query, target order, distances and damage. Separate it from other GameTest mobs.
+        double y = h.getLevel().getMaxBuildHeight() - 32.0;
+        player.setPos(player.getX(), y, player.getZ());
+        for (var mob : new Zombie[]{first, second, near}) mob.setPos(mob.getX(), y, mob.getZ());
+        var box = player.getBoundingBox().inflate(5, 3, 5);
+        var candidates = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                box, e -> e.isAlive() && !e.isRemoved());
+        h.assertTrue(candidates.size() == 3 && candidates.contains(first) && candidates.contains(second)
+                && candidates.contains(near), "unexpected slash candidates " + candidates);
         first.setTarget(player);
         second.setTarget(player);
         var stack = weapon("before_i_vanish").createStack();
@@ -83,13 +97,26 @@ public class TargetingTests {
         ChthollyDataKeys.putLong(data, ChthollyDataKeys.BV_VANISH_UNTIL, until);
         slash(h.getLevel(), player, 29);
         h.assertTrue(near.getHealth() == start, "early grace hit");
+        var remaining = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                box, e -> e.isAlive() && !e.isRemoved());
+        h.assertTrue(remaining.size() == 1 && remaining.get(0) == near, "unexpected grace candidates " + remaining);
         slash(h.getLevel(), player, 30);
+        if (start - near.getHealth() != damage) {
+            var observed = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                    player.getBoundingBox().inflate(5, 3, 5)).stream()
+                    .map(e -> e.getType().toString() + "@" + e.position() + "=" + e.getHealth()
+                            + "/" + e.getArmorValue() + "/" + (e == near)).toList();
+            System.out.println("[P6 diagnostic] trial=" + trial + " damage=" + damage + " grace=" + (start - near.getHealth())
+                    + " time=" + h.getLevel().getGameTime() + " until=" + until + " actual="
+                    + ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_VANISH_UNTIL)
+                    + " at=" + player.position() + " live=" + observed + " broken=" + ToolStack.from(stack).isBroken());
+        }
         h.assertTrue(start - near.getHealth() == damage, "grace damage or 10 tick interval");
         h.assertTrue(ChthollyDataKeys.getLong(data, ChthollyDataKeys.BV_VANISH_UNTIL) == until, "changed timer");
         h.assertTrue(before_i_vanish.PARRY_INTERVAL_TICKS == 4 && before_i_vanish.AUTO_SLASH_KNOCKBACK == .65f,
                 "parry or slash values");
         System.out.println("[P2 slash] damage=" + damage + " grace=" + (start - near.getHealth()));
-        h.succeed();
+        near.discard();
     }
 
     @GameTest(template = "p0")

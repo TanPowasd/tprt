@@ -111,6 +111,27 @@ tasks.matching { it.name == 'p0Check' }.configureEach {
     dependsOn 'p9ClientCheck', 'p9DrawingTest'
 }
 
+// The real optional weapon is not available in the four Forge profiles. Keep this isolated.
+tasks.register('p6WeaponCheck', Exec) {
+    group = 'verification'
+    description = 'Exercise the unchanged Precision_stab implementation with an isolated weapon identity and clock.'
+    def src = file('src/main/java/org/mylove/tprt/Modifiers/exclusive/Precision_stab.java')
+    def template = file('tools/p6/PrecisionProbe.java')
+    def probe = layout.buildDirectory.file('p689/precision/PrecisionProbe.java').get().asFile
+    inputs.files(src, template)
+    doFirst {
+        def impl = src.getText('UTF-8')
+        def body = impl.substring(impl.indexOf('public class Precision_stab '))
+        probe.parentFile.mkdirs()
+        probe.setText(template.getText('UTF-8').replace('// @modifier', 'static ' + body), 'UTF-8')
+        commandLine jdk.get().executablePath.asFile, '-Dfile.encoding=UTF-8', '--source', '17', probe
+    }
+}
+
+tasks.matching { it.name == 'p0Check' }.configureEach {
+    dependsOn 'p6WeaponCheck'
+}
+
 tasks.register('p0Interop') {
     group = 'verification'
     description = 'Check language boundaries and compare Java, Rust and optional C execution paths.'

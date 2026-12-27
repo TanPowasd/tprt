@@ -204,36 +204,48 @@ public class MechanicsTests {
         h.succeed();
     }
 
-    @GameTest(template = "p0")
+    @GameTest(template = "p0", batch = "p2-priority")
     public static void targetingPriority(GameTestHelper h) throws ReflectiveOperationException {
         var player = h.makeMockPlayer();
         var origin = h.absolutePos(new BlockPos(2, 1, 1));
-        player.moveTo(origin.getX() + .5, origin.getY(), origin.getZ() + .5);
+        player.moveTo(origin.getX() + .5, h.getLevel().getMaxBuildHeight() - 48, origin.getZ() + .5);
         var nearest = even_as_the_sun_sets.class.getDeclaredMethod("findNearestHostile", Player.class, double.class);
         nearest.setAccessible(true);
-        h.spawn(EntityType.COW, 2, 1, 2);
+        var cow = h.spawn(EntityType.COW, 2, 1, 2);
+        cow.setPos(cow.getX(), player.getY(), cow.getZ());
+        var box = player.getBoundingBox().inflate(5, 3, 5);
+        var living = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box);
+        h.assertTrue(living.size() == 1 && living.get(0) == cow, "contaminated neutral fixture " + living);
         h.assertTrue(nearest.invoke(null, player, 3d) == null, "neutral target selected");
         var close = h.spawn(EntityType.ZOMBIE, 1, 1, 2);
         var other = h.spawn(EntityType.ZOMBIE, 3, 1, 2);
         var far = h.spawn(EntityType.ZOMBIE, 2, 1, 4);
-        far.setTarget(player);
-        h.assertTrue(nearest.invoke(null, player, 4d) == close, "lost first equal-distance target");
-        var tool = sword();
-        equip(tool, "before_i_vanish", 1);
-        var stack = tool.createStack();
-        player.getInventory().setItem(1, stack);
-        h.assertTrue(before_i_vanish.isGuardianActive(player, stack), "guardian in hotbar");
-        int oldTick = player.tickCount;
-        player.tickCount = 20;
-        var held = ToolStack.from(stack);
-        var mod = held.getModifiers().getEntry(new ModifierId("tprt", "before_i_vanish"));
-        mod.getHook(ModifierHooks.INVENTORY_TICK).onInventoryTick(held, mod, h.getLevel(), player,
-                1, false, false, stack);
-        player.tickCount = oldTick;
-        h.assertTrue(far.getHealth() < far.getMaxHealth() && close.getHealth() == close.getMaxHealth()
-                && other.getHealth() == other.getMaxHealth(), "guardian must prefer the pursuing mob");
-        player.getInventory().selected = 1;
-        h.assertFalse(before_i_vanish.isGuardianActive(player, stack), "main hand must not auto-attack");
+        try {
+            for (var mob : new Zombie[]{close, other, far}) mob.setPos(mob.getX(), player.getY(), mob.getZ());
+            far.setTarget(player);
+            h.assertTrue(nearest.invoke(null, player, 4d) == close, "lost first equal-distance target");
+            var tool = sword();
+            equip(tool, "before_i_vanish", 1);
+            var stack = tool.createStack();
+            player.getInventory().setItem(1, stack);
+            h.assertTrue(before_i_vanish.isGuardianActive(player, stack), "guardian in hotbar");
+            int oldTick = player.tickCount;
+            player.tickCount = 20;
+            var held = ToolStack.from(stack);
+            var mod = held.getModifiers().getEntry(new ModifierId("tprt", "before_i_vanish"));
+            mod.getHook(ModifierHooks.INVENTORY_TICK).onInventoryTick(held, mod, h.getLevel(), player,
+                    1, false, false, stack);
+            player.tickCount = oldTick;
+            h.assertTrue(far.getHealth() < far.getMaxHealth() && close.getHealth() == close.getMaxHealth()
+                    && other.getHealth() == other.getMaxHealth(), "guardian must prefer the pursuing mob");
+            player.getInventory().selected = 1;
+            h.assertFalse(before_i_vanish.isGuardianActive(player, stack), "main hand must not auto-attack");
+        } finally {
+            cow.discard();
+            close.discard();
+            other.discard();
+            far.discard();
+        }
         h.succeed();
     }
 

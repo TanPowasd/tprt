@@ -1,0 +1,9 @@
+// Opt-in positive control for the absent SakuraTinker charm. Only the disposable GameTest pack gets this tag.
+allprojects { p ->
+    p.afterEvaluate {
+        p.sourceSets.p0GameTest.resources.srcDir(p.file('tools/p6/charm'))
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            systemProperty 'tprt.p6.charmTag', 'true'
+        }
+    }
+}

@@ -179,6 +179,16 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst {
         // Some mod-loading errors exit with code zero. Never reuse output from a previous run.
         reports.each { java.nio.file.Files.deleteIfExists(it.toPath()) }
+        // The previous server may have left hostile mobs inside a later test's search box.
+        // Keep per-profile settings and logs, but start each ordinary suite with an empty world.
+        // A caller providing a world (including the P5 import script) owns its isolation.
+        if (project.findProperty('p5LoadWorld') != 'true' && !args.contains('--universe') && !args.contains('--world')) {
+            def parent = new File(p0World, 'sessions')
+            parent.mkdirs()
+            def session = java.nio.file.Files.createTempDirectory(parent.toPath(), 'suite-').toFile()
+            args '--universe', session.absolutePath, '--world', 'world'
+            systemProperty 'tprt.p6.worldDirectory', new File(session, 'world').absolutePath
+        }
         // Only touch the disposable test world's configuration.
         def config = new File(p0World, 'config/tconstruct-common.toml')
         config.parentFile.mkdirs()

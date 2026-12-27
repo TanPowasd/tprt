@@ -1,0 +1,686 @@
+{
+  "reference": "86f9cc03afe59dd172c0f6df23003c3870599a50",
+  "platform": "Windows x86-64",
+  "jdk": "17.0.12",
+  "gradle": "8.8",
+  "p0": {
+    "junit": {
+      "test": {
+        "tests": 75,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "p9DrawingTest": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "p0JavaOnly": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "p0RustOnly": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "referenceVerification": {
+      "git": "236946ffc4daf53efbd027d62dd80304469366e3",
+      "sha256LF": "5efff7708d375cf01a14ed10e0789a47dfc52c72e99fd1903c9f589785c5634b",
+      "gitExportMatches": true,
+      "idCount": 214,
+      "resourceCount": 1256
+    },
+    "inventoryByStage": {
+      "00-p5": {
+        "implementation": 291,
+        "reviewCount": 9,
+        "resources": 1256,
+        "modifiers": 214
+      },
+      "01-p8": {
+        "implementation": 298,
+        "reviewCount": 13,
+        "resources": 1256,
+        "modifiers": 214
+      },
+      "02-p9": {
+        "implementation": 301,
+        "reviewCount": 16,
+        "resources": 1256,
+        "modifiers": 214
+      },
+      "03-p6": {
+        "implementation": 301,
+        "reviewCount": 16,
+        "resources": 1256,
+        "modifiers": 214
+      }
+    },
+    "junitRerunWithoutTaskCache": true,
+    "abi": {
+      "jni": 30,
+      "jniSlots": 14,
+      "c": 5,
+      "differences": [],
+      "libraries": 2
+    },
+    "precisionStabIsolated": true,
+    "python": 31,
+    "gameTests": 78,
+    "rust": 10,
+    "nativeC": {
+      "cases": 12,
+      "homing": 32768,
+      "priority": 32768
+    },
+    "inventory": {
+      "ids": 214,
+      "resources": 1256,
+      "eventFiles": 56,
+      "fingerprints": 301,
+      "unreviewedChanges": 0
+    }
+  },
+  "forge": {
+    "sha256": {
+      "p5": "8a4776fb9d9b93905a43512e03b9274f1e9ddeafde4093a3364e86af69698312",
+      "candidate": "7879c70779a22cba396fa76a560311a9331ae163bf750d1bd68831e7fd0ed813"
+    },
+    "suite": "769c94bd9648ef7ace06a58fab553928932c43247b1efb6e3c77601d5dc4d4d4",
+    "profiles": {
+      "default": {
+        "passed": 80,
+        "backend": "rust-jni",
+        "saveReplay": true,
+        "worldReplay": true,
+        "methods": 52,
+        "flightDeadlines": true,
+        "slots": 3,
+        "builds": 27,
+        "modifiers": 130,
+        "materials": 19,
+        "recipes": 238
+      },
+      "minimal": {
+        "passed": 79,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 40,
+        "flightDeadlines": false,
+        "slots": 3,
+        "builds": 15,
+        "modifiers": 81,
+        "materials": 5,
+        "recipes": 119
+      },
+      "forced": {
+        "passed": 79,
+        "backend": "java-fallback",
+        "saveReplay": false,
+        "methods": 52,
+        "flightDeadlines": true,
+        "slots": 3,
+        "builds": 35,
+        "modifiers": 139,
+        "materials": 19,
+        "recipes": 239
+      },
+      "extended": {
+        "passed": 83,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 58,
+        "flightDeadlines": true,
+        "slots": 18,
+        "builds": 41,
+        "modifiers": 209,
+        "materials": 37,
+        "recipes": 352
+      },
+      "tagged": {
+        "passed": 83,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 58,
+        "flightDeadlines": true,
+        "slots": 18,
+        "builds": 41,
+        "modifiers": 209,
+        "materials": 37,
+        "recipes": 352
+      }
+    },
+    "active": 209,
+    "tracked": 214,
+    "scopes": {
+      "构建": 40,
+      "属性": 57,
+      "场景": 108,
+      "独立模块": 2,
+      "保留名称": 3,
+      "隔离标签": 2,
+      "规则": 1,
+      "需外部武器": 1
+    },
+    "sourceWorldUnchangedExcludingSessionLock": true,
+    "sourceFiles": 36,
+    "passesPerArtifactIncludingTagged": 404
+  },
+  "artifacts": {
+    "sha256": {
+      "p5": "8a4776fb9d9b93905a43512e03b9274f1e9ddeafde4093a3364e86af69698312",
+      "candidate": "7879c70779a22cba396fa76a560311a9331ae163bf750d1bd68831e7fd0ed813"
+    },
+    "p5Classes": 417,
+    "candidateClasses": 427,
+    "identicalClasses": 396,
+    "changedClasses": [
+      "org/mylove/tprt/Modifiers/re/elegy_of_world_end$ElegyHudSnapshot.class",
+      "org/mylove/tprt/Modifiers/re/elegy_of_world_end.class",
+      "org/mylove/tprt/Modifiers/re/what_do_you_do_at_the_end_of_the_world$PlayerState.class",
+      "org/mylove/tprt/Modifiers/re/what_do_you_do_at_the_end_of_the_world$WorldEndHudSnapshot.class",
+      "org/mylove/tprt/Modifiers/re/what_do_you_do_at_the_end_of_the_world.class",
+      "org/mylove/tprt/client/SoulArrowVisualClient.class",
+      "org/mylove/tprt/client/TprtDestinyHud$Category.class",
+      "org/mylove/tprt/client/TprtDestinyHud$StatusEntry.class",
+      "org/mylove/tprt/client/TprtDestinyHud.class",
+      "org/mylove/tprt/common/chtholly/ChthollyHudSyncManager.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/CursedSpiritArrowModifier.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/Soul_puncture.class",
+      "org/mylove/tprt/hooks/curio/TprtCurioEvents.class",
+      "org/mylove/tprt/pool/PoolHudSyncManager.class"
+    ],
+    "moved": {
+      "org/mylove/tprt/Modifiers/re/elegy_of_world_end$IssManaBridge.class": "org/mylove/tprt/Modifiers/re/ElegyEffects$IssManaBridge.class",
+      "org/mylove/tprt/Modifiers/re/what_do_you_do_at_the_end_of_the_world$AnchorSnapshot.class": "org/mylove/tprt/Modifiers/re/WorldEndAnchor.class",
+      "org/mylove/tprt/Modifiers/re/what_do_you_do_at_the_end_of_the_world$SavedSlotDamage.class": "org/mylove/tprt/Modifiers/re/WorldEndAnchor$SavedSlotDamage.class",
+      "org/mylove/tprt/client/SoulArrowVisualClient$Pending.class": "org/mylove/tprt/client/PendingArrowVisuals$Pending.class",
+      "org/mylove/tprt/client/TprtDestinyHud$1.class": "org/mylove/tprt/client/DestinyHudRenderer$1.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/Soul_puncture$Tracking.class": "org/mylove/tprt/compat/Cataclysm/Modifiers/SoulArrowTracking$Tracking.class",
+      "org/mylove/tprt/hooks/curio/TprtCurioEvents$CurioVisitor.class": "org/mylove/tprt/hooks/curio/CurioDispatch$CurioVisitor.class"
+    },
+    "added": [
+      "org/mylove/tprt/Modifiers/re/ElegyEffects$IssManaBridge.class",
+      "org/mylove/tprt/Modifiers/re/ElegyEffects.class",
+      "org/mylove/tprt/Modifiers/re/ElegyMarks.class",
+      "org/mylove/tprt/Modifiers/re/WorldEndAnchor$SavedSlotDamage.class",
+      "org/mylove/tprt/Modifiers/re/WorldEndAnchor.class",
+      "org/mylove/tprt/client/DestinyHudRenderer$1.class",
+      "org/mylove/tprt/client/DestinyHudRenderer.class",
+      "org/mylove/tprt/client/PendingArrowVisuals$Pending.class",
+      "org/mylove/tprt/client/PendingArrowVisuals.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/ArrowReplacement.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/SoulArrowTracking$Guidance.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/SoulArrowTracking$Tracking.class",
+      "org/mylove/tprt/compat/Cataclysm/Modifiers/SoulArrowTracking.class",
+      "org/mylove/tprt/hooks/curio/CurioCombat.class",
+      "org/mylove/tprt/hooks/curio/CurioDispatch$CurioVisitor.class",
+      "org/mylove/tprt/hooks/curio/CurioDispatch.class",
+      "org/mylove/tprt/network/HudSyncStream.class"
+    ],
+    "checkedAPIs": [
+      "org.mylove.tprt.Modifiers.re.elegy_of_world_end",
+      "org.mylove.tprt.Modifiers.re.elegy_of_world_end$ElegyHudSnapshot",
+      "org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world",
+      "org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world$PlayerState",
+      "org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world$WorldEndHudSnapshot",
+      "org.mylove.tprt.client.SoulArrowVisualClient",
+      "org.mylove.tprt.client.TprtDestinyHud",
+      "org.mylove.tprt.client.TprtDestinyHud$Category",
+      "org.mylove.tprt.client.TprtDestinyHud$StatusCollector",
+      "org.mylove.tprt.client.TprtDestinyHud$StatusEntry",
+      "org.mylove.tprt.common.chtholly.ChthollyHudSyncManager",
+      "org.mylove.tprt.compat.Cataclysm.Modifiers.CursedSpiritArrowModifier",
+      "org.mylove.tprt.compat.Cataclysm.Modifiers.Soul_puncture",
+      "org.mylove.tprt.hooks.curio.TprtCurioEvents",
+      "org.mylove.tprt.pool.PoolHudSyncManager"
+    ],
+    "identicalResourcesAndNatives": 1258,
+    "currentBuildMatchesIgnoringManifestTime": true,
+    "nativeSha256": {
+      "natives/windows-x86_64/tprt_pool.dll": "0b16d9e690abba2e5eb5b890cce76780d2decce74fff730eb58fc0816e20dbb4"
+    },
+    "numericLiteralInstructionsByReview": {
+      "p8-anchor": {
+        "before": 225,
+        "after": 223,
+        "removed": {
+          "iconst_0": 2
+        },
+        "added": {}
+      },
+      "p8-curios": {
+        "before": 23,
+        "after": 23,
+        "removed": {},
+        "added": {}
+      },
+      "p8-elegy": {
+        "before": 101,
+        "after": 101,
+        "removed": {},
+        "added": {}
+      },
+      "p8-projectiles": {
+        "before": 64,
+        "after": 64,
+        "removed": {},
+        "added": {}
+      },
+      "p9-hud": {
+        "before": 446,
+        "after": 447,
+        "removed": {
+          "iconst_1": 5
+        },
+        "added": {
+          "int 9": 2,
+          "iconst_2": 2,
+          "int 8": 2
+        }
+      },
+      "p9-queue": {
+        "before": 8,
+        "after": 5,
+        "removed": {
+          "iconst_1": 2,
+          "iconst_0": 1
+        },
+        "added": {}
+      },
+      "p9-streams": {
+        "before": 16,
+        "after": 17,
+        "removed": {},
+        "added": {
+          "iconst_1": 1
+        }
+      }
+    }
+  },
+  "client": {
+    "reference": "86f9cc03afe59dd172c0f6df23003c3870599a50",
+    "frames": 768,
+    "trace": "f33467b2642475d31651145f8fe5b3329fe387341e1993dffaf554f6573afd5e",
+    "queueTrace": "e236c01b2438a141bef3d68e7c7087a3c9876f75e1b1fbd150a3e800784c560b",
+    "queueCounts": "lookups 53171 marks 602 trails 1035",
+    "pairs": 5,
+    "warmup": 20,
+    "samples": 41,
+    "framesPerSample": 480,
+    "columns": [
+      "ns/frame",
+      "bytes/frame"
+    ],
+    "median": {
+      "p5": {
+        "1": [
+          4070.21,
+          2024.0
+        ],
+        "8": [
+          10223.33,
+          8214.67
+        ]
+      },
+      "p9": {
+        "1": [
+          802.29,
+          230.87
+        ],
+        "8": [
+          1489.58,
+          278.93
+        ]
+      }
+    },
+    "queue": {
+      "pairs": 5,
+      "warmup": 15,
+      "samples": 31,
+      "ticksPerSample": 101,
+      "columns": [
+        "ns/tick",
+        "bytes/tick"
+      ],
+      "median": {
+        "p5": {
+          "16": [
+            508.91,
+            432.4
+          ],
+          "128": [
+            2870.3,
+            3067.17
+          ],
+          "4096": [
+            31865.35,
+            96357.39
+          ]
+        },
+        "p9": {
+          "16": [
+            381.19,
+            39.6
+          ],
+          "128": [
+            590.1,
+            0.0
+          ],
+          "4096": [
+            15991.09,
+            0.0
+          ]
+        }
+      },
+      "pairSamples": {
+        "p5": [
+          {
+            "16": [
+              474.26,
+              432.4
+            ],
+            "128": [
+              3082.18,
+              3067.17
+            ],
+            "4096": [
+              31865.35,
+              96357.39
+            ]
+          },
+          {
+            "16": [
+              518.81,
+              432.4
+            ],
+            "128": [
+              2939.6,
+              3067.17
+            ],
+            "4096": [
+              30686.14,
+              96357.39
+            ]
+          },
+          {
+            "16": [
+              613.86,
+              432.4
+            ],
+            "128": [
+              2870.3,
+              3067.17
+            ],
+            "4096": [
+              33683.17,
+              96357.39
+            ]
+          },
+          {
+            "16": [
+              461.39,
+              432.4
+            ],
+            "128": [
+              1886.14,
+              3067.17
+            ],
+            "4096": [
+              35828.71,
+              96357.39
+            ]
+          },
+          {
+            "16": [
+              508.91,
+              432.4
+            ],
+            "128": [
+              2856.44,
+              3067.17
+            ],
+            "4096": [
+              30716.83,
+              96357.39
+            ]
+          }
+        ],
+        "p9": [
+          {
+            "16": [
+              368.32,
+              39.6
+            ],
+            "128": [
+              569.31,
+              0.0
+            ],
+            "4096": [
+              15804.95,
+              0.0
+            ]
+          },
+          {
+            "16": [
+              373.27,
+              39.6
+            ],
+            "128": [
+              590.1,
+              0.0
+            ],
+            "4096": [
+              15991.09,
+              0.0
+            ]
+          },
+          {
+            "16": [
+              422.77,
+              39.6
+            ],
+            "128": [
+              633.66,
+              0.0
+            ],
+            "4096": [
+              17587.13,
+              0.0
+            ]
+          },
+          {
+            "16": [
+              408.91,
+              39.6
+            ],
+            "128": [
+              595.05,
+              0.0
+            ],
+            "4096": [
+              20068.32,
+              0.0
+            ]
+          },
+          {
+            "16": [
+              381.19,
+              39.6
+            ],
+            "128": [
+              423.76,
+              0.0
+            ],
+            "4096": [
+              15625.74,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "pairSamples": {
+      "p5": [
+        {
+          "1": [
+            3959.38,
+            2024.0
+          ],
+          "8": [
+            9300.21,
+            8214.67
+          ]
+        },
+        {
+          "1": [
+            6085.62,
+            2024.0
+          ],
+          "8": [
+            10223.33,
+            8200.0
+          ]
+        },
+        {
+          "1": [
+            4268.96,
+            2024.0
+          ],
+          "8": [
+            9206.04,
+            8200.0
+          ]
+        },
+        {
+          "1": [
+            4070.21,
+            2024.0
+          ],
+          "8": [
+            12079.79,
+            8392.0
+          ]
+        },
+        {
+          "1": [
+            4047.71,
+            2024.0
+          ],
+          "8": [
+            13078.54,
+            8392.0
+          ]
+        }
+      ],
+      "p9": [
+        {
+          "1": [
+            773.12,
+            230.87
+          ],
+          "8": [
+            1489.58,
+            278.93
+          ]
+        },
+        {
+          "1": [
+            825.42,
+            230.87
+          ],
+          "8": [
+            1615.62,
+            278.93
+          ]
+        },
+        {
+          "1": [
+            688.75,
+            230.87
+          ],
+          "8": [
+            1488.96,
+            278.93
+          ]
+        },
+        {
+          "1": [
+            802.29,
+            230.87
+          ],
+          "8": [
+            1427.92,
+            278.93
+          ]
+        },
+        {
+          "1": [
+            830.83,
+            230.87
+          ],
+          "8": [
+            1523.33,
+            278.93
+          ]
+        }
+      ]
+    },
+    "drawingCommands": 66414,
+    "scope": "Headless Java command preparation and retry work. No FPS, network latency or frame time measurement."
+  },
+  "negativeChecks": {
+    "hud": [
+      {
+        "case": "flash",
+        "firstChangedLine": 3254
+      },
+      {
+        "case": "locale",
+        "firstChangedLine": 56
+      },
+      {
+        "case": "deadline",
+        "firstChangedLine": 3943
+      },
+      {
+        "case": "uuid",
+        "firstChangedLine": 486
+      }
+    ],
+    "package": [
+      "missingHud",
+      "unreviewedClass",
+      "tooltipStubLeak",
+      "fixtureLeak",
+      "nativeEdit",
+      "charmTagEdit",
+      "translationEdit",
+      "unreviewedEntry"
+    ],
+    "log": [
+      "wrongCount",
+      "wrongId",
+      "lostBuild",
+      "lostMethod",
+      "backend",
+      "failedGradle",
+      "lostFlight",
+      "missingObserver"
+    ],
+    "precision": [
+      "floor50",
+      "expiredEarly",
+      "wrongHand",
+      "reused",
+      "lateCleanup"
+    ]
+  }
+}

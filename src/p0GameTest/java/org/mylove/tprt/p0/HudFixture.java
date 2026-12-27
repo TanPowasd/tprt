@@ -37,12 +37,18 @@ final class HudFixture implements AutoCloseable {
     final FakePlayer player;
     final List<byte[]> packets = new ArrayList<>();
     private final ICurioStacksHandler slots;
+    private final String identifier;
 
     HudFixture(ServerLevel level, int count) throws ReflectiveOperationException {
         this(level, count, UUID.randomUUID());
     }
 
     HudFixture(ServerLevel level, int count, UUID id) throws ReflectiveOperationException {
+        this(level, count, id, "charm");
+    }
+
+    HudFixture(ServerLevel level, int count, UUID id, String identifier) throws ReflectiveOperationException {
+        this.identifier = identifier;
         var profile = new GameProfile(id, "P4");
         player = count > 0 && Boolean.getBoolean("tprt.p0.minimal") && CuriosApi.getPlayerSlots(level).isEmpty()
                 ? new SlotlessPackPlayer(level, profile) : new FakePlayer(level, profile);
@@ -74,9 +80,9 @@ final class HudFixture implements AutoCloseable {
         slots = (ICurioStacksHandler) Class.forName("top.theillusivec4.curios.common.inventory.CurioStacksHandler")
                 .getConstructor(ICuriosItemHandler.class, String.class, int.class, boolean.class,
                         boolean.class, boolean.class, ICurio.DropRule.class)
-                .newInstance(inventory, "charm", count, true, false, true, ICurio.DropRule.DEFAULT);
+                .newInstance(inventory, identifier, count, true, false, true, ICurio.DropRule.DEFAULT);
         var layout = new LinkedHashMap<String, ICurioStacksHandler>();
-        layout.put("charm", slots);
+        layout.put(identifier, slots);
         inventory.setCurios(layout);
     }
 
@@ -110,7 +116,7 @@ final class HudFixture implements AutoCloseable {
         var stacks = slots.getStacks();
         var previous = stacks.getStackInSlot(index);
         stacks.setStackInSlot(index, next);
-        var event = new CurioChangeEvent(player, "charm", index, previous, next);
+        var event = new CurioChangeEvent(player, identifier, index, previous, next);
         TprtEntityStateCache.onCurioChange(event);
         return event;
     }

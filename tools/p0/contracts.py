@@ -241,7 +241,7 @@ def jar_errors(jar, expected, processed):
             elif digest(resource_bytes(k, z.read(k))) != h:
                 yield 'packaged content changed: ' + k
         for k in names:
-            if k.startswith(('org/mylove/tprt/p0/', 'p0/')) or k == 'data/tprt/structures/p0.nbt':
+            if k.startswith(('org/mylove/tprt/p0/', 'p0/', 'p6/')) or k == 'data/tprt/structures/p0.nbt':
                 yield 'test fixture leaked into JAR: ' + k
             if k.startswith(('assets/', 'data/')) and not k.endswith('/') and k not in expected['resources']:
                 yield 'unexpected resource: ' + k

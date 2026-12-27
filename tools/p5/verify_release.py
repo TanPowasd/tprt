@@ -32,13 +32,14 @@ def check_artifact(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def execute(args, profile, arm, jar, digest):
+def execute(args, profile, arm, jar, digest, *, reference_arm='p4', extra_args=()):
+    compare_replay = arm != reference_arm
     target = args.work / profile / arm
     target.mkdir(parents=True, exist_ok=True)
     marker = target / 'passed.json'
     marker.unlink(missing_ok=True)
     cmd = [ROOT / ('gradlew.bat' if os.name == 'nt' else 'gradlew'), '--console=plain',
-           '-I', 'tools/p5/packed.gradle', f'-Pp5Jar={jar.resolve()}', *PROFILES[profile]]
+           '-I', 'tools/p5/packed.gradle', f'-Pp5Jar={jar.resolve()}', *PROFILES[profile], *extra_args]
     if args.offline:
         cmd.append('--offline')
     replay = profile == 'default' and args.save is not None
@@ -46,8 +47,8 @@ def execute(args, profile, arm, jar, digest):
         cmd += ['-I', 'tools/p5/world.gradle', f'-Pp5Save={args.save.resolve()}']
         if args.open_copy:
             cmd.append('-Pp5LoadWorld=true')
-        if arm == 'p5':
-            cmd += [f'-Pp5Expected={(target.parent / "p4/replay.nbt").resolve()}']
+        if compare_replay:
+            cmd += [f'-Pp5Expected={(target.parent / reference_arm / "replay.nbt").resolve()}']
     log = target / 'gradle.log'
     print(f'Running {profile} / {arm} in {target}', flush=True)
     with log.open('wb') as output:
@@ -64,10 +65,10 @@ def execute(args, profile, arm, jar, digest):
     if f"Initialized backend '{expected_backend}'" not in lines:
         raise RuntimeError(f'Wrong backend in {log}')
     if replay:
-        if f'compared={str(arm == "p5").lower()}' not in lines or '[P5 replay]' not in lines:
+        if f'compared={str(compare_replay).lower()}' not in lines or '[P5 replay]' not in lines:
             raise RuntimeError(f'Save comparison missing in {log}')
         world = '[P5 world] directory, seed and time checked, players=2, reads=4, imported='
-        if args.open_copy and (world + str(arm == 'p5').lower()) not in lines:
+        if args.open_copy and (world + str(compare_replay).lower()) not in lines:
             raise RuntimeError(f'Disposable world comparison missing in {log}')
         shutil.copyfile(BASE / 'replay.nbt', target / 'replay.nbt')
     for suffix in ('', '-reloaded', '-diagnostics'):

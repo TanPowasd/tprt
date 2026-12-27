@@ -1,0 +1,1507 @@
+{
+  "abyss_call": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "advanced_cheer_up": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "advanced_greed": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.greedRecordsPreHitHealth"
+    ],
+    "check": "记录命中前血量，核对增益持续时间和叠层上限"
+  },
+  "advanced_luck": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "advanced_melting": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "advanced_power": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "advanced_sharpness": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "advanced_swiftstrike": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "affinity": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "无记录、记录火球和同级重复读取的 NBT"
+  },
+  "all_permitted": {
+    "kind": "场景",
+    "tests": [
+      "TraitBoundaryTests.separateStealState"
+    ],
+    "check": "与瑟尼欧里斯的偷取记录独立，属性与计时不串用"
+  },
+  "amethyst_of_the_earth": {
+    "kind": "属性",
+    "tests": [
+      "ArmorGameplayTests.armorSlotOwnership"
+    ],
+    "check": "二级胸甲击退抗性属性"
+  },
+  "amethyst_protection": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "普通生物与亡灵的伤害差异"
+  },
+  "ancient_relics": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "ancient_sandstorm": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.meleeSoundsAndSummons"
+    ],
+    "check": "一次召唤两个沙暴，冷却内不重复"
+  },
+  "ancient_spear": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.meleeSoundsAndSummons"
+    ],
+    "check": "未充能与满充能的龙卷生成"
+  },
+  "aqua_attr": {
+    "kind": "独立模块",
+    "tests": [
+      "DataEffectTests.isolatedOptionalValues"
+    ],
+    "check": "仅在模块副本上代入已注册属性，测试 1、2、5 级"
+  },
+  "arcane_echo": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.lastThreeSpells"
+    ],
+    "check": "命令施法排除、五层门槛、最近三条记录的重放顺序与延迟"
+  },
+  "armor_fragmentation": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "arrogant": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.bandsStacksAndExpiry"
+    ],
+    "check": "满血、半血、相邻浮点值及错误槽位"
+  },
+  "artificer_cane": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "automation": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.hurlRangeAndAutomaticDraw"
+    ],
+    "check": "拉弓第 19 和 20 刻是否自动松手"
+  },
+  "be_thoroughly_tempered": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "be_thoroughly_tempered_curios": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "before_i_vanish": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.vanishAtLastPoint",
+      "TargetingTests.slashCadenceAndTie"
+    ],
+    "check": "最终耐久点的攻击、保护和冷却"
+  },
+  "blaze_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "blood_of_hydra": {
+    "kind": "场景",
+    "tests": [
+      "AccessoryGameplayTests.changeTickAndLight"
+    ],
+    "check": "佩戴与卸下的再生增益"
+  },
+  "blood_staff": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "bloodstain": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.schoolSelectionAndConsumables",
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "血系与火系的等级差异"
+  },
+  "body_like_glass": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.projectileThenAttackerThenDefender"
+    ],
+    "check": "攻击倍率与受击代价分别生效，交换饰品位置后仍按槽位顺序计算"
+  },
+  "brave_waves": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "break_the_path": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.hurlRangeAndAutomaticDraw"
+    ],
+    "check": "潜行条件、9 到 21 刻蓄力的速度、距离和冷却"
+  },
+  "breaking_through": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.lancePiercingOrder"
+    ],
+    "check": "骑枪穿透的第二目标倍率与同次去重"
+  },
+  "breakphantom": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.schoolSelectionAndConsumables"
+    ],
+    "check": "一次施法消耗隐身，再次施法无增益"
+  },
+  "breath_of_the_abyss": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.fearStacksAndWetness"
+    ],
+    "check": "深渊恐惧和额外伤害"
+  },
+  "bulk_quiver": {
+    "kind": "场景",
+    "tests": [
+      "DataGameplayTests.quiverAndHarvestFilters"
+    ],
+    "check": "弓和弩的烟花过滤、五槽与箭矢存取"
+  },
+  "bulwark_of_the_flame": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "左右键、潜行与盾冲速度"
+  },
+  "burning_ash": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "burning_flames": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "燃烧刻数及护甲扣减"
+  },
+  "calibrate": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "cinder_slash": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "有生命目标时的伤害倍率"
+  },
+  "combat_echo": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "零伤害不回响，正常命中清无敌帧并结算一半伤害"
+  },
+  "cursed_doll_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "cursed_sandstorm": {
+    "kind": "场景",
+    "tests": [
+      "ArrowChainTests.replacementPrioritySideShotsAndVeto"
+    ],
+    "check": "正反顺序都生成沙暴，中心与两侧箭角度、拾取限制与拒绝生成"
+  },
+  "cursed_spirit": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.fearStacksAndWetness"
+    ],
+    "check": "重复命中后的铸魂层数与持续时间"
+  },
+  "cursed_spirit_arrow": {
+    "kind": "场景",
+    "tests": [
+      "ArrowChainTests.replacementPrioritySideShotsAndVeto"
+    ],
+    "check": "替换保留原箭速度、击退、光谱与工具数据，主箭生成受阻时保留原弹药"
+  },
+  "cursium_upgrade": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "damage_buffer": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.poolPolicyAndPlayerSave",
+      "PoolLifecycleTests.poolPolicyFromRealSlotsAndBatchGrowth"
+    ],
+    "check": "伤害池策略聚合和玩家存读，核对入池余额及原数据类型"
+  },
+  "dark_condensation": {
+    "kind": "构建",
+    "tests": [
+      "AccessoryGameplayTests.materialTradeoffs"
+    ],
+    "check": "攻击值 5 和 6 时的原始负攻速与最终构建值"
+  },
+  "dawn": {
+    "kind": "保留名称",
+    "tests": [],
+    "check": "检查原有语言键，不新增同名玩法"
+  },
+  "deep_darkness": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "dimension_fragmentation": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.fearStacksAndWetness"
+    ],
+    "check": "有无深渊恐惧时的最大生命削减"
+  },
+  "down_to_the_bone": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.projectileThenAttackerThenDefender"
+    ],
+    "check": "近战和箭矢的加法顺序，破损与卸下后不再加成"
+  },
+  "dragonskin_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "druidic_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "dwarf_power": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.equipmentCleanupAndHealOrder"
+    ],
+    "check": "佩戴获得急迫，换装移除"
+  },
+  "eldritch_attr": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "elegy_of_world_end": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.independentMarksAndDetonation"
+    ],
+    "check": "同目标双玩家印记归属、卸装、四次共振、第 100 刻引爆与单次奖励"
+  },
+  "elemental_mastery": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "enchanting": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "同名数据覆盖、手持时的 Java Hook、十流派解析与火系伤害"
+  },
+  "enchantment": {
+    "kind": "保留名称",
+    "tests": [],
+    "check": "检查原有语言键，不新增同名玩法"
+  },
+  "ender_armor": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.armorSlotOwnership"
+    ],
+    "check": "零能量与正能量下的减伤"
+  },
+  "ender_echo": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "ender_spell_power_improved": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "endless_life": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.equipmentCleanupAndHealOrder"
+    ],
+    "check": "每刻再生等级、治疗加成与卸装清理"
+  },
+  "even_as_the_sun_sets": {
+    "kind": "场景",
+    "tests": [
+      "HudSyncTests.storedArrowRunsBetweenPackets"
+    ],
+    "check": "收弓后仍在发包间隔内护主，重复调用不重复攻击"
+  },
+  "evoker_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "excellent_harvest": {
+    "kind": "场景",
+    "tests": [
+      "DataGameplayTests.quiverAndHarvestFilters"
+    ],
+    "check": "小麦、西瓜与石头，采掘开始和结束时的时运"
+  },
+  "fear_nothing": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "final_melting": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "final_tank": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "fire_dragon_blood": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval",
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理，两级工具属性变化与拆卸还原"
+  },
+  "fire_flow": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.schoolSelectionAndConsumables"
+    ],
+    "check": "火焰法强取整及低伤害时原始负值"
+  },
+  "flame_bathed": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.bandsStacksAndExpiry"
+    ],
+    "check": "火焰与普通伤害，正确槽位与错误槽位"
+  },
+  "flame_ignition": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.fireStacksAndSnapshot"
+    ],
+    "check": "射击点燃、归属和手持校验"
+  },
+  "flame_paradise": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.schoolSelectionAndConsumables"
+    ],
+    "check": "火系等级、力量与吸收，不匹配流派无加成"
+  },
+  "flame_rising": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "flaming_torus": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.directHitAndHealingGuards"
+    ],
+    "check": "近身与间接受击的反伤条件"
+  },
+  "flourishing": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.farmOnGroundOnly"
+    ],
+    "check": "悬空不催熟，落地促进小麦生长"
+  },
+  "fortune_curio": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.projectileThenAttackerThenDefender"
+    ],
+    "check": "已有抢夺等级 3 时叠加至 4"
+  },
+  "fountain_magic": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "fragile": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "furnace_core": {
+    "kind": "隔离标签",
+    "tests": [
+      "AccessoryGameplayTests.furnaceTemperatureAndStacking"
+    ],
+    "check": "无燃烧和无标签对照，隔离标签下两件炉心同次伤害只加成一次"
+  },
+  "gas_poison": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "重复命中后的持续时间和等级上限"
+  },
+  "gauntlet_of_guard": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "持续使用时拉近并伤害目标"
+  },
+  "gild": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "glow_armor": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.bandsStacksAndExpiry"
+    ],
+    "check": "无发光与抛光值 99、100 的减伤分段"
+  },
+  "gold_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "happiest_girl_in_the_world": {
+    "kind": "场景",
+    "tests": [
+      "HudSyncTests.shieldBeforeAccessoryHealing",
+      "TraitBoundaryTests.externalAbsorption"
+    ],
+    "check": "满血溢出先转盾再应用饰品治疗，核对发包和卸装"
+  },
+  "heart_of_life": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "human_turpentine": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "近战伤害倍率"
+  },
+  "ice_dragon_blood": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "ice_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "ice_spell_power_improved": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "ice_staff": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "ignitium_upgrade": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "imbued": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "首次安装和再次装备时保留法术容器"
+  },
+  "immolate": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.magicArrowAndFireMagic"
+    ],
+    "check": "普通攻击对照与火魔法易伤、叠层"
+  },
+  "infernal_forge": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.meleeSoundsAndSummons"
+    ],
+    "check": "攻击者锤击音效请求，未验证听感"
+  },
+  "infinite_dropping": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.meleeSoundsAndSummons"
+    ],
+    "check": "命中时向目标发出的黏液音效请求，未验证听感"
+  },
+  "karate": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "kindled_rebirth": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.fireStacksAndSnapshot"
+    ],
+    "check": "空焚毁点数与第一点的近战加成"
+  },
+  "lance_charge": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.lancePiercingOrder"
+    ],
+    "check": "静止与移动、命中顺序、轴外目标、耐久和同次冲锋去重"
+  },
+  "lastone": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "多次攻击累加降低目标最大生命，不修改传入伤害"
+  },
+  "light_the_fire": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "首次和再次命中的灼烧层级"
+  },
+  "lightning_dragon_blood": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval",
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理，两级工具属性变化与拆卸还原"
+  },
+  "lightning_rod": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "lightning_upgrade": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "重复饰品刻的充能法术亲和等级"
+  },
+  "lightweight": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "lightweight_spell": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "lingering_infusion": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.directHitAndHealingGuards"
+    ],
+    "check": "首次触发与第二次受击的抗性效果"
+  },
+  "luck_strike": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.luckyStrikeBands"
+    ],
+    "check": "固定随机源检查各档伤害和严格比较"
+  },
+  "machine_iron_casting": {
+    "kind": "属性",
+    "tests": [
+      "AccessoryGameplayTests.materialTradeoffs"
+    ],
+    "check": "护甲提高与移速惩罚的数值和运算类型"
+  },
+  "magic_arrow": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.magicArrowAndFireMagic"
+    ],
+    "check": "低速拒绝、法术箭生成、速度继承和蓄能"
+  },
+  "magician": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "mana_improved": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "mana_regeneration": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "mana_surge": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.directHitAndHealingGuards"
+    ],
+    "check": "无蓄能和两层蓄能下的减伤"
+  },
+  "marathon": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "meat_shredder": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "使用入口、活动词条、发动与停止回调，未验证实际音频"
+  },
+  "mechanical_innovation": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "mechanical_star_arm": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.armorSlotOwnership"
+    ],
+    "check": "有效槽位吸收转换及无效槽位对照"
+  },
+  "mechanical_star_att": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "攻击者护甲和韧性共同决定伤害"
+  },
+  "mechanical_star_range": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.voidScatterAndLaserCharge"
+    ],
+    "check": "低能量、副箭、主箭消耗和激光冷却"
+  },
+  "metallization": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "millennium": {
+    "kind": "规则",
+    "tests": [
+      "MechanicsTests.millenniumTiedRanks"
+    ],
+    "check": "同值档位、等级名及边界值"
+  },
+  "mixeddragon_ranged": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "monstrous": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.armorTicksAndWeather"
+    ],
+    "check": "服务端玩家半血前后、再生和冷却记录"
+  },
+  "nature_affinity": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "necronomicon_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "法力和血系法强加成"
+  },
+  "netherite_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "overlimit": {
+    "kind": "隔离标签",
+    "tests": [
+      "AccessoryGameplayTests.overlimitSlotAndDuplicateEvents"
+    ],
+    "check": "普通槽位不生效，隔离标签下检查攻击、受击和重复事件"
+  },
+  "oxidation": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.inventoryCadenceAndControl"
+    ],
+    "check": "两把工具交替调用共 60 次，原共享计数只增加一次"
+  },
+  "persistence_of_nature": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.directHitAndHealingGuards"
+    ],
+    "check": "生命高于与等于 75% 时的治疗及重复触发"
+  },
+  "phantom_hurl": {
+    "kind": "保留名称",
+    "tests": [],
+    "check": "检查原有语言键，不新增同名玩法"
+  },
+  "philosophers_stone": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "poisonous_explosion": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "无中毒对照、消耗中毒及冷却内拒绝二次引爆"
+  },
+  "polish": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "precision_stab": {
+    "kind": "需外部武器",
+    "tests": [
+      "WorldEndGameplayTests.oneHitFloorOnlyForMatchingAttacker",
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "普通武器不触发。显式给出伤害记录后验证同目标不同玩家与一次性消费"
+  },
+  "pyrium": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval",
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理，两级工具属性变化与拆卸还原"
+  },
+  "pyrium_staff": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "quenching": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.bandsStacksAndExpiry"
+    ],
+    "check": "层数、减伤上限及到期当刻"
+  },
+  "quenching_poison": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "重复近战中毒延时与强度上限"
+  },
+  "ranged_greed": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.oneGreedSnapshotForThreeArrows"
+    ],
+    "check": "多重射击共享发射数据、重复回调和独立副箭的兼容分支"
+  },
+  "ranged_kindled_rebirth": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.fireStacksAndSnapshot"
+    ],
+    "check": "四点焚毁的投射物加成及同一箭不重复应用"
+  },
+  "reaper": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "近战伤害倍率与按已造成伤害回血"
+  },
+  "release_spells": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "无选中法术时的使用结果和持续时间，未覆盖所有外部法术"
+  },
+  "renovation_of_historic_sites": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "ruthless_and_tyrannical": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "ruthless_and_tyrannical_spell": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "self_ignition": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.playerDamageAndSideEffects"
+    ],
+    "check": "命中点燃攻击者五秒，目标不被点燃"
+  },
+  "seniorious": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.senioriousTenthHit",
+      "TraitBoundaryTests.separateStealState"
+    ],
+    "check": "第十击心火不足、相等和充足时的判定"
+  },
+  "shielding": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "shine_at_night": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.polishThreshold"
+    ],
+    "check": "不同抛光上限的伤害倍率分段"
+  },
+  "skeleton_affinity": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "sky_affinity": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "solid_armor": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "soul_convergence": {
+    "kind": "独立模块",
+    "tests": [
+      "DataEffectTests.isolatedOptionalValues"
+    ],
+    "check": "仅在模块副本上代入已注册数值类型，测试 1、2、5 级"
+  },
+  "soul_dodge": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.armorSlotOwnership"
+    ],
+    "check": "无攻击者、错误槽位与全免或全受的取值集合，不估算概率"
+  },
+  "soul_infection": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "soul_puncture": {
+    "kind": "场景",
+    "tests": [
+      "ArrowChainTests.combinedHitsAndIndependentFlight",
+      "FlightDeadlineTests.replacementKeepsBothDeadlines",
+      "PriorityWorldTests.realCandidateOrderAndAlreadyHitTargets"
+    ],
+    "check": "双词条同箭命中与重复命中、穿透等级、无敌帧、换箭后物主与命中记录，转向 100/101 刻和历史 600/601 刻边界"
+  },
+  "soul_render": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "左右键、使用状态和不同蓄力下的冲刺"
+  },
+  "soul_surge": {
+    "kind": "属性",
+    "tests": [
+      "AccessoryGameplayTests.materialTradeoffs"
+    ],
+    "check": "饰品提供的攻击力随等级变化"
+  },
+  "source_alloy_armor": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "source_alloy_charm": {
+    "kind": "属性",
+    "tests": [
+      "SpellGameplayTests.spellGearAndBookBonuses"
+    ],
+    "check": "源质饰品法强"
+  },
+  "source_alloy_spell_cloth": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "source_charge": {
+    "kind": "场景",
+    "tests": [
+      "P0GameTests.profileAndOptionalEffects"
+    ],
+    "check": "五层再引爆、吸收量与法术回响"
+  },
+  "spell_greed": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.bookChargeAndUnequip"
+    ],
+    "check": "下一刻生效、五层上限和移除法术书后的清理"
+  },
+  "spell_power_improved": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "spell_power_improved_curios": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "spell_resist": {
+    "kind": "属性",
+    "tests": [
+      "DataGameplayTests.sixEquipmentSlotsAndRemoval"
+    ],
+    "check": "六个装备位置、两级属性与卸装清理"
+  },
+  "storm_incarnation_arm": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.chargesAndRevive"
+    ],
+    "check": "晴雨减伤、护盾阈值、五次免伤及第六次恢复"
+  },
+  "storm_incarnation_att": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "干燥与淋雨目标的近战伤害倍率"
+  },
+  "storm_potential": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "strengthen_for_charm_armor": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "strengthen_for_charm_attack_damage": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "strengthen_for_charm_endurance": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.equipmentCleanupAndHealOrder"
+    ],
+    "check": "再生和治疗倍率的复合顺序，卸下后还原"
+  },
+  "strengthen_for_charm_luck": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "strengthen_for_charm_ranged": {
+    "kind": "场景",
+    "tests": [
+      "CombatChainTests.projectileThenAttackerThenDefender"
+    ],
+    "check": "两件远程饰品按前一步结果相乘，近战不触发"
+  },
+  "strengthen_for_charm_spell_power": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "strong_but_pliable": {
+    "kind": "构建",
+    "tests": [
+      "AccessoryGameplayTests.materialTradeoffs"
+    ],
+    "check": "耐久增量与伤害转换"
+  },
+  "sunlit": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "swift": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "taboo_knowledge": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "tank_expansion": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "tears_of_the_pearl_of_the_sea": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.perfectBlockThroughForge"
+    ],
+    "check": "无直接 Hook 时仍走 Forge 完美格挡事件，核对时间边界与双方效果"
+  },
+  "tetanus": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "二级中毒和虚弱的时长与强度"
+  },
+  "the_dragon_lord": {
+    "kind": "场景",
+    "tests": [
+      "ArmorGameplayTests.armorSlotOwnership"
+    ],
+    "check": "150 与 151 生命的减伤跳变、100 与 99 生命的飞行开关"
+  },
+  "the_dragon_power": {
+    "kind": "场景",
+    "tests": [
+      "P0GameTests.profileAndOptionalEffects"
+    ],
+    "check": "20 到 1000 生命的分段，特别核对 200 和 201"
+  },
+  "the_gaze_of_the_cyclops": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.stacksDurationAndPoisonConsumption"
+    ],
+    "check": "固定随机种子检查虚弱等级、实际持续时间和随机数消耗"
+  },
+  "the_incinerator": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "19 与 20 刻释放，火焰实体与屏幕震动实体的生成顺序"
+  },
+  "the_power_of_beast": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "the_power_of_nine_dragons": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量和工具属性变化与拆卸还原"
+  },
+  "the_prestige_of_dragon": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "the_shining_sun": {
+    "kind": "场景",
+    "tests": [
+      "AccessoryGameplayTests.changeTickAndLight"
+    ],
+    "check": "实测天光和方块亮度对应的伤害"
+  },
+  "the_source_of_all_spells": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "the_spirit_of_evil_curse": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级槽位增量与拆卸还原"
+  },
+  "thorough": {
+    "kind": "场景",
+    "tests": [
+      "SpellGameplayTests.schoolSelectionAndConsumables"
+    ],
+    "check": "亮度与神圣流派的等级叠加"
+  },
+  "thunder": {
+    "kind": "场景",
+    "tests": [
+      "InteractionGameplayTests.heldRightClickAndRelease"
+    ],
+    "check": "短蓄力对照与雷矛生成、冷却"
+  },
+  "thunderous_momentum": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.lanceTunnelAndMountedRamp"
+    ],
+    "check": "玩家和坐骑在 0、1、20、40、41 刻的速度、离开坐骑与清理"
+  },
+  "tidal_surge": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.fearStacksAndWetness"
+    ],
+    "check": "湿润层数上限与剩余时间"
+  },
+  "tide_guardian": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.armorTicksAndWeather"
+    ],
+    "check": "第 19 与 20 刻水下呼吸触发及持续时间"
+  },
+  "tide_walker": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.armorTicksAndWeather"
+    ],
+    "check": "装备取消摔落，卸下后恢复"
+  },
+  "undead_revive": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.chargesAndRevive"
+    ],
+    "check": "死亡取消、回血、无敌时间、7200 刻冷却与第二次死亡"
+  },
+  "unreal_image": {
+    "kind": "场景",
+    "tests": [
+      "AccessoryGameplayTests.changeTickAndLight"
+    ],
+    "check": "隐身、100 刻抗性和卸下清理"
+  },
+  "villager_spell_book": {
+    "kind": "属性",
+    "tests": [
+      "DataEffectTests.activeCurioModifiers"
+    ],
+    "check": "两级、两个饰品位置和外观槽对照，核对数值、属性与 UUID"
+  },
+  "vital_reservoir": {
+    "kind": "场景",
+    "tests": [
+      "MechanicsTests.poolPolicyAndPlayerSave",
+      "PoolLifecycleTests.poolPolicyFromRealSlotsAndBatchGrowth"
+    ],
+    "check": "恢复池溢出、抵消和玩家存读"
+  },
+  "void_armed": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "0、1、50、51、100 能量时的倍率反转"
+  },
+  "void_power": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.inventoryCadenceAndControl"
+    ],
+    "check": "非装备、非补充刻和能量 90 到 100 的物品消耗"
+  },
+  "void_scatter": {
+    "kind": "场景",
+    "tests": [
+      "RangedGameplayTests.voidScatterAndLaserCharge"
+    ],
+    "check": "分别核对两个命中重载，17 枚碎片和原弹处理"
+  },
+  "wall_breaker": {
+    "kind": "场景",
+    "tests": [
+      "ServerGameplayTests.lanceTunnelAndMountedRamp"
+    ],
+    "check": "无标记对照、泥土与黑曜石、挖掘减速和清理"
+  },
+  "what_do_you_do_at_the_end_of_the_world": {
+    "kind": "场景",
+    "tests": [
+      "WorldEndGameplayTests.anchorRewindAndSlotIdentity",
+      "TraitBoundaryTests.worldEndCurves"
+    ],
+    "check": "三阶段、致死拦截、阻挡落点、食物、手持与饰品耐久、换物和冷却"
+  },
+  "will_from_ancient": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  },
+  "wrath_of_flames": {
+    "kind": "场景",
+    "tests": [
+      "MeleeGameplayTests.armorThresholdsAndPowerInversion"
+    ],
+    "check": "零护甲与正护甲的伤害倍率"
+  },
+  "wrath_of_the_dragon": {
+    "kind": "构建",
+    "tests": [
+      "DataGameplayTests.statAndSlotEffects"
+    ],
+    "check": "两级工具属性变化与拆卸还原"
+  }
+}

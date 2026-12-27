@@ -131,6 +131,54 @@ public class HudSyncTests {
         h.succeed();
     }
 
+    @GameTest(template = "p0", batch = "p9-recipients")
+    public static void interleavedRecipientsAndSameUuidReconnect(GameTestHelper h) throws Exception {
+        var fixtures = new HudFixture[16];
+        var pool = PoolEngine.backend();
+        var equipped = new ChthollySyncData(0, 1, 0, 0, 0, false, 0, 0, 0, 0,
+                true, 0, 0, 0, 0, 0, 0, 0, "");
+        try {
+            for (int i = 0; i < fixtures.length; i++) {
+                var f = fixtures[i] = new HudFixture(h.getLevel(), 0);
+                if ((i & 1) == 0) f.player.setItemInHand(InteractionHand.MAIN_HAND, HudFixture.item("elegy_of_world_end"));
+                var id = f.player.getUUID();
+                pool.addDamagePool(id, true, i + 1);
+                pool.setExternalBridgePool(id, true, i * .5f);
+                tick(h, f, 1, (i & 1) == 0 ? equipped : ChthollySyncData.EMPTY,
+                        new PoolSyncData(true, 10 * (i + 1), 0, 5 * i));
+                pool.setExternalBridgePool(id, true, i * .5f + .25f);
+                tick(h, f, 2);
+            }
+            // Interleave recipients, including a real change that rounds to the same transmitted value.
+            for (int i = fixtures.length - 1; i >= 0; i--) {
+                var f = fixtures[i];
+                tick(h, f, 4, new PoolSyncData(true, 10 * (i + 1), 0, 5 * i + 3));
+                pool.setExternalBridgePool(f.player.getUUID(), true, i * .5f + .26f);
+                tick(h, f, 8);
+                if (i % 3 == 0) {
+                    ChthollyHudSyncManager.onPlayerDimensionChange(new PlayerEvent.PlayerChangedDimensionEvent(
+                            f.player, net.minecraft.world.level.Level.OVERWORLD, net.minecraft.world.level.Level.NETHER));
+                    tick(h, f, 9, (i & 1) == 0 ? equipped : ChthollySyncData.EMPTY);
+                }
+                tick(h, f, 12);
+            }
+            for (int i = 0; i < fixtures.length; i++) {
+                var id = fixtures[i].player.getUUID();
+                fixtures[i].close();
+                fixtures[i] = null;
+                try (var next = new HudFixture(h.getLevel(), 0, id)) {
+                    tick(h, next, 3, ChthollySyncData.EMPTY, PoolSyncData.EMPTY);
+                    tick(h, next, 4);
+                }
+            }
+        } finally {
+            for (var fixture : fixtures) if (fixture != null) fixture.close();
+            ChthollySyncData.clearClient();
+            PoolSyncData.clearClient();
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "p0", batch = "p4-guard")
     public static void storedArrowRunsBetweenPackets(GameTestHelper h) throws ReflectiveOperationException {
         var f = new HudFixture(h.getLevel(), 0);
