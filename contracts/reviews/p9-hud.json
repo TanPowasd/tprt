@@ -1,0 +1,13 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "client/DestinyHudRenderer.java": {
+      "before": null,
+      "after": "35c866a5eef94700af990778e8d8c61b4bc72ee62e3e42f974732cd06fb8d090"
+    },
+    "client/TprtDestinyHud.java": {
+      "before": "9c3e9f52a02e6a7eb1c0e7c91a0d2b47a5265aebdcb57363d3e1dd9509e4242f",
+      "after": "a66b9301241d5553a59a3b86996d2e3d1b77825018b1c24d4c5499be8bf28f96"
+    }
+  }
+}

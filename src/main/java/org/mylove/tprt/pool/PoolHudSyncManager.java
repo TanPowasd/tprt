@@ -8,12 +8,11 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.mylove.tprt.Tprt;
+import org.mylove.tprt.network.HudSyncStream;
 import org.mylove.tprt.network.PacketHandler;
 import org.mylove.tprt.network.PoolHudSyncPacket;
 
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Sends delta S2C updates of the player's Damage Pool & Recovery Pool to the client HUD.
@@ -22,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PoolHudSyncManager {
 
     private static final int SYNC_INTERVAL_TICKS = 4;
-    private static final Map<UUID, PoolSyncData> LAST_SENT = new ConcurrentHashMap<>();
+    private static final HudSyncStream<PoolSyncData> STREAM = new HudSyncStream<>(SYNC_INTERVAL_TICKS);
 
     private PoolHudSyncManager() {
     }
@@ -37,8 +36,7 @@ public final class PoolHudSyncManager {
         }
 
         UUID uuid = player.getUUID();
-        boolean first = !LAST_SENT.containsKey(uuid);
-        if (!first && player.tickCount % SYNC_INTERVAL_TICKS != 0) {
+        if (!STREAM.due(uuid, player.tickCount)) {
             return;
         }
 
@@ -47,16 +45,14 @@ public final class PoolHudSyncManager {
                 || levels.damagePool() > 0.05f
                 || levels.healPool() > 0.05f;
 
-        PoolSyncData snapshot = new PoolSyncData(
-                active,
-                Math.round(Math.max(0.0f, levels.damagePool()) * 10.0f),
-                Math.round(Math.max(0.0f, levels.healPool()) * 10.0f),
-                Math.round(Math.max(0.0f, levels.externalBridgePool()) * 10.0f)
-        );
+        int damage = Math.round(Math.max(0.0f, levels.damagePool()) * 10.0f);
+        int heal = Math.round(Math.max(0.0f, levels.healPool()) * 10.0f);
+        int external = Math.round(Math.max(0.0f, levels.externalBridgePool()) * 10.0f);
+        // The empty value is immutable. Test the encoded fields too: .05 rounds to 1 while inactive.
+        PoolSyncData snapshot = !active && damage == 0 && heal == 0 && external == 0
+                ? PoolSyncData.EMPTY : new PoolSyncData(active, damage, heal, external);
 
-        PoolSyncData prev = LAST_SENT.get(uuid);
-        if (!snapshot.equals(prev)) {
-            LAST_SENT.put(uuid, snapshot);
+        if (STREAM.changed(uuid, snapshot)) {
             PacketHandler.sendToPlayer(new PoolHudSyncPacket(snapshot), player);
         }
     }
@@ -64,12 +60,12 @@ public final class PoolHudSyncManager {
     @SubscribeEvent
     public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (!event.getEntity().level().isClientSide) {
-            LAST_SENT.remove(event.getEntity().getUUID());
+            STREAM.forget(event.getEntity().getUUID());
         }
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
-        LAST_SENT.clear();
+        STREAM.clear();
     }
 }

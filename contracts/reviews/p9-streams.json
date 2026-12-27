@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "common/chtholly/ChthollyHudSyncManager.java": {
+      "before": "9054bd8254a320d37677e27cd8c34dc6df128de7887fd5bfbd691d9ba635e342",
+      "after": "f483c3e85df9764923d741a0f7239424ddd55306eed74990f88b84e8d03a2f19"
+    },
+    "network/HudSyncStream.java": {
+      "before": null,
+      "after": "b82bc84af62b615c9a9e1e29e80caa633c8ac86de6dd1400c4194ed136c6ab0e"
+    },
+    "pool/PoolHudSyncManager.java": {
+      "before": "71e0473d765b11fc0817af8ee1609ccafe2f4fe4b420c8cdf07d03d1b56c22b5",
+      "after": "6617901e2c395aad7f297c16d0951b8949042ae96f153f914ab2408659aa0833"
+    }
+  }
+}

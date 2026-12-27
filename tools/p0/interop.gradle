@@ -79,6 +79,38 @@ tasks.matching { it.name in ['runGameTestServer', 'test'] }.configureEach {
     }
 }
 
+// The frozen P5 draw/queue traces also work in source checkouts without the original Git history.
+tasks.register('p9ClientCheck', Exec) {
+    group = 'verification'
+    description = 'Compare HUD draw commands and delayed arrow messages to the P5 client traces.'
+    doFirst {
+        environment 'JAVA_HOME', jdk.get().metadata.installationPath.asFile.absolutePath
+        commandLine py, 'tools/p9/replay.py', '--check'
+    }
+}
+
+// GuiGraphics initializes its unused tooltip stack via the game registry. Give ONLY this test
+// worker a minimal EMPTY sentinel. Never put it on any game, main or ordinary test classpath.
+def drawing = tasks.register('compileP9DrawingProbe', JavaCompile) {
+    source fileTree('tools/p9/drawing') { include '**/*.java' }
+    classpath = sourceSets.test.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('p689/drawing-classes')
+    options.compilerArgs.add('-proc:none')
+}
+tasks.register('p9DrawingTest', Test) {
+    group = 'verification'
+    description = 'Run the compiled HUD against Minecraft GuiGraphics with recorded fill and text calls.'
+    def probe = files(drawing.flatMap { it.destinationDirectory })
+    testClassesDirs = probe
+    classpath = probe + sourceSets.test.runtimeClasspath
+    include '**/HudDrawingTest.class'
+    useJUnitPlatform()
+}
+
+tasks.matching { it.name == 'p0Check' }.configureEach {
+    dependsOn 'p9ClientCheck', 'p9DrawingTest'
+}
+
 tasks.register('p0Interop') {
     group = 'verification'
     description = 'Check language boundaries and compare Java, Rust and optional C execution paths.'

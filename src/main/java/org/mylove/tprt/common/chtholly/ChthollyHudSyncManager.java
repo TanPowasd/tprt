@@ -16,11 +16,10 @@ import org.mylove.tprt.Modifiers.re.seniorious;
 import org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world;
 import org.mylove.tprt.Tprt;
 import org.mylove.tprt.network.ChthollyHudSyncPacket;
+import org.mylove.tprt.network.HudSyncStream;
 import org.mylove.tprt.network.PacketHandler;
 
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 「挚爱」(chtholly) 服务端统一状态调度与增量同步管理器:
@@ -35,7 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ChthollyHudSyncManager {
 
     private static final int SYNC_INTERVAL_TICKS = 4;
-    private static final Map<UUID, ChthollySyncData> LAST_SENT = new ConcurrentHashMap<>();
+    private static final HudSyncStream<ChthollySyncData> STREAM = new HudSyncStream<>(SYNC_INTERVAL_TICKS);
 
     private ChthollyHudSyncManager() {
     }
@@ -56,15 +55,12 @@ public final class ChthollyHudSyncManager {
         }
 
         UUID uuid = serverPlayer.getUUID();
-        boolean firstSync = !LAST_SENT.containsKey(uuid);
-        if (!firstSync && serverPlayer.tickCount % SYNC_INTERVAL_TICKS != 0) {
+        if (!STREAM.due(uuid, serverPlayer.tickCount)) {
             return;
         }
 
         ChthollySyncData snapshot = captureSnapshot(serverPlayer, serverLevel.getGameTime());
-        ChthollySyncData prev = LAST_SENT.get(uuid);
-        if (!snapshot.equals(prev)) {
-            LAST_SENT.put(uuid, snapshot);
+        if (STREAM.changed(uuid, snapshot)) {
             PacketHandler.sendToPlayer(new ChthollyHudSyncPacket(snapshot), serverPlayer);
         }
     }
@@ -120,13 +116,13 @@ public final class ChthollyHudSyncManager {
 
     private static void invalidatePlayer(Player player) {
         if (player != null) {
-            LAST_SENT.remove(player.getUUID());
+            STREAM.forget(player.getUUID());
         }
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
-        LAST_SENT.clear();
+        STREAM.clear();
         seniorious.clearServerState();
         elegy_of_world_end.clearServerState();
         even_as_the_sun_sets.clearServerState();

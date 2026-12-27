@@ -1,0 +1,13 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "client/PendingArrowVisuals.java": {
+      "before": null,
+      "after": "ea032576533de11a317831cd344c45e38ad6c9942633492ee2027beb81c3a20c"
+    },
+    "client/SoulArrowVisualClient.java": {
+      "before": "7ad82a1211bbebb55cf934fb15ced48b9421d93a334ae822d54834a02aab85fe",
+      "after": "03b693fdfdf92238405b17d9df5dc27d32ebb5092a28efdcc8b31bb4b8330296"
+    }
+  }
+}
