@@ -1,0 +1,13 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "Modifiers/re/WorldEndAnchor.java": {
+      "before": null,
+      "after": "bf8d31e61eef83ecdc0fe1647f57ea23243dc1351aaeec35479c517fb605ba2d"
+    },
+    "Modifiers/re/what_do_you_do_at_the_end_of_the_world.java": {
+      "before": "930a4962e411dab7c916151b52bbeaf9b481f852c9b5d1b2326677a669d6c831",
+      "after": "1d22717fdcdad6a1477dc28f0a244a12f6af3e372c7412bbd2b34488872aaeb3"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "compat/Cataclysm/Modifiers/ArrowReplacement.java": {
+      "before": null,
+      "after": "4da1b211a5be533ca0f6732b8c96bea918794ca15e61fce48cf3bb47685bdee5"
+    },
+    "compat/Cataclysm/Modifiers/CursedSpiritArrowModifier.java": {
+      "before": "bf0453be4385b8d2bfa6d8c0aef22a08e53b06fe31280597d59817ca9c7cdad0",
+      "after": "2cf6c5aa871c6654fffb5464db137d18e1d68ef8f52dcd3674ffa1c396d559ec"
+    },
+    "compat/Cataclysm/Modifiers/SoulArrowTracking.java": {
+      "before": null,
+      "after": "6466c15976d6877f1accfda925734cc23e29b273ff93f0b3338076a3ee857dea"
+    },
+    "compat/Cataclysm/Modifiers/Soul_puncture.java": {
+      "before": "f31d3106e305f4deca96623c7e8dd53fb0b6d27b4109f6ee64c1d1324a1b0e26",
+      "after": "4589d4dae768b1f23478e62a8713c000405cdd713a6fb25585af07ee4379acaf"
+    }
+  }
+}

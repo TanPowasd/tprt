@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "hooks/curio/CurioCombat.java": {
+      "before": null,
+      "after": "b8f6059d668df1a207d039c455a646b0d6daf0f1f64055172a68a5fb9f5a3b0b"
+    },
+    "hooks/curio/CurioDispatch.java": {
+      "before": null,
+      "after": "694d4bea7e42572b12f7c51e9c5f03011183cf57fc73cd7e8d260791beabfd6a"
+    },
+    "hooks/curio/TprtCurioEvents.java": {
+      "before": "34e07d913029edd6d9a481bc05bc6c75061a0a6a2d7eae081e0b4d45f91a197d",
+      "after": "7e27158b30eea39b9ed44e43517ae9cd0fc9dd7823e32110e450dfe14802e098"
+    }
+  }
+}

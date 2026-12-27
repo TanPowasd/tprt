@@ -1,21 +1,10 @@
 package org.mylove.tprt.Modifiers.re;
 
-import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
-import io.redspace.ironsspellbooks.network.SyncManaPacket;
-import io.redspace.ironsspellbooks.setup.PacketDistributor;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -29,20 +18,15 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.common.chtholly.ChthollyCombatHelper;
 import org.mylove.tprt.common.chtholly.ChthollySyncData;
+import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 import org.mylove.tprt.perf.cache.TprtEntityStateCache;
-import org.mylove.tprt.utils.ModListUtil;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
-import org.mylove.tprt.common.modifier.TprtAllInOneModifier;
 /*
   ============================================================
   终末挽歌 (elegy_of_world_end) —— 挚爱 (chtholly) · 法术书/魔导工具核心词条
@@ -67,7 +51,6 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
         return true;
     }
 
-
     // ===== 挽歌余音核心参数 =====
     public static final int ECHO_DURATION_TICKS = 5 * 20;            // 挽歌余音持续时间 (5 秒 = 100 ticks)
     public static final int ECHO_PULSE_INTERVAL_TICKS = 20;          // 余音每秒共振间隔 (1 秒 = 20 ticks)
@@ -79,8 +62,7 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
     public static final float MIN_MANA_RESTORE = 15.0f;              // 每次引爆保底恢复法力值
     public static final float MAX_MANA_RESTORE_RATIO = 0.35f;        // 单次引爆法力恢复上限占最大法力比例 (35%)
 
-    /** 每个玩家当前维持的挽歌余音目标表 (Player UUID -> (Target UUID -> ElegyMark)) */
-    private static final Map<UUID, Map<UUID, ElegyMark>> PLAYER_MARKS = new ConcurrentHashMap<>();
+    private static final ElegyMarks MARKS = new ElegyMarks();
 
     static {
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, false, LivingDamageEvent.class, elegy_of_world_end::onLivingDamage);
@@ -90,7 +72,7 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
     }
 
     public static void clearServerState() {
-        PLAYER_MARKS.clear();
+        MARKS.clear();
     }
 
     // ============================================================
@@ -117,21 +99,7 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
         if (attacker == null || attacker == target || !isWearingOrHoldingElegy(attacker)) return;
         if (!ChthollyCombatHelper.isValidHostileTarget(attacker, target)) return;
 
-        Map<UUID, ElegyMark> marks = PLAYER_MARKS.computeIfAbsent(attacker.getUUID(), k -> new ConcurrentHashMap<>());
-        ElegyMark mark = marks.get(target.getUUID());
-
-        // 若目标尚未带有「挽歌余音」, 可由法术/魔法伤害或手持终末挽歌载体（激光枪/炼金手套/暗黑魔杖等）直接烙印
-        if (mark == null) {
-            boolean canImprint = isCrossModSpellOrMagicDamage(source) || isHoldingElegyInHands(attacker);
-            if (!canImprint) return;
-            mark = new ElegyMark(target.getUUID());
-            marks.put(target.getUUID(), mark);
-            spawnMarkImprintParticles(target);
-        }
-
-        // 余音存在期间, 玩家对该目标造成的一切伤害 (法术/近战/远程/召唤物) 均将 40% 存入余音
-        // 伤害累积交由 onPlayerTick 与余音共振统一判定斩杀与引爆，避免在 LivingDamageEvent 中过早预判引爆导致面对锁血/阶段保护 Boss 时空爆
-        mark.store(dealt);
+        MARKS.store(attacker, target, source, dealt);
     }
 
     // ============================================================
@@ -143,111 +111,20 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
         Player player = event.player;
         if (player.level().isClientSide || !(player.level() instanceof ServerLevel serverLevel)) return;
 
-        Map<UUID, ElegyMark> marks = PLAYER_MARKS.get(player.getUUID());
-        if (marks == null || marks.isEmpty()) return;
-
-        if (!isWearingOrHoldingElegy(player) || !player.isAlive()) {
-            marks.clear();
-            return;
-        }
-
-        Iterator<Map.Entry<UUID, ElegyMark>> it = marks.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<UUID, ElegyMark> entry = it.next();
-            ElegyMark mark = entry.getValue();
-            Entity entity = serverLevel.getEntity(mark.targetUuid());
-            LivingEntity target = ChthollyCombatHelper.resolveLivingTarget(entity);
-            if (target == null || !target.isAlive() || target.isDeadOrDying()) {
-                it.remove();
-                continue;
-            }
-
-            mark.advanceTick();
-
-            // 斩杀线实时检测: 目标当前生命值 ≤ 已存余音伤害时立即全额引爆
-            if (mark.storedDamage() > 0.0f && target.getHealth() <= mark.storedDamage()) {
-                it.remove();
-                detonateEchoMark(player, target, mark);
-                continue;
-            }
-
-            // 5 秒到期: 一次性全额引爆
-            if (mark.expired()) {
-                it.remove();
-                detonateEchoMark(player, target, mark);
-                continue;
-            }
-
-            // 每满 1 秒 (20 ticks): 触发一次 30% 已存伤害的余音共振纯粹真伤
-            if (mark.pulseDue()) {
-                float pulseDamage = mark.consumePulse();
-                ChthollyCombatHelper.dealPureDamage(player, target, pulseDamage);
-                spawnPulseParticles(target);
-
-                // 共振后若目标跌入斩杀线则立即触发终末引爆
-                if (target.isAlive() && !target.isDeadOrDying() && target.getHealth() <= mark.storedDamage()) {
-                    it.remove();
-                    detonateEchoMark(player, target, mark);
-                }
-            }
-        }
-    }
-
-    /**
-     * 终末引爆: 一次性结算 100% 已存余音伤害的跨模组纯粹真伤, 并按引爆量回复玩家生命值与法力值
-     */
-    private static void detonateEchoMark(Player player, LivingEntity target, ElegyMark mark) {
-        if (mark.storedDamage() <= 0.0f) return;
-
-        float detonateDamage = mark.detonationDamage();
-        if (target.isAlive() && !target.isDeadOrDying()) {
-            ChthollyCombatHelper.dealPureDamage(player, target, detonateDamage);
-            spawnDetonateEffects(target);
-        }
-
-        rewardOwnerOnDetonate(player, detonateDamage);
-    }
-
-    private static void rewardOwnerOnDetonate(Player player, float detonateDamage) {
-        float healAmount = ElegyMark.healReward(detonateDamage);
-        if (healAmount > 0.0f && player.isAlive()) {
-            player.heal(healAmount);
-        }
-
-        if (ModListUtil.ISSLoaded && player.isAlive()) {
-            float manaAmount = ElegyMark.manaReward(detonateDamage);
-            IssManaBridge.restoreMana(player, manaAmount, MAX_MANA_RESTORE_RATIO);
-        }
+        MARKS.tick(player, serverLevel);
     }
 
     private static void onLivingDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (dead == null || dead.level().isClientSide || event.isCanceled()) return;
 
-        if (dead instanceof Player deadPlayer) {
-            PLAYER_MARKS.remove(deadPlayer.getUUID());
-        }
-
-        if (!(dead.level() instanceof ServerLevel serverLevel)) return;
-        MinecraftServer server = serverLevel.getServer();
-        UUID deadId = dead.getUUID();
-
-        // 若带余音的目标死亡, 仍为施法者（支持跨维度）返还余音已存伤害对应的生命与法力回温
-        for (Map.Entry<UUID, Map<UUID, ElegyMark>> entry : PLAYER_MARKS.entrySet()) {
-            ElegyMark removed = entry.getValue().remove(deadId);
-            if (removed != null && removed.storedDamage() > 0.0f) {
-                ServerPlayer owner = server.getPlayerList().getPlayer(entry.getKey());
-                if (owner != null && owner.isAlive()) {
-                    rewardOwnerOnDetonate(owner, removed.detonationDamage());
-                }
-            }
-        }
+        MARKS.onDeath(dead);
     }
 
     private static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         Player player = event.getEntity();
         if (player != null) {
-            PLAYER_MARKS.remove(player.getUUID());
+            MARKS.forget(player);
         }
     }
 
@@ -260,27 +137,7 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
 
     public static ElegyHudSnapshot getHudSnapshot(Player player) {
         boolean equipped = isWearingOrHoldingElegy(player);
-        Map<UUID, ElegyMark> marks = PLAYER_MARKS.get(player.getUUID());
-        if (!equipped || marks == null || marks.isEmpty()) {
-            return new ElegyHudSnapshot(equipped, 0, 0, 0);
-        }
-        int activeCount = marks.size();
-        float maxStored = 0.0f;
-        int maxRemainTicks = 0;
-        for (ElegyMark mark : marks.values()) {
-            if (mark.storedDamage() > maxStored) {
-                maxStored = mark.storedDamage();
-            }
-            if (mark.remainingTicks() > maxRemainTicks) {
-                maxRemainTicks = mark.remainingTicks();
-            }
-        }
-        return new ElegyHudSnapshot(
-                true,
-                activeCount,
-                Math.round(maxStored * 10.0f),
-                (maxRemainTicks + 19) / 20
-        );
+        return MARKS.snapshot(player, equipped);
     }
 
     public void addTooltip(@NotNull IToolStackView tool, @NotNull ModifierEntry modifier, @Nullable Player player,
@@ -312,6 +169,10 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
     // ============================================================
     //  跨模组法术伤害识别与槽位检测
     // ============================================================
+
+    static boolean canImprint(DamageSource source, Player attacker) {
+        return isCrossModSpellOrMagicDamage(source) || isHoldingElegyInHands(attacker);
+    }
 
     private static boolean isCrossModSpellOrMagicDamage(DamageSource source) {
         if (source == null) return false;
@@ -374,55 +235,4 @@ public class elegy_of_world_end extends TprtAllInOneModifier {
         return ChthollyCarrier.ELEGY.isPresentOn(stack);
     }
 
-    private static void spawnMarkImprintParticles(LivingEntity target) {
-        if (!(target.level() instanceof ServerLevel serverLevel)) return;
-        double cx = target.getX();
-        double cy = target.getY() + target.getBbHeight() * 0.6;
-        double cz = target.getZ();
-        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 12, 0.35, 0.35, 0.35, 0.03);
-        serverLevel.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 8, 0.3, 0.3, 0.3, 0.02);
-        serverLevel.playSound(null, cx, cy, cz, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.25f);
-    }
-
-    private static void spawnPulseParticles(LivingEntity target) {
-        if (!(target.level() instanceof ServerLevel serverLevel)) return;
-        double cx = target.getX();
-        double cy = target.getY() + target.getBbHeight() * 0.5;
-        double cz = target.getZ();
-        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 8, 0.3, 0.3, 0.3, 0.02);
-        serverLevel.sendParticles(ParticleTypes.NOTE, cx, cy + 0.6, cz, 3, 0.25, 0.15, 0.25, 0.5);
-    }
-
-    private static void spawnDetonateEffects(LivingEntity target) {
-        if (!(target.level() instanceof ServerLevel serverLevel)) return;
-        double cx = target.getX();
-        double cy = target.getY() + target.getBbHeight() * 0.5;
-        double cz = target.getZ();
-        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 24, 0.45, 0.45, 0.45, 0.08);
-        serverLevel.sendParticles(ParticleTypes.FLAME, cx, cy, cz, 18, 0.45, 0.45, 0.45, 0.06);
-        serverLevel.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 16, 0.4, 0.4, 0.4, 0.06);
-        serverLevel.playSound(null, cx, cy, cz, SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0f, 1.35f);
-    }
-
-    /** Iron's Spellbooks 法力恢复软桥接 (仅在 ISSLoaded 时调用, 避免硬依赖类加载崩溃) */
-    private static final class IssManaBridge {
-        static void restoreMana(Player player, float rawManaRestore, float maxRatioCap) {
-            try {
-                MagicData magicData = MagicData.getPlayerMagicData(player);
-                if (magicData == null) return;
-                float maxMana = 100.0f;
-                AttributeInstance maxManaAttr = player.getAttribute(AttributeRegistry.MAX_MANA.get());
-                if (maxManaAttr != null && maxManaAttr.getValue() > 0) {
-                    maxMana = (float) maxManaAttr.getValue();
-                }
-                float nextMana = ElegyMark.restoredMana(magicData.getMana(), rawManaRestore, maxMana, maxRatioCap);
-                magicData.setMana(nextMana);
-                // 修复: 同步服务端法力值到客户端，避免客户端法力条不同步与无法施法假象
-                if (player instanceof ServerPlayer serverPlayer) {
-                    PacketDistributor.sendToPlayer(serverPlayer, new SyncManaPacket(magicData));
-                }
-            } catch (Throwable ignored) {
-            }
-        }
-    }
 }

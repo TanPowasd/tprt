@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "Modifiers/re/ElegyEffects.java": {
+      "before": null,
+      "after": "299688c07e6c8063da3b1120df41bbc92980af1bac4d7c92751de02009564641"
+    },
+    "Modifiers/re/ElegyMarks.java": {
+      "before": null,
+      "after": "fc4e2a51c93163447a26a0cc59f7fddae5eaffc3d337cb22501bb194d9ba083f"
+    },
+    "Modifiers/re/elegy_of_world_end.java": {
+      "before": "8e6d0650021add3ebd1b38644a2ca751e8104022fc1625fe9c220ea3cbb14281",
+      "after": "1971cdc692f06e506ae459c7733efb398988ace6d9a02318fd5c369778286769"
+    }
+  }
+}
