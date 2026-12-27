@@ -1,0 +1,43 @@
+// Optional offline replay from a local save COPY. The mod's normal test world is independent.
+allprojects { p ->
+    p.afterEvaluate {
+        def copy = p.findProperty('p5Save')
+        if (!copy || !p.file("${copy}/level.dat").isFile()) throw new GradleException("Supply -Pp5Save=<world copy>")
+        def result = p.file('build/p5/replay.nbt')
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p5/java'))
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            systemProperty 'tprt.p5.save', p.file(copy).absolutePath
+            systemProperty 'tprt.p5.output', result.absolutePath
+            if (p.hasProperty('p5Expected')) {
+                systemProperty 'tprt.p5.expected', p.file(p.property('p5Expected')).absolutePath
+            }
+            if (p.findProperty('p5LoadWorld') == 'true') {
+                doFirst {
+                    // Each JVM gets its own world root. Forge may update chunks, player files and level.dat there.
+                    def base = p.file('build/p5/worlds')
+                    base.mkdirs()
+                    def fromSave = p.file(copy).toPath().toRealPath()
+                    if (base.toPath().toRealPath().startsWith(fromSave)) {
+                        throw new GradleException('Supply a separate world copy outside the replay output directory')
+                    }
+                    def universe = java.nio.file.Files.createTempDirectory(base.toPath(), 'replay-').toFile()
+                    def world = new File(universe, 'world')
+                    p.copy {
+                        from fromSave.toFile()
+                        into world
+                        exclude 'session.lock'
+                    }
+                    args '--universe', universe.absolutePath, '--world', 'world'
+                    systemProperty 'tprt.p5.world', world.absolutePath
+                }
+            }
+            doFirst {
+                result.parentFile.mkdirs()
+                java.nio.file.Files.deleteIfExists(result.toPath())
+            }
+            doLast {
+                if (!result.length()) throw new GradleException('P5 replay did not finish')
+            }
+        }
+    }
+}

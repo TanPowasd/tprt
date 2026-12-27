@@ -258,9 +258,83 @@ static int32_t cone_filter_indices_avx2(
     return matched;
 }
 
-__attribute__((target("avx2,fma")))
-static int32_t aim_cone_best_avx2(
+/* Match the original scalar evaluation tree. An FMA or a different sum order can change a tie. */
+__attribute__((target("avx2,no-fma")))
+static int32_t cone_best_prioritized_avx2(
         int32_t count,
+        const double* px, const double* py, const double* pz, const double* eye_y,
+        double tip_x, double tip_y, double tip_z,
+        double dir_x, double dir_y, double dir_z,
+        double min_dist, double max_dist, double cos_limit,
+        double angle_weight, double dist_weight
+) {
+    const __m256d one = _mm256_set1_pd(1.0);
+    const __m256d min_sq = _mm256_set1_pd(min_dist * min_dist);
+    const __m256d max_sq = _mm256_set1_pd(max_dist * max_dist);
+    const __m256d vx = _mm256_set1_pd(dir_x);
+    const __m256d vy = _mm256_set1_pd(dir_y);
+    const __m256d vz = _mm256_set1_pd(dir_z);
+    int32_t best_idx = -1;
+    double best_score = INFINITY;
+
+    for (int32_t next = 0; next < count;) {
+        /* For a partial last group, load the last four valid elements and mask earlier lanes. */
+        const int32_t i = next <= count - 4 ? next : count - 4;
+        const int fresh = 15 << (next - i);
+        next = i + 4;
+        const __m256d dx = _mm256_sub_pd(_mm256_loadu_pd(px + i), _mm256_set1_pd(tip_x));
+        const __m256d dy = _mm256_sub_pd(_mm256_loadu_pd(py + i), _mm256_set1_pd(tip_y));
+        const __m256d dz = _mm256_sub_pd(_mm256_loadu_pd(pz + i), _mm256_set1_pd(tip_z));
+        const __m256d xx = _mm256_mul_pd(dx, dx);
+        const __m256d zz = _mm256_mul_pd(dz, dz);
+        const __m256d len_sq = _mm256_add_pd(_mm256_add_pd(xx, _mm256_mul_pd(dy, dy)), zz);
+        /* Ordered rejection, as in the scalar '< min || > max' and '< cos * len' checks. */
+        __m256d valid = _mm256_and_pd(_mm256_cmp_pd(len_sq, min_sq, _CMP_NLT_UQ),
+                                      _mm256_cmp_pd(len_sq, max_sq, _CMP_NGT_UQ));
+        if (!(_mm256_movemask_pd(valid) & fresh)) continue;
+
+        const __m256d xdot = _mm256_mul_pd(dx, vx);
+        const __m256d zdot = _mm256_mul_pd(dz, vz);
+        const __m256d dot = _mm256_add_pd(_mm256_add_pd(xdot, _mm256_mul_pd(dy, vy)), zdot);
+        const __m256d len = _mm256_sqrt_pd(len_sq);
+        const __m256d limit = _mm256_mul_pd(_mm256_set1_pd(cos_limit), len);
+        valid = _mm256_and_pd(valid, _mm256_cmp_pd(dot, limit, _CMP_NLT_UQ));
+        if (!(_mm256_movemask_pd(valid) & fresh)) continue;
+
+        const __m256d edy = _mm256_sub_pd(_mm256_loadu_pd(eye_y + i), _mm256_set1_pd(tip_y));
+        const __m256d eye_sq = _mm256_add_pd(_mm256_add_pd(xx, _mm256_mul_pd(edy, edy)), zz);
+        const __m256d large = _mm256_cmp_pd(eye_sq, _mm256_set1_pd(1e-12), _CMP_GT_OQ);
+        const __m256d denom = _mm256_sqrt_pd(_mm256_blendv_pd(one, eye_sq, large));
+        const __m256d eye_dot = _mm256_add_pd(_mm256_add_pd(xdot, _mm256_mul_pd(edy, vy)), zdot);
+        __m256d norm = _mm256_div_pd(eye_dot, denom);
+        norm = _mm256_max_pd(_mm256_set1_pd(-1.0), _mm256_min_pd(one, norm));
+        norm = _mm256_blendv_pd(one, norm, large);
+
+        const __m256d angle = _mm256_mul_pd(_mm256_sub_pd(one, norm), _mm256_set1_pd(angle_weight));
+        const __m256d distance = _mm256_div_pd(len, _mm256_set1_pd(max_dist));
+        const __m256d scores = _mm256_add_pd(angle, _mm256_mul_pd(distance, _mm256_set1_pd(dist_weight)));
+        const __m256d better = _mm256_cmp_pd(scores, _mm256_set1_pd(best_score), _CMP_LT_OQ);
+        int mask = _mm256_movemask_pd(_mm256_and_pd(valid, better)) & fresh;
+        if (mask) {
+            double lanes[4];
+            _mm256_storeu_pd(lanes, scores);
+            /* Scan winning lanes in input order, preserving strict first-wins ties. */
+            do {
+                const int bit = __builtin_ctz((unsigned)mask);
+                if (lanes[bit] < best_score) {
+                    best_score = lanes[bit];
+                    best_idx = i + bit;
+                }
+                mask &= mask - 1;
+            } while (mask);
+        }
+    }
+    return best_idx;
+}
+
+__attribute__((target("avx2,fma"), always_inline))
+static inline int32_t aim_cone_best_groups(
+        int tighten_range, int32_t count,
         const double* px, const double* mid_y, const double* pz,
         double eye_x, double eye_y, double eye_z,
         double look_x, double look_y, double look_z,
@@ -346,6 +420,12 @@ static int32_t aim_cone_best_avx2(
             if (score < best_score) {
                 best_score = score;
                 best_idx = i + bit;
+                if (tighten_range) {
+                    /* acos is nonnegative, so a strict win requires arrow_len < 4 * best_score.
+                       Keep equality eligible, including rounding on the squared boundary. */
+                    const double radius = best_score * 4.0;
+                    v_max_range_sq = _mm256_min_pd(v_max_range_sq, _mm256_set1_pd(radius * radius));
+                }
             }
             mask &= mask - 1;
         }
@@ -378,6 +458,29 @@ static int32_t aim_cone_best_avx2(
         }
     }
     return best_idx;
+}
+
+/* Two specializations keep the small-batch loop free of dynamic range checks. */
+__attribute__((target("avx2,fma")))
+static int32_t aim_cone_best_avx2(
+        int32_t count,
+        const double* px, const double* mid_y, const double* pz,
+        double eye_x, double eye_y, double eye_z,
+        double look_x, double look_y, double look_z,
+        double cos_aim_cone,
+        double arrow_x, double arrow_y, double arrow_z,
+        double flight_x, double flight_y, double flight_z,
+        double cos_flight_cone,
+        double max_track_range
+) {
+    if (count < 128) {
+        return aim_cone_best_groups(0, count, px, mid_y, pz, eye_x, eye_y, eye_z,
+                look_x, look_y, look_z, cos_aim_cone, arrow_x, arrow_y, arrow_z,
+                flight_x, flight_y, flight_z, cos_flight_cone, max_track_range);
+    }
+    return aim_cone_best_groups(1, count, px, mid_y, pz, eye_x, eye_y, eye_z,
+            look_x, look_y, look_z, cos_aim_cone, arrow_x, arrow_y, arrow_z,
+            flight_x, flight_y, flight_z, cos_flight_cone, max_track_range);
 }
 
 __attribute__((target("avx2,fma")))
@@ -451,6 +554,14 @@ int32_t tprt_c_cone_best_prioritized(
     if (count <= 0 || !px || !py || !pz || !eye_y) {
         return -1;
     }
+#if TPRT_HAS_X86_SIMD_DISPATCH
+    if (count >= 16 && (tprt_c_ops_capability_flags() & 2) != 0) {
+        return cone_best_prioritized_avx2(
+                count, px, py, pz, eye_y, tip_x, tip_y, tip_z, dir_x, dir_y, dir_z,
+                min_dist, max_dist, cos_limit, angle_weight, dist_weight
+        );
+    }
+#endif
     return cone_best_prioritized_scalar(
             count, px, py, pz, eye_y, tip_x, tip_y, tip_z, dir_x, dir_y, dir_z,
             min_dist, max_dist, cos_limit, angle_weight, dist_weight

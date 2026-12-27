@@ -1,0 +1,18 @@
+// Opt-in Forge server measurements using the same packaged classes as the release matrix.
+allprojects { p ->
+    p.afterEvaluate {
+        if (!p.hasProperty('p5Jar')) throw new GradleException('Use tools/p5/packed.gradle with -Pp5Jar')
+        def report = p.file('build/p5/scene.json')
+        def sibling = p.findProperty('p5Other')
+        p.sourceSets.p0GameTest.java.srcDir(p.file(sibling ? 'tools/p5/scene-pair' : 'tools/p5/scene'))
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            minHeapSize = '2G'
+            maxHeapSize = '2G'
+            systemProperty 'tprt.p5.candidate', p.findProperty('p5Candidate') ?: 'false'
+            systemProperty 'tprt.p5.scene', report.absolutePath
+            if (sibling) systemProperty 'tprt.p5.other', p.file(sibling).absolutePath
+            doFirst { java.nio.file.Files.deleteIfExists(report.toPath()) }
+            doLast { if (!report.length()) throw new GradleException('Missing P5 scene measurements') }
+        }
+    }
+}

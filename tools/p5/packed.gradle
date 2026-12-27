@@ -1,0 +1,66 @@
+// Run the normal Forge test suite against an already built, reobfuscated release JAR.
+// Restore development names for ForgeGradle, with no compilation of the working main sources.
+allprojects { p ->
+    p.afterEvaluate {
+        def input = p.file(p.findProperty('p5Jar') ?: 'build/libs/' + p.tasks.named('jar').get().archiveFileName.get())
+        if (!input.isFile()) throw new GradleException("Build the release JAR first or supply -Pp5Jar=<file>")
+        // Use the same SRG_TO_MCP conversion as ForgeGradle's fg.deobf for mod dependencies.
+        def renamer = new File(p.gradle.gradleUserHomeDir,
+                'caches/forge_gradle/maven_downloader/net/minecraftforge/installertools/1.4.4/installertools-1.4.4-fatjar.jar')
+        def mc = p.property('minecraft_version')
+        def date = p.property('mapping_version').split('-')[0]
+        def mcp = new File(p.gradle.gradleUserHomeDir,
+                "caches/parchmentgradle/org/parchmentmc/data/parchment-${mc}/${date}/parchment-${mc}-${date}.zip")
+        if (!renamer.isFile() || !mcp.isFile()) throw new GradleException("Build the mod and its mapped dependencies first")
+        def work = p.file('build/p5/packed')
+        def mapped = new File(work, 'mapped.jar')
+        def classes = new File(work, 'classes')
+        def resources = new File(work, 'resources')
+        def mapping = p.file('build/createSrgToMcp/output.srg')
+        def remap = p.tasks.register('p5MapRelease', JavaExec) {
+            dependsOn 'createSrgToMcp'
+            inputs.files(input, mcp, renamer)
+            outputs.file(mapped)
+            classpath = p.files(renamer)
+            mainClass.set('net.minecraftforge.installertools.ConsoleTool')
+            args '--task', 'SRG_TO_MCP', '--input', input, '--output', mapped, '--mcp', mcp, '--strip-signatures'
+            doFirst { work.mkdirs() }
+        }
+        def unpack = p.tasks.register('p5UnpackRelease', Sync) {
+            dependsOn remap
+            from(p.zipTree(mapped)) { include '**/*.class' }
+            into classes
+        }
+        def assets = p.tasks.register('p5ReleaseResources', Sync) {
+            from(p.zipTree(input)) { exclude '**/*.class' }
+            into resources
+        }
+        p.sourceSets.main.java.destinationDirectory.set(classes)
+        p.sourceSets.main.output.resourcesDir = resources
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p5/packed'))
+        p.tasks.named('compileJava').configure {
+            dependsOn unpack
+            enabled = false
+        }
+        p.tasks.named('processResources').configure {
+            dependsOn assets
+            enabled = false
+        }
+        p.tasks.named('jar').configure {
+            doFirst { throw new GradleException('Run packed tests separately from jar') }
+        }
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            dependsOn unpack, assets
+            systemProperty 'mixin.env.remapRefMap', 'true'
+            systemProperty 'mixin.env.refMapRemappingFile', mapping.absolutePath
+            systemProperty 'tprt.p5.packed', work.absolutePath
+            doFirst {
+                logger.lifecycle('P5 release input ' + input)
+                if (classpath.files.contains(p.file('build/classes/java/main')) ||
+                        classpath.files.contains(p.file('build/resources/main'))) {
+                    throw new GradleException('Working tree output present in packed test classpath')
+                }
+            }
+        }
+    }
+}

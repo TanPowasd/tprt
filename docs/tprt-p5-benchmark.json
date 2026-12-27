@@ -1,0 +1,4070 @@
+{
+  "platform": {
+    "os": "Windows 11 x86-64",
+    "cpu": "Ryzen 9 9950X3D",
+    "jdk": "17.0.12",
+    "rustc": "1.99.0",
+    "gcc": "15.2.0",
+    "minecraft": "1.20.1",
+    "forgeBench": "47.3.38"
+  },
+  "releaseMatrix": {
+    "sha256": {
+      "p4": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "p5": "8a4776fb9d9b93905a43512e03b9274f1e9ddeafde4093a3364e86af69698312"
+    },
+    "profiles": {
+      "default": {
+        "passed": 39,
+        "backend": "rust-jni",
+        "saveReplay": true,
+        "worldReplay": true,
+        "modifiers": 130,
+        "materials": 19,
+        "recipes": 238
+      },
+      "minimal": {
+        "passed": 38,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "modifiers": 81,
+        "materials": 5,
+        "recipes": 119
+      },
+      "forced": {
+        "passed": 38,
+        "backend": "java-fallback",
+        "saveReplay": false,
+        "modifiers": 139,
+        "materials": 19,
+        "recipes": 239
+      },
+      "extended": {
+        "passed": 42,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "modifiers": 209,
+        "materials": 37,
+        "recipes": 352
+      }
+    },
+    "observed": 209,
+    "tracked": 214
+  },
+  "binary": {
+    "modifierClassFiles": 160,
+    "resources": 1257,
+    "publicAPIs": [
+      "common.modifier.TprtAllInOneModifier",
+      "common.modifier.TprtAllInOneModifier$HookBindingPlan",
+      "pool.EntityPoolManager"
+    ],
+    "classes": {
+      "original": 414,
+      "release": 417,
+      "identical": 401,
+      "relocated": [
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$ApiReverseIndex$1.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$ApiReverseIndex$2.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$ApiReverseIndex$3.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$ApiReverseIndex$InterfaceBytecodeMeta.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$ApiReverseIndex.class"
+      ],
+      "new": [
+        "org/mylove/tprt/common/modifier/HookBridgeCompiler.class",
+        "org/mylove/tprt/pool/PoolPolicyCollector.class",
+        "org/mylove/tprt/pool/PoolTickBatch.class"
+      ],
+      "changed": [
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$1.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$HookBindingPlan$BridgeKey.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$HookBindingPlan.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier$MethodSignature.class",
+        "org/mylove/tprt/common/modifier/TprtAllInOneModifier.class",
+        "org/mylove/tprt/pool/EntityPoolManager$EntityRuntimeMeta.class",
+        "org/mylove/tprt/pool/EntityPoolManager$SourceTuple.class",
+        "org/mylove/tprt/pool/EntityPoolManager.class"
+      ]
+    },
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "8a4776fb9d9b93905a43512e03b9274f1e9ddeafde4093a3364e86af69698312"
+    },
+    "routes": {
+      "java": {
+        "flags": 0,
+        "batches": 11776,
+        "winnersPerInput": 2,
+        "paths": [
+          "heap",
+          "direct"
+        ],
+        "sha256": "1c54858ab0e9a518f202404d6edef6e4acea6b73c26dc98daa6c931195f09a99",
+        "existingDifferencesFromJava": {
+          "homing": 0,
+          "priority": 0
+        }
+      },
+      "rust": {
+        "flags": 8,
+        "batches": 11776,
+        "winnersPerInput": 2,
+        "paths": [
+          "heap",
+          "direct"
+        ],
+        "sha256": "1c54858ab0e9a518f202404d6edef6e4acea6b73c26dc98daa6c931195f09a99",
+        "existingDifferencesFromJava": {
+          "homing": 0,
+          "priority": 0
+        }
+      },
+      "packaged": {
+        "flags": 15,
+        "batches": 11776,
+        "winnersPerInput": 2,
+        "paths": [
+          "heap",
+          "direct"
+        ],
+        "sha256": "e4d483ed7003ca49ec80605d51ccfee85ce62e5db0ee317ebc71a0b7327ddb80",
+        "existingDifferencesFromJava": {
+          "homing": 1038,
+          "priority": 0
+        }
+      }
+    }
+  },
+  "timingBuild": {
+    "sha256": "becc24c9567be80b51080a5629cf67ecb338ad25a56952ad9e71ae14709711e9",
+    "nativeTextSha256": "f845661f31e82eb9787cd38470a8f9716048ccd5356e2ab10adf88520f3338f3",
+    "releaseNativeTextIdentical": true,
+    "candidateSourceChange": "Rust-only scan specialization, not compiled in the C-linked artifact"
+  },
+  "independent": {
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "becc24c9567be80b51080a5629cf67ecb338ad25a56952ad9e71ae14709711e9"
+    },
+    "unit": "ns per batch",
+    "columns": [
+      "p50",
+      "p95"
+    ],
+    "warmup": 32,
+    "samples": 41,
+    "jvms": 21,
+    "trials": [
+      [
+        "reference",
+        "repeat",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "repeat",
+        "reference"
+      ],
+      [
+        "reference",
+        "candidate",
+        "repeat"
+      ],
+      [
+        "candidate",
+        "reference",
+        "repeat"
+      ],
+      [
+        "repeat",
+        "candidate",
+        "reference"
+      ],
+      [
+        "repeat",
+        "reference",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "repeat",
+        "reference"
+      ]
+    ],
+    "results": {
+      "absent/1": {
+        "reference": [
+          390.23,
+          496.19
+        ],
+        "repeat": [
+          549.02,
+          621.29
+        ],
+        "candidate": [
+          233.98,
+          279.98
+        ],
+        "changePct": [
+          -40.04,
+          -43.57
+        ],
+        "repeatP95DriftPct": 71.14,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "absent/2048": {
+        "reference": [
+          5243.75,
+          6431.25
+        ],
+        "repeat": [
+          6900.0,
+          8575.0
+        ],
+        "candidate": [
+          6256.25,
+          6831.25
+        ],
+        "changePct": [
+          19.31,
+          6.22
+        ],
+        "repeatP95DriftPct": 64.5,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "absent/256": {
+        "reference": [
+          1017.19,
+          1363.28
+        ],
+        "repeat": [
+          1432.81,
+          1620.31
+        ],
+        "candidate": [
+          867.97,
+          1014.84
+        ],
+        "changePct": [
+          -14.67,
+          -25.56
+        ],
+        "repeatP95DriftPct": 78.97,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "absent/32": {
+        "reference": [
+          510.25,
+          634.28
+        ],
+        "repeat": [
+          637.7,
+          690.62
+        ],
+        "candidate": [
+          224.22,
+          275.1
+        ],
+        "changePct": [
+          -56.06,
+          -56.63
+        ],
+        "repeatP95DriftPct": 19.3,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-dense/16": {
+        "reference": [
+          260.85,
+          278.63
+        ],
+        "repeat": [
+          263.18,
+          278.0
+        ],
+        "candidate": [
+          203.78,
+          217.46
+        ],
+        "changePct": [
+          -21.88,
+          -21.95
+        ],
+        "repeatP95DriftPct": 19.86,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-dense/2048": {
+        "reference": [
+          14331.25,
+          15707.81
+        ],
+        "repeat": [
+          12660.94,
+          15695.31
+        ],
+        "candidate": [
+          4893.75,
+          6393.75
+        ],
+        "changePct": [
+          -65.85,
+          -59.3
+        ],
+        "repeatP95DriftPct": 13.71,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-dense/512": {
+        "reference": [
+          3524.61,
+          3943.75
+        ],
+        "repeat": [
+          3431.64,
+          3960.55
+        ],
+        "candidate": [
+          1450.78,
+          1774.61
+        ],
+        "changePct": [
+          -58.84,
+          -55.0
+        ],
+        "repeatP95DriftPct": 9.85,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-dense/64": {
+        "reference": [
+          584.03,
+          641.06
+        ],
+        "repeat": [
+          579.74,
+          612.16
+        ],
+        "candidate": [
+          322.17,
+          354.35
+        ],
+        "changePct": [
+          -44.84,
+          -44.72
+        ],
+        "repeatP95DriftPct": 19.74,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-mixed/16": {
+        "reference": [
+          246.45,
+          254.1
+        ],
+        "repeat": [
+          249.15,
+          263.05
+        ],
+        "candidate": [
+          200.31,
+          228.14
+        ],
+        "changePct": [
+          -18.72,
+          -10.22
+        ],
+        "repeatP95DriftPct": 21.58,
+        "fasterMedianRounds": 6,
+        "needsReview": false
+      },
+      "priority-pack-mixed/2048": {
+        "reference": [
+          20076.56,
+          21570.31
+        ],
+        "repeat": [
+          20684.38,
+          21837.5
+        ],
+        "candidate": [
+          4528.12,
+          5925.0
+        ],
+        "changePct": [
+          -77.45,
+          -72.53
+        ],
+        "repeatP95DriftPct": 10.72,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-mixed/512": {
+        "reference": [
+          2766.41,
+          2962.89
+        ],
+        "repeat": [
+          2667.97,
+          3262.89
+        ],
+        "candidate": [
+          1251.17,
+          1589.45
+        ],
+        "changePct": [
+          -54.77,
+          -46.35
+        ],
+        "repeatP95DriftPct": 30.82,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-mixed/64": {
+        "reference": [
+          418.65,
+          506.49
+        ],
+        "repeat": [
+          495.75,
+          527.78
+        ],
+        "candidate": [
+          321.04,
+          382.28
+        ],
+        "changePct": [
+          -23.32,
+          -24.52
+        ],
+        "repeatP95DriftPct": 25.32,
+        "fasterMedianRounds": 6,
+        "needsReview": false
+      },
+      "priority-pack-sparse/16": {
+        "reference": [
+          176.66,
+          215.76
+        ],
+        "repeat": [
+          210.68,
+          223.22
+        ],
+        "candidate": [
+          185.58,
+          204.5
+        ],
+        "changePct": [
+          5.05,
+          -5.22
+        ],
+        "repeatP95DriftPct": 39.24,
+        "fasterMedianRounds": 5,
+        "needsReview": false
+      },
+      "priority-pack-sparse/2048": {
+        "reference": [
+          11504.69,
+          12206.25
+        ],
+        "repeat": [
+          11153.12,
+          11789.06
+        ],
+        "candidate": [
+          3575.0,
+          5671.88
+        ],
+        "changePct": [
+          -68.93,
+          -53.53
+        ],
+        "repeatP95DriftPct": 21.35,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-sparse/512": {
+        "reference": [
+          2007.42,
+          2129.69
+        ],
+        "repeat": [
+          1769.14,
+          1957.42
+        ],
+        "candidate": [
+          975.78,
+          1282.81
+        ],
+        "changePct": [
+          -51.39,
+          -39.77
+        ],
+        "repeatP95DriftPct": 24.59,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-pack-sparse/64": {
+        "reference": [
+          356.2,
+          408.4
+        ],
+        "repeat": [
+          390.67,
+          416.26
+        ],
+        "candidate": [
+          273.24,
+          302.73
+        ],
+        "changePct": [
+          -23.29,
+          -25.87
+        ],
+        "repeatP95DriftPct": 28.34,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-dense/16": {
+        "reference": [
+          211.23,
+          232.02
+        ],
+        "repeat": [
+          216.77,
+          231.69
+        ],
+        "candidate": [
+          164.31,
+          198.19
+        ],
+        "changePct": [
+          -22.21,
+          -14.58
+        ],
+        "repeatP95DriftPct": 4.18,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-dense/2048": {
+        "reference": [
+          11114.06,
+          11575.0
+        ],
+        "repeat": [
+          11185.94,
+          11821.88
+        ],
+        "candidate": [
+          2484.38,
+          3039.06
+        ],
+        "changePct": [
+          -77.65,
+          -73.74
+        ],
+        "repeatP95DriftPct": 4.69,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-dense/512": {
+        "reference": [
+          2579.3,
+          2872.27
+        ],
+        "repeat": [
+          2862.89,
+          3077.34
+        ],
+        "candidate": [
+          760.94,
+          860.55
+        ],
+        "changePct": [
+          -70.5,
+          -70.04
+        ],
+        "repeatP95DriftPct": 20.21,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-dense/64": {
+        "reference": [
+          406.35,
+          484.67
+        ],
+        "repeat": [
+          461.67,
+          486.38
+        ],
+        "candidate": [
+          238.92,
+          271.44
+        ],
+        "changePct": [
+          -41.2,
+          -43.99
+        ],
+        "repeatP95DriftPct": 11.38,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-mixed/16": {
+        "reference": [
+          179.3,
+          200.74
+        ],
+        "repeat": [
+          192.71,
+          204.21
+        ],
+        "candidate": [
+          156.15,
+          180.85
+        ],
+        "changePct": [
+          -12.91,
+          -9.91
+        ],
+        "repeatP95DriftPct": 16.52,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-mixed/2048": {
+        "reference": [
+          17062.5,
+          17610.94
+        ],
+        "repeat": [
+          17645.31,
+          18864.06
+        ],
+        "candidate": [
+          2825.0,
+          3125.0
+        ],
+        "changePct": [
+          -83.44,
+          -82.26
+        ],
+        "repeatP95DriftPct": 10.45,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-mixed/512": {
+        "reference": [
+          1848.83,
+          1987.11
+        ],
+        "repeat": [
+          1873.83,
+          2061.72
+        ],
+        "candidate": [
+          757.42,
+          836.72
+        ],
+        "changePct": [
+          -59.03,
+          -57.89
+        ],
+        "repeatP95DriftPct": 51.92,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-mixed/64": {
+        "reference": [
+          323.29,
+          378.61
+        ],
+        "repeat": [
+          361.28,
+          388.92
+        ],
+        "candidate": [
+          207.57,
+          246.04
+        ],
+        "changePct": [
+          -35.79,
+          -35.01
+        ],
+        "repeatP95DriftPct": 15.99,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-sparse/16": {
+        "reference": [
+          144.45,
+          173.03
+        ],
+        "repeat": [
+          169.86,
+          181.03
+        ],
+        "candidate": [
+          151.72,
+          169.15
+        ],
+        "changePct": [
+          5.03,
+          -2.24
+        ],
+        "repeatP95DriftPct": 34.37,
+        "fasterMedianRounds": 5,
+        "needsReview": false
+      },
+      "priority-score-sparse/2048": {
+        "reference": [
+          7840.62,
+          8373.44
+        ],
+        "repeat": [
+          7040.62,
+          7662.5
+        ],
+        "candidate": [
+          1282.81,
+          1920.31
+        ],
+        "changePct": [
+          -83.64,
+          -77.07
+        ],
+        "repeatP95DriftPct": 32.12,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-sparse/512": {
+        "reference": [
+          1000.0,
+          1159.77
+        ],
+        "repeat": [
+          966.41,
+          1131.25
+        ],
+        "candidate": [
+          429.3,
+          587.89
+        ],
+        "changePct": [
+          -57.07,
+          -49.31
+        ],
+        "repeatP95DriftPct": 19.01,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "priority-score-sparse/64": {
+        "reference": [
+          245.31,
+          275.0
+        ],
+        "repeat": [
+          256.88,
+          272.12
+        ],
+        "candidate": [
+          181.54,
+          207.52
+        ],
+        "changePct": [
+          -26.0,
+          -24.54
+        ],
+        "repeatP95DriftPct": 23.55,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "settle/1": {
+        "reference": [
+          460.25,
+          577.25
+        ],
+        "repeat": [
+          507.62,
+          622.36
+        ],
+        "candidate": [
+          234.18,
+          268.36
+        ],
+        "changePct": [
+          -49.12,
+          -53.51
+        ],
+        "repeatP95DriftPct": 76.11,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "settle/2048": {
+        "reference": [
+          33456.25,
+          53775.0
+        ],
+        "repeat": [
+          50487.5,
+          63600.0
+        ],
+        "candidate": [
+          35312.5,
+          55893.75
+        ],
+        "changePct": [
+          5.55,
+          3.94
+        ],
+        "repeatP95DriftPct": 40.92,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "settle/256": {
+        "reference": [
+          4373.44,
+          7407.81
+        ],
+        "repeat": [
+          5942.19,
+          7512.5
+        ],
+        "candidate": [
+          6478.12,
+          7107.03
+        ],
+        "changePct": [
+          48.12,
+          -4.06
+        ],
+        "repeatP95DriftPct": 39.22,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "settle/32": {
+        "reference": [
+          821.19,
+          1313.09
+        ],
+        "repeat": [
+          1301.95,
+          1450.88
+        ],
+        "candidate": [
+          620.61,
+          1022.56
+        ],
+        "changePct": [
+          -24.43,
+          -22.13
+        ],
+        "repeatP95DriftPct": 18.96,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-dense/12": {
+        "reference": [
+          251.85,
+          267.29
+        ],
+        "repeat": [
+          254.59,
+          264.18
+        ],
+        "candidate": [
+          214.05,
+          252.05
+        ],
+        "changePct": [
+          -15.01,
+          -5.7
+        ],
+        "repeatP95DriftPct": 23.66,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "soul-pack-dense/2048": {
+        "reference": [
+          15896.88,
+          20620.31
+        ],
+        "repeat": [
+          18825.0,
+          21412.5
+        ],
+        "candidate": [
+          6584.38,
+          8918.75
+        ],
+        "changePct": [
+          -58.58,
+          -56.75
+        ],
+        "repeatP95DriftPct": 8.1,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-dense/512": {
+        "reference": [
+          4943.75,
+          5512.89
+        ],
+        "repeat": [
+          3895.7,
+          5536.33
+        ],
+        "candidate": [
+          2899.22,
+          2949.22
+        ],
+        "changePct": [
+          -41.36,
+          -46.5
+        ],
+        "repeatP95DriftPct": 19.03,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-dense/64": {
+        "reference": [
+          774.37,
+          808.15
+        ],
+        "repeat": [
+          740.87,
+          801.37
+        ],
+        "candidate": [
+          631.3,
+          789.79
+        ],
+        "changePct": [
+          -18.48,
+          -2.27
+        ],
+        "repeatP95DriftPct": 21.23,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      },
+      "soul-pack-mixed/12": {
+        "reference": [
+          207.63,
+          227.34
+        ],
+        "repeat": [
+          210.8,
+          231.64
+        ],
+        "candidate": [
+          190.51,
+          206.52
+        ],
+        "changePct": [
+          -8.25,
+          -9.16
+        ],
+        "repeatP95DriftPct": 31.52,
+        "fasterMedianRounds": 2,
+        "needsReview": false
+      },
+      "soul-pack-mixed/127": {
+        "reference": [
+          916.09,
+          1066.67
+        ],
+        "repeat": [
+          934.21,
+          1063.37
+        ],
+        "candidate": [
+          1006.4,
+          1068.51
+        ],
+        "changePct": [
+          9.86,
+          0.17
+        ],
+        "repeatP95DriftPct": 14.4,
+        "fasterMedianRounds": 5,
+        "needsReview": false
+      },
+      "soul-pack-mixed/128": {
+        "reference": [
+          844.43,
+          1018.55
+        ],
+        "repeat": [
+          886.82,
+          985.84
+        ],
+        "candidate": [
+          617.58,
+          717.77
+        ],
+        "changePct": [
+          -26.86,
+          -29.53
+        ],
+        "repeatP95DriftPct": 24.65,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-mixed/129": {
+        "reference": [
+          913.78,
+          1042.91
+        ],
+        "repeat": [
+          930.91,
+          1020.67
+        ],
+        "candidate": [
+          689.07,
+          864.37
+        ],
+        "changePct": [
+          -24.59,
+          -17.12
+        ],
+        "repeatP95DriftPct": 21.23,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-mixed/2048": {
+        "reference": [
+          12165.62,
+          15421.88
+        ],
+        "repeat": [
+          12973.44,
+          14179.69
+        ],
+        "candidate": [
+          5567.19,
+          7640.62
+        ],
+        "changePct": [
+          -54.24,
+          -50.46
+        ],
+        "repeatP95DriftPct": 20.94,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-mixed/512": {
+        "reference": [
+          2682.81,
+          3137.5
+        ],
+        "repeat": [
+          3513.28,
+          3684.77
+        ],
+        "candidate": [
+          1642.58,
+          2060.16
+        ],
+        "changePct": [
+          -38.77,
+          -34.34
+        ],
+        "repeatP95DriftPct": 21.94,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-mixed/64": {
+        "reference": [
+          543.02,
+          577.73
+        ],
+        "repeat": [
+          539.01,
+          579.79
+        ],
+        "candidate": [
+          567.29,
+          582.76
+        ],
+        "changePct": [
+          4.47,
+          0.87
+        ],
+        "repeatP95DriftPct": 22.09,
+        "fasterMedianRounds": 1,
+        "needsReview": false
+      },
+      "soul-pack-sparse/12": {
+        "reference": [
+          145.1,
+          179.4
+        ],
+        "repeat": [
+          172.45,
+          185.17
+        ],
+        "candidate": [
+          154.02,
+          166.72
+        ],
+        "changePct": [
+          6.15,
+          -7.07
+        ],
+        "repeatP95DriftPct": 8.59,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      },
+      "soul-pack-sparse/2048": {
+        "reference": [
+          5298.44,
+          6548.44
+        ],
+        "repeat": [
+          5640.62,
+          6321.88
+        ],
+        "candidate": [
+          3521.88,
+          4762.5
+        ],
+        "changePct": [
+          -33.53,
+          -27.27
+        ],
+        "repeatP95DriftPct": 22.83,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-sparse/512": {
+        "reference": [
+          1582.81,
+          1670.31
+        ],
+        "repeat": [
+          1514.06,
+          1716.41
+        ],
+        "candidate": [
+          1094.14,
+          1392.58
+        ],
+        "changePct": [
+          -30.87,
+          -16.63
+        ],
+        "repeatP95DriftPct": 32.69,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-pack-sparse/64": {
+        "reference": [
+          313.18,
+          339.65
+        ],
+        "repeat": [
+          313.62,
+          340.04
+        ],
+        "candidate": [
+          253.27,
+          328.76
+        ],
+        "changePct": [
+          -19.13,
+          -3.21
+        ],
+        "repeatP95DriftPct": 48.7,
+        "fasterMedianRounds": 2,
+        "needsReview": false
+      },
+      "soul-score-dense/12": {
+        "reference": [
+          231.42,
+          241.87
+        ],
+        "repeat": [
+          228.91,
+          244.59
+        ],
+        "candidate": [
+          194.48,
+          238.82
+        ],
+        "changePct": [
+          -15.96,
+          -1.26
+        ],
+        "repeatP95DriftPct": 27.78,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "soul-score-dense/2048": {
+        "reference": [
+          15832.81,
+          18946.88
+        ],
+        "repeat": [
+          17701.56,
+          19204.69
+        ],
+        "candidate": [
+          5653.12,
+          7148.44
+        ],
+        "changePct": [
+          -64.29,
+          -62.27
+        ],
+        "repeatP95DriftPct": 14.57,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-dense/512": {
+        "reference": [
+          4857.03,
+          4984.77
+        ],
+        "repeat": [
+          4708.2,
+          5008.98
+        ],
+        "candidate": [
+          2219.92,
+          2373.05
+        ],
+        "changePct": [
+          -54.29,
+          -52.39
+        ],
+        "repeatP95DriftPct": 19.8,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-dense/64": {
+        "reference": [
+          653.47,
+          719.48
+        ],
+        "repeat": [
+          631.79,
+          721.73
+        ],
+        "candidate": [
+          540.33,
+          715.04
+        ],
+        "changePct": [
+          -17.31,
+          -0.62
+        ],
+        "repeatP95DriftPct": 9.65,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      },
+      "soul-score-mixed/12": {
+        "reference": [
+          196.43,
+          206.12
+        ],
+        "repeat": [
+          194.75,
+          207.57
+        ],
+        "candidate": [
+          199.1,
+          200.26
+        ],
+        "changePct": [
+          1.36,
+          -2.84
+        ],
+        "repeatP95DriftPct": 21.14,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      },
+      "soul-score-mixed/127": {
+        "reference": [
+          871.9,
+          900.78
+        ],
+        "repeat": [
+          867.64,
+          905.72
+        ],
+        "candidate": [
+          740.21,
+          905.14
+        ],
+        "changePct": [
+          -15.1,
+          0.48
+        ],
+        "repeatP95DriftPct": 7.86,
+        "fasterMedianRounds": 4,
+        "needsReview": false
+      },
+      "soul-score-mixed/128": {
+        "reference": [
+          727.93,
+          859.57
+        ],
+        "repeat": [
+          827.44,
+          879.69
+        ],
+        "candidate": [
+          483.69,
+          638.48
+        ],
+        "changePct": [
+          -33.55,
+          -25.72
+        ],
+        "repeatP95DriftPct": 8.38,
+        "fasterMedianRounds": 6,
+        "needsReview": false
+      },
+      "soul-score-mixed/129": {
+        "reference": [
+          702.76,
+          886.32
+        ],
+        "repeat": [
+          802.85,
+          890.85
+        ],
+        "candidate": [
+          575.3,
+          704.72
+        ],
+        "changePct": [
+          -18.14,
+          -20.49
+        ],
+        "repeatP95DriftPct": 7.94,
+        "fasterMedianRounds": 6,
+        "needsReview": false
+      },
+      "soul-score-mixed/2048": {
+        "reference": [
+          11896.88,
+          12817.19
+        ],
+        "repeat": [
+          9631.25,
+          12129.69
+        ],
+        "candidate": [
+          3517.19,
+          5079.69
+        ],
+        "changePct": [
+          -70.44,
+          -60.37
+        ],
+        "repeatP95DriftPct": 18.63,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-mixed/512": {
+        "reference": [
+          2897.27,
+          3057.42
+        ],
+        "repeat": [
+          3028.12,
+          3093.36
+        ],
+        "candidate": [
+          1287.5,
+          1762.11
+        ],
+        "changePct": [
+          -55.56,
+          -42.37
+        ],
+        "repeatP95DriftPct": 23.99,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-mixed/64": {
+        "reference": [
+          456.01,
+          495.8
+        ],
+        "repeat": [
+          481.79,
+          498.34
+        ],
+        "candidate": [
+          384.86,
+          495.85
+        ],
+        "changePct": [
+          -15.6,
+          0.01
+        ],
+        "repeatP95DriftPct": 15.41,
+        "fasterMedianRounds": 2,
+        "needsReview": false
+      },
+      "soul-score-sparse/12": {
+        "reference": [
+          128.88,
+          153.21
+        ],
+        "repeat": [
+          149.49,
+          158.39
+        ],
+        "candidate": [
+          133.65,
+          153.9
+        ],
+        "changePct": [
+          3.7,
+          0.45
+        ],
+        "repeatP95DriftPct": 9.21,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      },
+      "soul-score-sparse/2048": {
+        "reference": [
+          2973.44,
+          4160.94
+        ],
+        "repeat": [
+          3984.38,
+          4303.12
+        ],
+        "candidate": [
+          2067.19,
+          2964.06
+        ],
+        "changePct": [
+          -30.48,
+          -28.76
+        ],
+        "repeatP95DriftPct": 21.76,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-sparse/512": {
+        "reference": [
+          1047.27,
+          1091.8
+        ],
+        "repeat": [
+          960.94,
+          1067.19
+        ],
+        "candidate": [
+          719.92,
+          924.61
+        ],
+        "changePct": [
+          -31.26,
+          -15.31
+        ],
+        "repeatP95DriftPct": 17.19,
+        "fasterMedianRounds": 7,
+        "needsReview": false
+      },
+      "soul-score-sparse/64": {
+        "reference": [
+          188.09,
+          239.5
+        ],
+        "repeat": [
+          234.13,
+          248.19
+        ],
+        "candidate": [
+          204.39,
+          243.55
+        ],
+        "changePct": [
+          8.67,
+          1.69
+        ],
+        "repeatP95DriftPct": 17.03,
+        "fasterMedianRounds": 3,
+        "needsReview": false
+      }
+    }
+  },
+  "paired": {
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "becc24c9567be80b51080a5629cf67ecb338ad25a56952ad9e71ae14709711e9"
+    },
+    "unit": "ns per batch",
+    "columns": [
+      "p50",
+      "p95"
+    ],
+    "warmup": 32,
+    "samples": 41,
+    "jvms": 7,
+    "results": {
+      "absent/1": {
+        "reference": [
+          604.88,
+          805.86
+        ],
+        "candidate": [
+          191.5,
+          249.02
+        ],
+        "changePct": [
+          -68.34,
+          -69.1
+        ],
+        "pairedChangePct": -67.96,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/2048": {
+        "reference": [
+          5587.5,
+          7325.06
+        ],
+        "candidate": [
+          4874.94,
+          6687.56
+        ],
+        "changePct": [
+          -12.75,
+          -8.7
+        ],
+        "pairedChangePct": -9.58,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/256": {
+        "reference": [
+          991.4,
+          1410.16
+        ],
+        "candidate": [
+          782.81,
+          1115.62
+        ],
+        "changePct": [
+          -21.04,
+          -20.89
+        ],
+        "pairedChangePct": -23.1,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/32": {
+        "reference": [
+          430.08,
+          634.96
+        ],
+        "candidate": [
+          222.17,
+          336.13
+        ],
+        "changePct": [
+          -48.34,
+          -47.06
+        ],
+        "pairedChangePct": -47.05,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-dense/16": {
+        "reference": [
+          254.96,
+          278.48
+        ],
+        "candidate": [
+          232.19,
+          245.72
+        ],
+        "changePct": [
+          -8.93,
+          -11.77
+        ],
+        "pairedChangePct": -9.65,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-dense/2048": {
+        "reference": [
+          13017.2,
+          14818.73
+        ],
+        "candidate": [
+          5290.61,
+          7087.52
+        ],
+        "changePct": [
+          -59.36,
+          -52.17
+        ],
+        "pairedChangePct": -58.73,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-dense/512": {
+        "reference": [
+          3449.61,
+          3969.53
+        ],
+        "candidate": [
+          1559.38,
+          1880.46
+        ],
+        "changePct": [
+          -54.8,
+          -52.63
+        ],
+        "pairedChangePct": -55.06,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-dense/64": {
+        "reference": [
+          579.15,
+          613.38
+        ],
+        "candidate": [
+          376.95,
+          414.99
+        ],
+        "changePct": [
+          -34.91,
+          -32.34
+        ],
+        "pairedChangePct": -35.35,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-mixed/16": {
+        "reference": [
+          238.1,
+          256.41
+        ],
+        "candidate": [
+          226.12,
+          251.75
+        ],
+        "changePct": [
+          -5.03,
+          -1.82
+        ],
+        "pairedChangePct": -3.41,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-mixed/2048": {
+        "reference": [
+          20823.44,
+          22664.05
+        ],
+        "candidate": [
+          6018.73,
+          7404.69
+        ],
+        "changePct": [
+          -71.1,
+          -67.33
+        ],
+        "pairedChangePct": -71.47,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-mixed/512": {
+        "reference": [
+          2564.45,
+          3035.55
+        ],
+        "candidate": [
+          1549.61,
+          1808.59
+        ],
+        "changePct": [
+          -39.57,
+          -40.42
+        ],
+        "pairedChangePct": -40.75,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-mixed/64": {
+        "reference": [
+          488.53,
+          536.03
+        ],
+        "candidate": [
+          380.08,
+          410.25
+        ],
+        "changePct": [
+          -22.2,
+          -23.47
+        ],
+        "pairedChangePct": -22.21,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-sparse/16": {
+        "reference": [
+          173.78,
+          224.57
+        ],
+        "candidate": [
+          168.36,
+          203.74
+        ],
+        "changePct": [
+          -3.12,
+          -9.28
+        ],
+        "pairedChangePct": -3.41,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-sparse/2048": {
+        "reference": [
+          11020.31,
+          12618.73
+        ],
+        "candidate": [
+          5564.06,
+          6950.0
+        ],
+        "changePct": [
+          -49.51,
+          -44.92
+        ],
+        "pairedChangePct": -49.17,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-sparse/512": {
+        "reference": [
+          1913.68,
+          2139.06
+        ],
+        "candidate": [
+          1383.6,
+          1587.11
+        ],
+        "changePct": [
+          -27.7,
+          -25.8
+        ],
+        "pairedChangePct": -27.76,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-sparse/64": {
+        "reference": [
+          361.18,
+          408.2
+        ],
+        "candidate": [
+          319.43,
+          356.2
+        ],
+        "changePct": [
+          -11.56,
+          -12.74
+        ],
+        "pairedChangePct": -11.45,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-dense/16": {
+        "reference": [
+          203.39,
+          233.5
+        ],
+        "candidate": [
+          175.84,
+          194.62
+        ],
+        "changePct": [
+          -13.55,
+          -16.65
+        ],
+        "pairedChangePct": -17.19,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-dense/2048": {
+        "reference": [
+          10892.2,
+          11996.88
+        ],
+        "candidate": [
+          2803.12,
+          3193.77
+        ],
+        "changePct": [
+          -74.26,
+          -73.38
+        ],
+        "pairedChangePct": -74.78,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-dense/512": {
+        "reference": [
+          2953.91,
+          3024.22
+        ],
+        "candidate": [
+          837.11,
+          912.5
+        ],
+        "changePct": [
+          -71.66,
+          -69.83
+        ],
+        "pairedChangePct": -70.44,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-dense/64": {
+        "reference": [
+          434.57,
+          483.4
+        ],
+        "candidate": [
+          238.87,
+          266.36
+        ],
+        "changePct": [
+          -45.03,
+          -44.9
+        ],
+        "pairedChangePct": -44.07,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-mixed/16": {
+        "reference": [
+          175.76,
+          198.68
+        ],
+        "candidate": [
+          162.19,
+          183.9
+        ],
+        "changePct": [
+          -7.72,
+          -7.44
+        ],
+        "pairedChangePct": -7.68,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-mixed/2048": {
+        "reference": [
+          17657.81,
+          18412.48
+        ],
+        "candidate": [
+          3040.62,
+          3329.69
+        ],
+        "changePct": [
+          -82.78,
+          -81.92
+        ],
+        "pairedChangePct": -83.16,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-mixed/512": {
+        "reference": [
+          1964.84,
+          2053.51
+        ],
+        "candidate": [
+          791.8,
+          881.64
+        ],
+        "changePct": [
+          -59.7,
+          -57.07
+        ],
+        "pairedChangePct": -56.94,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-mixed/64": {
+        "reference": [
+          337.65,
+          374.56
+        ],
+        "candidate": [
+          239.84,
+          251.56
+        ],
+        "changePct": [
+          -28.97,
+          -32.84
+        ],
+        "pairedChangePct": -31.48,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-sparse/16": {
+        "reference": [
+          140.28,
+          171.79
+        ],
+        "candidate": [
+          138.6,
+          166.41
+        ],
+        "changePct": [
+          -1.2,
+          -3.13
+        ],
+        "pairedChangePct": -1.55,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 6
+      },
+      "priority-score-sparse/2048": {
+        "reference": [
+          7931.23,
+          8553.12
+        ],
+        "candidate": [
+          2371.89,
+          3009.38
+        ],
+        "changePct": [
+          -70.09,
+          -64.82
+        ],
+        "pairedChangePct": -68.58,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-sparse/512": {
+        "reference": [
+          1015.62,
+          1146.88
+        ],
+        "candidate": [
+          545.31,
+          629.3
+        ],
+        "changePct": [
+          -46.31,
+          -45.13
+        ],
+        "pairedChangePct": -49.64,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-score-sparse/64": {
+        "reference": [
+          224.71,
+          265.92
+        ],
+        "candidate": [
+          189.94,
+          213.38
+        ],
+        "changePct": [
+          -15.47,
+          -19.76
+        ],
+        "pairedChangePct": -16.05,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "settle/1": {
+        "reference": [
+          377.83,
+          605.96
+        ],
+        "candidate": [
+          181.45,
+          247.27
+        ],
+        "changePct": [
+          -51.98,
+          -59.19
+        ],
+        "pairedChangePct": -51.8,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "settle/2048": {
+        "reference": [
+          50043.81,
+          60393.75
+        ],
+        "candidate": [
+          45668.75,
+          59281.25
+        ],
+        "changePct": [
+          -8.74,
+          -1.84
+        ],
+        "pairedChangePct": -2.95,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "settle/256": {
+        "reference": [
+          5753.13,
+          7512.51
+        ],
+        "candidate": [
+          5153.91,
+          6889.06
+        ],
+        "changePct": [
+          -10.42,
+          -8.3
+        ],
+        "pairedChangePct": -5.81,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "settle/32": {
+        "reference": [
+          815.43,
+          1203.71
+        ],
+        "candidate": [
+          614.06,
+          855.47
+        ],
+        "changePct": [
+          -24.69,
+          -28.93
+        ],
+        "pairedChangePct": -24.45,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/12": {
+        "reference": [
+          194.38,
+          244.23
+        ],
+        "candidate": [
+          192.63,
+          228.16
+        ],
+        "changePct": [
+          -0.9,
+          -6.58
+        ],
+        "pairedChangePct": 0.15,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 2
+      },
+      "soul-pack-dense/2048": {
+        "reference": [
+          15885.94,
+          21776.56
+        ],
+        "candidate": [
+          8654.69,
+          10928.11
+        ],
+        "changePct": [
+          -45.52,
+          -49.82
+        ],
+        "pairedChangePct": -54.21,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/512": {
+        "reference": [
+          4703.12,
+          5502.73
+        ],
+        "candidate": [
+          2501.95,
+          3040.63
+        ],
+        "changePct": [
+          -46.8,
+          -44.74
+        ],
+        "pairedChangePct": -45.0,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/64": {
+        "reference": [
+          725.59,
+          814.79
+        ],
+        "candidate": [
+          709.08,
+          814.31
+        ],
+        "changePct": [
+          -2.27,
+          -0.06
+        ],
+        "pairedChangePct": 0.29,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 1
+      },
+      "soul-pack-mixed/12": {
+        "reference": [
+          170.01,
+          207.91
+        ],
+        "candidate": [
+          171.1,
+          198.7
+        ],
+        "changePct": [
+          0.64,
+          -4.43
+        ],
+        "pairedChangePct": 0.35,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 2
+      },
+      "soul-pack-mixed/127": {
+        "reference": [
+          905.43,
+          1064.92
+        ],
+        "candidate": [
+          980.91,
+          1076.65
+        ],
+        "changePct": [
+          8.34,
+          1.1
+        ],
+        "pairedChangePct": 0.4,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 2
+      },
+      "soul-pack-mixed/128": {
+        "reference": [
+          864.45,
+          1040.82
+        ],
+        "candidate": [
+          658.69,
+          830.86
+        ],
+        "changePct": [
+          -23.8,
+          -20.17
+        ],
+        "pairedChangePct": -19.89,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/129": {
+        "reference": [
+          956.2,
+          1055.32
+        ],
+        "candidate": [
+          809.15,
+          881.3
+        ],
+        "changePct": [
+          -15.38,
+          -16.49
+        ],
+        "pairedChangePct": -16.72,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/2048": {
+        "reference": [
+          13351.56,
+          16004.69
+        ],
+        "candidate": [
+          7785.95,
+          9200.0
+        ],
+        "changePct": [
+          -41.69,
+          -42.52
+        ],
+        "pairedChangePct": -46.86,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/512": {
+        "reference": [
+          3314.84,
+          3746.87
+        ],
+        "candidate": [
+          2116.41,
+          2498.05
+        ],
+        "changePct": [
+          -36.15,
+          -33.33
+        ],
+        "pairedChangePct": -35.25,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/64": {
+        "reference": [
+          561.08,
+          595.7
+        ],
+        "candidate": [
+          571.24,
+          591.06
+        ],
+        "changePct": [
+          1.81,
+          -0.78
+        ],
+        "pairedChangePct": 0.3,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 0
+      },
+      "soul-pack-sparse/12": {
+        "reference": [
+          142.24,
+          170.07
+        ],
+        "candidate": [
+          139.45,
+          170.05
+        ],
+        "changePct": [
+          -1.96,
+          -0.01
+        ],
+        "pairedChangePct": -0.03,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 4
+      },
+      "soul-pack-sparse/2048": {
+        "reference": [
+          6198.44,
+          7190.62
+        ],
+        "candidate": [
+          5042.19,
+          6485.94
+        ],
+        "changePct": [
+          -18.65,
+          -9.8
+        ],
+        "pairedChangePct": -18.91,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-sparse/512": {
+        "reference": [
+          1308.59,
+          1619.92
+        ],
+        "candidate": [
+          1175.78,
+          1526.56
+        ],
+        "changePct": [
+          -10.15,
+          -5.76
+        ],
+        "pairedChangePct": -7.67,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-sparse/64": {
+        "reference": [
+          302.93,
+          336.52
+        ],
+        "candidate": [
+          297.02,
+          335.55
+        ],
+        "changePct": [
+          -1.95,
+          -0.29
+        ],
+        "pairedChangePct": 0.38,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 1
+      },
+      "soul-score-dense/12": {
+        "reference": [
+          177.46,
+          199.86
+        ],
+        "candidate": [
+          177.97,
+          216.58
+        ],
+        "changePct": [
+          0.29,
+          8.37
+        ],
+        "pairedChangePct": 0.24,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 1
+      },
+      "soul-score-dense/2048": {
+        "reference": [
+          13996.88,
+          18996.89
+        ],
+        "candidate": [
+          5893.75,
+          7479.69
+        ],
+        "changePct": [
+          -57.89,
+          -60.63
+        ],
+        "pairedChangePct": -62.25,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-dense/512": {
+        "reference": [
+          4387.89,
+          4954.3
+        ],
+        "candidate": [
+          2186.33,
+          2474.21
+        ],
+        "changePct": [
+          -50.17,
+          -50.06
+        ],
+        "pairedChangePct": -50.34,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-dense/64": {
+        "reference": [
+          559.67,
+          713.92
+        ],
+        "candidate": [
+          558.89,
+          712.6
+        ],
+        "changePct": [
+          -0.14,
+          -0.18
+        ],
+        "pairedChangePct": 0.07,
+        "fasterMedianRounds": 5,
+        "fasterPairs": 2
+      },
+      "soul-score-mixed/12": {
+        "reference": [
+          154.92,
+          188.94
+        ],
+        "candidate": [
+          155.69,
+          196.06
+        ],
+        "changePct": [
+          0.5,
+          3.77
+        ],
+        "pairedChangePct": 0.66,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 1
+      },
+      "soul-score-mixed/127": {
+        "reference": [
+          809.4,
+          916.57
+        ],
+        "candidate": [
+          807.75,
+          904.55
+        ],
+        "changePct": [
+          -0.2,
+          -1.31
+        ],
+        "pairedChangePct": 0.12,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 3
+      },
+      "soul-score-mixed/128": {
+        "reference": [
+          823.34,
+          881.64
+        ],
+        "candidate": [
+          620.31,
+          669.73
+        ],
+        "changePct": [
+          -24.66,
+          -24.04
+        ],
+        "pairedChangePct": -25.26,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/129": {
+        "reference": [
+          800.39,
+          901.77
+        ],
+        "candidate": [
+          586.51,
+          712.11
+        ],
+        "changePct": [
+          -26.72,
+          -21.03
+        ],
+        "pairedChangePct": -22.0,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/2048": {
+        "reference": [
+          10412.48,
+          12826.56
+        ],
+        "candidate": [
+          5204.67,
+          6287.5
+        ],
+        "changePct": [
+          -50.02,
+          -50.98
+        ],
+        "pairedChangePct": -54.96,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/512": {
+        "reference": [
+          2492.19,
+          3077.73
+        ],
+        "candidate": [
+          1369.92,
+          1773.44
+        ],
+        "changePct": [
+          -45.03,
+          -42.38
+        ],
+        "pairedChangePct": -43.42,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/64": {
+        "reference": [
+          480.03,
+          499.81
+        ],
+        "candidate": [
+          475.78,
+          501.03
+        ],
+        "changePct": [
+          -0.89,
+          0.24
+        ],
+        "pairedChangePct": 0.18,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 1
+      },
+      "soul-score-sparse/12": {
+        "reference": [
+          130.21,
+          149.4
+        ],
+        "candidate": [
+          130.08,
+          149.76
+        ],
+        "changePct": [
+          -0.11,
+          0.25
+        ],
+        "pairedChangePct": 0.19,
+        "fasterMedianRounds": 5,
+        "fasterPairs": 1
+      },
+      "soul-score-sparse/2048": {
+        "reference": [
+          3493.75,
+          4268.77
+        ],
+        "candidate": [
+          2550.0,
+          3120.31
+        ],
+        "changePct": [
+          -27.01,
+          -26.9
+        ],
+        "pairedChangePct": -29.34,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-sparse/512": {
+        "reference": [
+          822.66,
+          1069.53
+        ],
+        "candidate": [
+          730.47,
+          933.98
+        ],
+        "changePct": [
+          -11.21,
+          -12.67
+        ],
+        "pairedChangePct": -11.26,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-sparse/64": {
+        "reference": [
+          236.52,
+          248.34
+        ],
+        "candidate": [
+          237.21,
+          249.37
+        ],
+        "changePct": [
+          0.29,
+          0.41
+        ],
+        "pairedChangePct": -0.06,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 4
+      }
+    }
+  },
+  "rustOnly": {
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "8a4776fb9d9b93905a43512e03b9274f1e9ddeafde4093a3364e86af69698312"
+    },
+    "unit": "ns per batch",
+    "columns": [
+      "p50",
+      "p95"
+    ],
+    "warmup": 32,
+    "samples": 41,
+    "jvms": 7,
+    "results": {
+      "absent/1": {
+        "reference": [
+          582.42,
+          748.73
+        ],
+        "candidate": [
+          277.83,
+          323.34
+        ],
+        "changePct": [
+          -52.3,
+          -56.81
+        ],
+        "pairedChangePct": -52.4,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/2048": {
+        "reference": [
+          6168.75,
+          6712.5
+        ],
+        "candidate": [
+          5443.75,
+          5912.5
+        ],
+        "changePct": [
+          -11.75,
+          -11.92
+        ],
+        "pairedChangePct": -12.82,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/256": {
+        "reference": [
+          1232.03,
+          1482.81
+        ],
+        "candidate": [
+          860.94,
+          1028.91
+        ],
+        "changePct": [
+          -30.12,
+          -30.61
+        ],
+        "pairedChangePct": -27.92,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "absent/32": {
+        "reference": [
+          645.8,
+          730.18
+        ],
+        "candidate": [
+          349.61,
+          400.88
+        ],
+        "changePct": [
+          -45.86,
+          -45.1
+        ],
+        "pairedChangePct": -44.97,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "priority-pack-dense/16": {
+        "reference": [
+          272.86,
+          298.86
+        ],
+        "candidate": [
+          271.63,
+          299.52
+        ],
+        "changePct": [
+          -0.45,
+          0.22
+        ],
+        "pairedChangePct": -0.02,
+        "fasterMedianRounds": 6,
+        "fasterPairs": 4
+      },
+      "priority-pack-dense/2048": {
+        "reference": [
+          16362.5,
+          18529.69
+        ],
+        "candidate": [
+          16615.62,
+          18623.44
+        ],
+        "changePct": [
+          1.55,
+          0.51
+        ],
+        "pairedChangePct": 4.19,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 3
+      },
+      "priority-pack-dense/512": {
+        "reference": [
+          3980.47,
+          4341.41
+        ],
+        "candidate": [
+          3968.75,
+          4325.39
+        ],
+        "changePct": [
+          -0.29,
+          -0.37
+        ],
+        "pairedChangePct": -0.01,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 4
+      },
+      "priority-pack-dense/64": {
+        "reference": [
+          628.52,
+          660.35
+        ],
+        "candidate": [
+          624.37,
+          663.38
+        ],
+        "changePct": [
+          -0.66,
+          0.46
+        ],
+        "pairedChangePct": 0.11,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 3
+      },
+      "priority-pack-mixed/16": {
+        "reference": [
+          244.35,
+          264.89
+        ],
+        "candidate": [
+          247.25,
+          265.39
+        ],
+        "changePct": [
+          1.19,
+          0.19
+        ],
+        "pairedChangePct": 0.42,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 3
+      },
+      "priority-pack-mixed/2048": {
+        "reference": [
+          24420.31,
+          27229.69
+        ],
+        "candidate": [
+          24787.5,
+          26634.38
+        ],
+        "changePct": [
+          1.5,
+          -2.19
+        ],
+        "pairedChangePct": 0.09,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 3
+      },
+      "priority-pack-mixed/512": {
+        "reference": [
+          3500.0,
+          4820.31
+        ],
+        "candidate": [
+          3427.73,
+          4883.59
+        ],
+        "changePct": [
+          -2.06,
+          1.31
+        ],
+        "pairedChangePct": 5.72,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 2
+      },
+      "priority-pack-mixed/64": {
+        "reference": [
+          523.54,
+          575.2
+        ],
+        "candidate": [
+          529.44,
+          578.76
+        ],
+        "changePct": [
+          1.13,
+          0.62
+        ],
+        "pairedChangePct": -0.2,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 4
+      },
+      "priority-pack-sparse/16": {
+        "reference": [
+          217.59,
+          243.01
+        ],
+        "candidate": [
+          217.63,
+          243.95
+        ],
+        "changePct": [
+          0.02,
+          0.39
+        ],
+        "pairedChangePct": 0.8,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 2
+      },
+      "priority-pack-sparse/2048": {
+        "reference": [
+          14367.19,
+          16432.81
+        ],
+        "candidate": [
+          14225.0,
+          16771.88
+        ],
+        "changePct": [
+          -0.99,
+          2.06
+        ],
+        "pairedChangePct": 0.25,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 3
+      },
+      "priority-pack-sparse/512": {
+        "reference": [
+          2279.3,
+          2773.83
+        ],
+        "candidate": [
+          2289.06,
+          2578.12
+        ],
+        "changePct": [
+          0.43,
+          -7.06
+        ],
+        "pairedChangePct": -0.84,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 4
+      },
+      "priority-pack-sparse/64": {
+        "reference": [
+          412.45,
+          445.61
+        ],
+        "candidate": [
+          410.45,
+          454.3
+        ],
+        "changePct": [
+          -0.49,
+          1.95
+        ],
+        "pairedChangePct": -0.67,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 5
+      },
+      "priority-score-dense/16": {
+        "reference": [
+          229.25,
+          243.08
+        ],
+        "candidate": [
+          228.94,
+          242.1
+        ],
+        "changePct": [
+          -0.13,
+          -0.4
+        ],
+        "pairedChangePct": -0.16,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 4
+      },
+      "priority-score-dense/2048": {
+        "reference": [
+          11784.38,
+          12515.62
+        ],
+        "candidate": [
+          11834.38,
+          12845.31
+        ],
+        "changePct": [
+          0.42,
+          2.63
+        ],
+        "pairedChangePct": 1.09,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 0
+      },
+      "priority-score-dense/512": {
+        "reference": [
+          2912.89,
+          3075.39
+        ],
+        "candidate": [
+          2914.06,
+          3064.45
+        ],
+        "changePct": [
+          0.04,
+          -0.36
+        ],
+        "pairedChangePct": 0.26,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 1
+      },
+      "priority-score-dense/64": {
+        "reference": [
+          491.8,
+          509.47
+        ],
+        "candidate": [
+          490.67,
+          505.62
+        ],
+        "changePct": [
+          -0.23,
+          -0.76
+        ],
+        "pairedChangePct": 0.39,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 1
+      },
+      "priority-score-mixed/16": {
+        "reference": [
+          199.65,
+          209.9
+        ],
+        "candidate": [
+          202.7,
+          211.0
+        ],
+        "changePct": [
+          1.53,
+          0.52
+        ],
+        "pairedChangePct": -0.05,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 4
+      },
+      "priority-score-mixed/2048": {
+        "reference": [
+          19395.31,
+          20489.06
+        ],
+        "candidate": [
+          19495.31,
+          20534.38
+        ],
+        "changePct": [
+          0.52,
+          0.22
+        ],
+        "pairedChangePct": 0.66,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 3
+      },
+      "priority-score-mixed/512": {
+        "reference": [
+          2366.02,
+          3682.03
+        ],
+        "candidate": [
+          2303.52,
+          3587.89
+        ],
+        "changePct": [
+          -2.64,
+          -2.56
+        ],
+        "pairedChangePct": 2.15,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 2
+      },
+      "priority-score-mixed/64": {
+        "reference": [
+          377.88,
+          397.36
+        ],
+        "candidate": [
+          379.1,
+          398.19
+        ],
+        "changePct": [
+          0.32,
+          0.21
+        ],
+        "pairedChangePct": 0.24,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 1
+      },
+      "priority-score-sparse/16": {
+        "reference": [
+          175.81,
+          184.86
+        ],
+        "candidate": [
+          175.93,
+          184.94
+        ],
+        "changePct": [
+          0.07,
+          0.04
+        ],
+        "pairedChangePct": 0.43,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 3
+      },
+      "priority-score-sparse/2048": {
+        "reference": [
+          9912.5,
+          11439.06
+        ],
+        "candidate": [
+          9984.38,
+          11554.69
+        ],
+        "changePct": [
+          0.73,
+          1.01
+        ],
+        "pairedChangePct": -0.32,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 6
+      },
+      "priority-score-sparse/512": {
+        "reference": [
+          1218.36,
+          1473.44
+        ],
+        "candidate": [
+          1217.58,
+          1494.92
+        ],
+        "changePct": [
+          -0.06,
+          1.46
+        ],
+        "pairedChangePct": 0.23,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 2
+      },
+      "priority-score-sparse/64": {
+        "reference": [
+          273.14,
+          288.23
+        ],
+        "candidate": [
+          275.39,
+          284.52
+        ],
+        "changePct": [
+          0.82,
+          -1.29
+        ],
+        "pairedChangePct": 0.09,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 3
+      },
+      "settle/1": {
+        "reference": [
+          548.93,
+          657.42
+        ],
+        "candidate": [
+          259.08,
+          294.92
+        ],
+        "changePct": [
+          -52.8,
+          -55.14
+        ],
+        "pairedChangePct": -53.58,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "settle/2048": {
+        "reference": [
+          64912.5,
+          81593.75
+        ],
+        "candidate": [
+          60293.75,
+          80250.0
+        ],
+        "changePct": [
+          -7.12,
+          -1.65
+        ],
+        "pairedChangePct": -4.52,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 7
+      },
+      "settle/256": {
+        "reference": [
+          7190.62,
+          8689.84
+        ],
+        "candidate": [
+          6798.44,
+          8405.47
+        ],
+        "changePct": [
+          -5.45,
+          -3.27
+        ],
+        "pairedChangePct": -5.48,
+        "fasterMedianRounds": 6,
+        "fasterPairs": 7
+      },
+      "settle/32": {
+        "reference": [
+          1339.06,
+          1577.15
+        ],
+        "candidate": [
+          1062.89,
+          1245.02
+        ],
+        "changePct": [
+          -20.62,
+          -21.06
+        ],
+        "pairedChangePct": -21.17,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/12": {
+        "reference": [
+          282.84,
+          300.33
+        ],
+        "candidate": [
+          287.26,
+          307.77
+        ],
+        "changePct": [
+          1.56,
+          2.48
+        ],
+        "pairedChangePct": 1.71,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 1
+      },
+      "soul-pack-dense/2048": {
+        "reference": [
+          28173.44,
+          30075.0
+        ],
+        "candidate": [
+          17951.56,
+          20146.88
+        ],
+        "changePct": [
+          -36.28,
+          -33.01
+        ],
+        "pairedChangePct": -34.88,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/512": {
+        "reference": [
+          7086.72,
+          7718.75
+        ],
+        "candidate": [
+          4776.95,
+          5466.02
+        ],
+        "changePct": [
+          -32.59,
+          -29.19
+        ],
+        "pairedChangePct": -31.16,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-dense/64": {
+        "reference": [
+          974.46,
+          1036.87
+        ],
+        "candidate": [
+          992.24,
+          1050.63
+        ],
+        "changePct": [
+          1.82,
+          1.33
+        ],
+        "pairedChangePct": 1.41,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-pack-mixed/12": {
+        "reference": [
+          245.24,
+          258.33
+        ],
+        "candidate": [
+          249.88,
+          263.75
+        ],
+        "changePct": [
+          1.89,
+          2.1
+        ],
+        "pairedChangePct": 1.99,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-pack-mixed/127": {
+        "reference": [
+          1374.61,
+          1487.02
+        ],
+        "candidate": [
+          1412.21,
+          1491.67
+        ],
+        "changePct": [
+          2.74,
+          0.31
+        ],
+        "pairedChangePct": 2.08,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-pack-mixed/128": {
+        "reference": [
+          1374.61,
+          1511.91
+        ],
+        "candidate": [
+          1162.11,
+          1270.41
+        ],
+        "changePct": [
+          -15.46,
+          -15.97
+        ],
+        "pairedChangePct": -15.44,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/129": {
+        "reference": [
+          1383.96,
+          1496.26
+        ],
+        "candidate": [
+          1186.71,
+          1269.78
+        ],
+        "changePct": [
+          -14.25,
+          -15.14
+        ],
+        "pairedChangePct": -14.21,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/2048": {
+        "reference": [
+          33018.75,
+          34681.25
+        ],
+        "candidate": [
+          30253.12,
+          32529.69
+        ],
+        "changePct": [
+          -8.38,
+          -6.2
+        ],
+        "pairedChangePct": -7.54,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-pack-mixed/512": {
+        "reference": [
+          6272.66,
+          7800.39
+        ],
+        "candidate": [
+          6340.23,
+          7617.19
+        ],
+        "changePct": [
+          1.08,
+          -2.35
+        ],
+        "pairedChangePct": 4.25,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 2
+      },
+      "soul-pack-mixed/64": {
+        "reference": [
+          734.03,
+          778.12
+        ],
+        "candidate": [
+          749.61,
+          794.14
+        ],
+        "changePct": [
+          2.12,
+          2.06
+        ],
+        "pairedChangePct": 1.7,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 0
+      },
+      "soul-pack-sparse/12": {
+        "reference": [
+          188.02,
+          198.68
+        ],
+        "candidate": [
+          191.81,
+          202.44
+        ],
+        "changePct": [
+          2.01,
+          1.89
+        ],
+        "pairedChangePct": 2.12,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-pack-sparse/2048": {
+        "reference": [
+          13120.31,
+          14975.0
+        ],
+        "candidate": [
+          13198.44,
+          15320.31
+        ],
+        "changePct": [
+          0.6,
+          2.31
+        ],
+        "pairedChangePct": 3.24,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 3
+      },
+      "soul-pack-sparse/512": {
+        "reference": [
+          2639.06,
+          2966.02
+        ],
+        "candidate": [
+          2564.45,
+          2875.0
+        ],
+        "changePct": [
+          -2.83,
+          -3.07
+        ],
+        "pairedChangePct": -3.13,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 6
+      },
+      "soul-pack-sparse/64": {
+        "reference": [
+          445.12,
+          476.9
+        ],
+        "candidate": [
+          448.49,
+          482.18
+        ],
+        "changePct": [
+          0.76,
+          1.11
+        ],
+        "pairedChangePct": 1.05,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 0
+      },
+      "soul-score-dense/12": {
+        "reference": [
+          259.78,
+          278.43
+        ],
+        "candidate": [
+          265.11,
+          284.04
+        ],
+        "changePct": [
+          2.05,
+          2.02
+        ],
+        "pairedChangePct": 1.71,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-score-dense/2048": {
+        "reference": [
+          24764.06,
+          26640.62
+        ],
+        "candidate": [
+          14943.75,
+          16362.5
+        ],
+        "changePct": [
+          -39.66,
+          -38.58
+        ],
+        "pairedChangePct": -39.81,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-dense/512": {
+        "reference": [
+          6360.55,
+          6673.05
+        ],
+        "candidate": [
+          3967.58,
+          4557.03
+        ],
+        "changePct": [
+          -37.62,
+          -31.71
+        ],
+        "pairedChangePct": -35.7,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-dense/64": {
+        "reference": [
+          893.8,
+          942.53
+        ],
+        "candidate": [
+          907.57,
+          958.11
+        ],
+        "changePct": [
+          1.54,
+          1.65
+        ],
+        "pairedChangePct": 1.93,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-score-mixed/12": {
+        "reference": [
+          219.19,
+          226.74
+        ],
+        "candidate": [
+          222.57,
+          235.28
+        ],
+        "changePct": [
+          1.54,
+          3.76
+        ],
+        "pairedChangePct": 1.71,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 0
+      },
+      "soul-score-mixed/127": {
+        "reference": [
+          1204.55,
+          1278.1
+        ],
+        "candidate": [
+          1212.79,
+          1280.62
+        ],
+        "changePct": [
+          0.68,
+          0.2
+        ],
+        "pairedChangePct": 1.08,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 0
+      },
+      "soul-score-mixed/128": {
+        "reference": [
+          1187.6,
+          1263.09
+        ],
+        "candidate": [
+          945.31,
+          1037.6
+        ],
+        "changePct": [
+          -20.4,
+          -17.85
+        ],
+        "pairedChangePct": -18.71,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/129": {
+        "reference": [
+          1198.33,
+          1263.98
+        ],
+        "candidate": [
+          970.47,
+          1052.26
+        ],
+        "changePct": [
+          -19.01,
+          -16.75
+        ],
+        "pairedChangePct": -17.39,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/2048": {
+        "reference": [
+          29037.5,
+          30562.5
+        ],
+        "candidate": [
+          26496.88,
+          27390.62
+        ],
+        "changePct": [
+          -8.75,
+          -10.38
+        ],
+        "pairedChangePct": -9.23,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-mixed/512": {
+        "reference": [
+          5546.09,
+          6697.66
+        ],
+        "candidate": [
+          5485.55,
+          6446.88
+        ],
+        "changePct": [
+          -1.09,
+          -3.74
+        ],
+        "pairedChangePct": 1.81,
+        "fasterMedianRounds": 6,
+        "fasterPairs": 2
+      },
+      "soul-score-mixed/64": {
+        "reference": [
+          628.96,
+          673.44
+        ],
+        "candidate": [
+          640.72,
+          678.86
+        ],
+        "changePct": [
+          1.87,
+          0.8
+        ],
+        "pairedChangePct": 1.61,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-score-sparse/12": {
+        "reference": [
+          163.07,
+          172.52
+        ],
+        "candidate": [
+          167.57,
+          174.41
+        ],
+        "changePct": [
+          2.76,
+          1.09
+        ],
+        "pairedChangePct": 2.02,
+        "fasterMedianRounds": 0,
+        "fasterPairs": 0
+      },
+      "soul-score-sparse/2048": {
+        "reference": [
+          9946.88,
+          10678.12
+        ],
+        "candidate": [
+          9978.12,
+          10943.75
+        ],
+        "changePct": [
+          0.31,
+          2.49
+        ],
+        "pairedChangePct": 0.79,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 1
+      },
+      "soul-score-sparse/512": {
+        "reference": [
+          2014.06,
+          2155.47
+        ],
+        "candidate": [
+          1918.75,
+          2069.53
+        ],
+        "changePct": [
+          -4.73,
+          -3.99
+        ],
+        "pairedChangePct": -4.6,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 7
+      },
+      "soul-score-sparse/64": {
+        "reference": [
+          356.2,
+          371.44
+        ],
+        "candidate": [
+          359.42,
+          370.21
+        ],
+        "changePct": [
+          0.9,
+          -0.33
+        ],
+        "pairedChangePct": 0.85,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 0
+      }
+    },
+    "rustOnlySha256": {
+      "reference": "f5ed8ce14bd5352f788c92a6b0fc4cf61507d6560aadf7835d02f696b0630adb",
+      "candidate": "504d23385c7920d65665876ec8980e4a8114b0db62eaa9703afe5f9e066d5ddd"
+    }
+  },
+  "forge": {
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "becc24c9567be80b51080a5629cf67ecb338ad25a56952ad9e71ae14709711e9"
+    },
+    "unit": "ns per call",
+    "columns": [
+      "p50",
+      "p95"
+    ],
+    "warmup": 48,
+    "samples": 81,
+    "jvms": 15,
+    "trials": [
+      [
+        "reference",
+        "repeat",
+        "candidate"
+      ],
+      [
+        "candidate",
+        "repeat",
+        "reference"
+      ],
+      [
+        "reference",
+        "candidate",
+        "repeat"
+      ],
+      [
+        "candidate",
+        "reference",
+        "repeat"
+      ],
+      [
+        "repeat",
+        "candidate",
+        "reference"
+      ]
+    ],
+    "results": {
+      "drain/256": {
+        "reference": [
+          414725.0,
+          481375.0
+        ],
+        "repeat": [
+          480650.0,
+          518275.0
+        ],
+        "candidate": [
+          452000.0,
+          504075.0
+        ],
+        "changePct": [
+          8.99,
+          4.72
+        ],
+        "repeatP95DriftPct": 13.7,
+        "fasterMedianRounds": 3,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 218168.0,
+          "repeat": 218168.0,
+          "candidate": 216120.0
+        }
+      },
+      "drain/32": {
+        "reference": [
+          81478.12,
+          99406.25
+        ],
+        "repeat": [
+          83734.38,
+          100778.12
+        ],
+        "candidate": [
+          80259.38,
+          103503.12
+        ],
+        "changePct": [
+          -1.5,
+          4.12
+        ],
+        "repeatP95DriftPct": 26.89,
+        "fasterMedianRounds": 1,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 30520.0,
+          "repeat": 30008.0,
+          "candidate": 29752.0
+        }
+      },
+      "homing/12": {
+        "reference": [
+          1280.51,
+          2011.58
+        ],
+        "repeat": [
+          1389.08,
+          2180.73
+        ],
+        "candidate": [
+          1347.03,
+          2008.79
+        ],
+        "changePct": [
+          5.19,
+          -0.14
+        ],
+        "repeatP95DriftPct": 25.28,
+        "fasterMedianRounds": 1,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 808.0,
+          "repeat": 808.0,
+          "candidate": 808.0
+        }
+      },
+      "homing/128": {
+        "reference": [
+          6070.31,
+          6843.75
+        ],
+        "repeat": [
+          6296.09,
+          7043.75
+        ],
+        "candidate": [
+          5603.12,
+          6625.0
+        ],
+        "changePct": [
+          -7.7,
+          -3.2
+        ],
+        "repeatP95DriftPct": 14.49,
+        "fasterMedianRounds": 5,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 2600.0,
+          "repeat": 2600.0,
+          "candidate": 2600.0
+        }
+      },
+      "homing/256": {
+        "reference": [
+          11109.38,
+          16842.17
+        ],
+        "repeat": [
+          13460.94,
+          17607.81
+        ],
+        "candidate": [
+          15632.81,
+          18393.75
+        ],
+        "changePct": [
+          40.72,
+          9.21
+        ],
+        "repeatP95DriftPct": 29.04,
+        "fasterMedianRounds": 1,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 5072.0,
+          "repeat": 5152.0,
+          "candidate": 5152.0
+        }
+      },
+      "homing/32": {
+        "reference": [
+          1823.44,
+          2074.02
+        ],
+        "repeat": [
+          2183.79,
+          2537.3
+        ],
+        "candidate": [
+          2188.87,
+          2558.2
+        ],
+        "changePct": [
+          20.04,
+          23.35
+        ],
+        "repeatP95DriftPct": 62.17,
+        "fasterMedianRounds": 0,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 944.0,
+          "repeat": 1024.0,
+          "candidate": 944.0
+        }
+      },
+      "homing/512": {
+        "reference": [
+          22943.75,
+          28046.88
+        ],
+        "repeat": [
+          26181.25,
+          30628.12
+        ],
+        "candidate": [
+          22831.25,
+          26112.5
+        ],
+        "changePct": [
+          -0.49,
+          -6.9
+        ],
+        "repeatP95DriftPct": 28.7,
+        "fasterMedianRounds": 3,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 7288.0,
+          "repeat": 7288.0,
+          "candidate": 7288.0
+        }
+      },
+      "homing/64": {
+        "reference": [
+          3103.52,
+          3458.98
+        ],
+        "repeat": [
+          3190.23,
+          3691.02
+        ],
+        "candidate": [
+          3437.11,
+          3862.11
+        ],
+        "changePct": [
+          10.75,
+          11.65
+        ],
+        "repeatP95DriftPct": 15.37,
+        "fasterMedianRounds": 1,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 1472.0,
+          "repeat": 1472.0,
+          "candidate": 1472.0
+        }
+      },
+      "idle/256": {
+        "reference": [
+          43365.62,
+          50953.12
+        ],
+        "repeat": [
+          44309.38,
+          52906.25
+        ],
+        "candidate": [
+          27121.88,
+          31650.0
+        ],
+        "changePct": [
+          -37.46,
+          -37.88
+        ],
+        "repeatP95DriftPct": 12.57,
+        "fasterMedianRounds": 5,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 6200.0,
+          "repeat": 6200.0,
+          "candidate": 56.0
+        }
+      },
+      "idle/32": {
+        "reference": [
+          5039.45,
+          6066.8
+        ],
+        "repeat": [
+          5520.7,
+          6771.88
+        ],
+        "candidate": [
+          4537.89,
+          5208.59
+        ],
+        "changePct": [
+          -9.95,
+          -14.15
+        ],
+        "repeatP95DriftPct": 52.9,
+        "fasterMedianRounds": 3,
+        "needsReview": false,
+        "javaBytes": {
+          "reference": 824.0,
+          "repeat": 824.0,
+          "candidate": 824.0
+        }
+      }
+    }
+  },
+  "forgePaired": {
+    "sha256": {
+      "reference": "9dcf7b88cae315e6601614a047d9edead225bb0e615128d9d33965cacbcbeff1",
+      "candidate": "becc24c9567be80b51080a5629cf67ecb338ad25a56952ad9e71ae14709711e9"
+    },
+    "unit": "ns per call",
+    "columns": [
+      "p50",
+      "p95"
+    ],
+    "warmup": 64,
+    "samples": 121,
+    "jvms": 4,
+    "hosts": [
+      "p4",
+      "p5",
+      "p5",
+      "p4"
+    ],
+    "results": {
+      "homing/12": {
+        "reference": [
+          728.5,
+          953.85
+        ],
+        "candidate": [
+          727.93,
+          929.78
+        ],
+        "changePct": [
+          -0.08,
+          -2.52
+        ],
+        "pairedChangePct": -1.01,
+        "fasterMedianRounds": 2,
+        "fasterPairs": 3
+      },
+      "homing/128": {
+        "reference": [
+          5451.56,
+          6566.41
+        ],
+        "candidate": [
+          4401.37,
+          5574.61
+        ],
+        "changePct": [
+          -19.26,
+          -15.1
+        ],
+        "pairedChangePct": -15.87,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 4
+      },
+      "homing/256": {
+        "reference": [
+          9664.45,
+          11661.33
+        ],
+        "candidate": [
+          8254.69,
+          10242.58
+        ],
+        "changePct": [
+          -14.59,
+          -12.17
+        ],
+        "pairedChangePct": -15.32,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 4
+      },
+      "homing/32": {
+        "reference": [
+          1441.75,
+          1822.71
+        ],
+        "candidate": [
+          1497.46,
+          1852.98
+        ],
+        "changePct": [
+          3.86,
+          1.66
+        ],
+        "pairedChangePct": 0.97,
+        "fasterMedianRounds": 1,
+        "fasterPairs": 1
+      },
+      "homing/512": {
+        "reference": [
+          20510.16,
+          24945.31
+        ],
+        "candidate": [
+          17482.81,
+          20826.56
+        ],
+        "changePct": [
+          -14.76,
+          -16.51
+        ],
+        "pairedChangePct": -15.16,
+        "fasterMedianRounds": 4,
+        "fasterPairs": 4
+      },
+      "homing/64": {
+        "reference": [
+          2921.0,
+          3399.22
+        ],
+        "candidate": [
+          2894.04,
+          3299.32
+        ],
+        "changePct": [
+          -0.92,
+          -2.94
+        ],
+        "pairedChangePct": -0.56,
+        "fasterMedianRounds": 3,
+        "fasterPairs": 4
+      }
+    }
+  }
+}

@@ -84,8 +84,8 @@ footer a{margin-right:12px}
 <div id="steps"></div><div id="why"></div>
 </section>
 <div class="grid"><div class="panel"><h3 id="leftTitle"></h3><p id="left"></p></div><div class="panel"><h3 id="rightTitle"></h3><p id="right"></p></div></div>
-<footer><span>按实验分支 236946f 的默认规则演示 · 不连接游戏或测量性能</span>
-<span><a href="tprt-p0.md">回归测试说明</a><a href="tprt-p0-coverage.md">214 项覆盖表</a></span></footer>
+<footer><span>按实验分支 P5 的默认规则演示 · 不连接游戏或测量性能</span>
+<span><a href="tprt-p0.md">回归测试说明</a><a href="tprt-p5-coverage.md">214 项覆盖表</a></span></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -106,10 +106,14 @@ function path(key,n,mode,platform) {
  if(mode==="auto"&&n<op.limit)return ["java","当前批量 "+n+" 小于默认阈值 "+op.limit+"，留在 JVM 内计算。"];
  if(platform==="legacy"&&direct)return ["java","这个入口使用空间工作区，缺少直接缓冲区能力时沿用 Java 路径。"];
  const prefix=mode==="native"?"手动优先原生，跳过批量阈值。":"当前批量达到默认阈值 "+op.limit+"。";
- if(platform==="rust")return ["rust",prefix+"未链接 C 内核，由 Rust 标量实现计算。"];
- if(key==="best")return ["c",prefix+"这个评分函数目前只有标量 C 实现。"];
+ const bound=key==="aim"&&n>=128?"利用当前最低分跳过距离过远、无法胜出的候选。":"";
+ if(platform==="rust")return ["rust",prefix+"未链接 C 内核，由 Rust 标量实现计算。"+bound];
+ if(key==="best"){
+  if(["simd","avx"].includes(platform)&&n>=16)return ["simd",prefix+"评分按四项一组计算，禁用融合乘加，保留原运算次序和同分规则。"];
+  return ["c",prefix+"评分内核需要 AVX2 且批量至少为 16。当前使用 C 标量实现。"];
+ }
  const simd=key==="scale"?["simd","avx"].includes(platform)&&n>=8:platform==="simd"&&n>=4;
- if(simd)return ["simd",prefix+(direct?"满足 AVX2、FMA 与四项起步条件。":"满足 AVX2 与八项起步条件。")];
+ if(simd)return ["simd",prefix+(direct?"满足 AVX2、FMA 与四项起步条件。"+bound:"满足 AVX2 与八项起步条件。")];
  return ["c",prefix+"未满足该算子的向量指令或最小批量条件，使用 C 标量实现。"];
 }
 function show(op,title,tag,steps,why,left,right){
@@ -132,8 +136,8 @@ function draw(){
   ["Gradle + Cargo","构建与执行","构建 Rust 动态库，按平台链接 C。运行 JUnit 和独立 Forge 测试服。"],
   ["JS + Python","复核差异","Python 输出差异报告。建议现有开发看板展示首次分歧的输入、后端和触发结果。"]],
   "这是建议的协作顺序。开发工具和数据校验不进入玩家的战斗线程，作者可以只写 Java 与 JSON。",
-  ["已完成的 P0","三套参考环境各有 16 个 GameTest。209 个词条 ID 在扩展服实测，另有两项独立模块计算和三个保留名称。"],
-  ["下一步建议","以圆锥筛选为样例，用一份固定向量对照 Java、Rust 与 C 的返回顺序，再把各实现的偏差接入看板。"]);return;
+  ["P5 发布包对照","四组测试服在相同依赖下对照 P4 与 P5。合计 209 个已加载 ID，另有两个独立模块和三个保留名称。"],
+  ["极限输入","同一后端逐批核对目标索引。少数浮点临界输入在旧版的不同后端已有差异，路由与原有结果都应保留。"]);return;
  }
  if(tab==="pool"){
   const rust=$("backend").value==="rust", lang=rust?"Rust":"Java";
@@ -144,12 +148,12 @@ function draw(){
   ["Java","读回与保存","在正确的事件阶段应用结算结果。保存玩家数据并同步 HUD。"]],
   "这笔治疗已经抵消了 3.25 点伤害。如果再执行一次，余额会变成 6。纯计算的回退规则不能直接用于有状态写入。",
   ["何时选后端","PoolEngine 首次访问时选择实现。原生库无法使用时，启动即选 Java。这里的开关演示两次不同的启动。"],
-  ["运行中的边界","不让两个后端同时写入。若不确定上一笔是否提交，应先停下该笔重复执行并核对记录。已有玩家快照不包含整个运行时账本。"]);return;
+  ["批量结算",rust?"Rust 按线程复用临时数组。超过 16,384 行或嵌套调用时单独分配，整批仍由同一账本结算。":"Java 独立维护本次启动的账本。玩家快照保留原有键名，读档和清理仍由 Java 处理。"]);return;
  }
  const key=$("operation").value,op=operators[key],n=Number($("range").value),mode=$("mode").value,platform=$("platform").value;
  const [result,reason]=path(key,n,mode,platform),nat=!["empty","java"].includes(result),direct=key!=="scale";
- const route={empty:"空批次",java:"Java 本地实现",rust:"Rust 标量",c:"C 标量",simd:key==="scale"?"C · AVX2":"C · AVX2 + FMA"}[result];
- const levels=[0,op.limit-1,op.limit,op.limit+1,64,512];
+ const route={empty:"空批次",java:"Java 本地实现",rust:"Rust 标量",c:"C 标量",simd:key==="scale"||key==="best"?"C · AVX2":"C · AVX2 + FMA"}[result];
+ const levels=[0,op.limit-1,op.limit,op.limit+1,64,...(key==="aim"?[127,128]:[]),512];
  $("quick").replaceChildren(...levels.map(num=>{let b=document.createElement("button");b.textContent=num;b.onclick=()=>setN(num);return b}));
  const input=n?op.task+"，本批共 "+n+" 项。":"没有候选，不读取工作区。";
  const local= n?"不经过 JNI，避免本次跨语言调用。":"不进入任何内核。";

@@ -199,6 +199,55 @@ class Baseline(unittest.TestCase):
             altered = c.inventory({c.JAVA + path: src.replace(old, new, 1)})
             self.assertNotEqual(current['implementation'][path], altered['implementation'][path])
 
+    def test_p5_jar_includes_internal_classes_once_and_excludes_test_code(self):
+        paths = {'pool/PoolTickBatch.class', 'common/modifier/HookApiIndex$InterfaceBytecodeMeta.class'}
+        names = Counter(paths)
+        self.assertEqual([], list(c.class_errors(names, paths)))
+        names['pool/PoolTickBatch.class'] += 1
+        names['common/modifier/HookApiIndex$InterfaceBytecodeMeta.class'] -= 1
+        names['p0/SceneProfile.class'] += 1
+        delta = list(c.class_errors(names, paths))
+        self.assertEqual(3, len(delta))
+        for text in ('packaged 0 times', 'packaged 2 times', 'unexpected class: p0/SceneProfile.class'):
+            self.assertTrue(any(text in line for line in delta))
+        self.assertTrue(list(c.class_errors(Counter(), set())))
+
+    def test_p5_keeps_all_traits_and_limits_each_internal_change(self):
+        phases = {
+            'p5-hooks.json': {'common/modifier/' + s + '.java' for s in
+                              ('TprtAllInOneModifier', 'HookApiIndex', 'HookBridgeCompiler')},
+            'p5-pool.json': {'pool/' + s + '.java' for s in
+                             ('EntityPoolManager', 'PoolTickBatch', 'PoolPolicyCollector')},
+            'p5-rust.json': {'native/tprt_pool/src/' + s + '.rs' for s in ('lib', 'jni_sys', 'tick_buffers')},
+            'p5-priority.json': {'native/tprt_pool/csrc/tprt_ops.c'},
+            'p5-homing.json': {'native/tprt_pool/csrc/tprt_ops.c', 'native/tprt_pool/src/ops.rs'},
+        }
+        stages = ['p2-targeting.json', 'p3-registration.json', 'p3-traits.json', 'p4-carriers.json']
+        previous = c.reviewed_reference(self.ref, stages)
+        for phase, allowed in phases.items():
+            stages.append(phase)
+            current = c.reviewed_reference(self.ref, stages)
+            self.assertEqual(allowed, {k for k, v in current['implementation'].items()
+                                       if v != previous['implementation'].get(k)}, phase)
+            for key in current.keys() - {'implementation'}:
+                self.assertEqual(previous[key], current[key], key)
+            previous = current
+        edited = set.union(*phases.values())
+        for row in self.mods.values():
+            if 'source' in row:
+                self.assertNotIn(row['source'], edited)
+        for path, old, new in [
+            ('pool/PoolPolicyCollector.java', b'HEAD, EquipmentSlot.CHEST', b'CHEST, EquipmentSlot.HEAD'),
+            ('pool/PoolTickBatch.java', b'batchHealApply[index]', b'batchDmgApply[index]'),
+            ('common/modifier/HookBridgeCompiler.java', b'INVOKEINTERFACE', b'INVOKEVIRTUAL'),
+            ('native/tprt_pool/src/ops.rs', b'best_score * 4.0', b'best_score * 3.9'),
+            ('native/tprt_pool/csrc/tprt_ops.c', b'lanes[bit] < best_score', b'lanes[bit] <= best_score'),
+        ]:
+            file = path if path.startswith('native/') else c.JAVA + path
+            self.assertIn(old, self.files[file])
+            modified = c.inventory({file: self.files[file].replace(old, new, 1)})
+            self.assertNotEqual(current['implementation'][path], modified['implementation'][path])
+
     def test_resource_mutations(self):
         for k, old, new in [
             (c.LANG + 'zh_cn.json', b'"modifier.tprt.millennium.flavor": ""', b'"other": ""'),

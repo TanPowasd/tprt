@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "pool/EntityPoolManager.java": {
+      "before": "0b62566dd4c29fc3b2cae164b10a4f9a523ad1887c406851331ea4262bef876d",
+      "after": "fd0ed50a431b89d8ad6a15427371a50e56e7bfa524845fd2353fce88b4fab8a0"
+    },
+    "pool/PoolPolicyCollector.java": {
+      "before": null,
+      "after": "5f6b5e1155d968d630e2d9a89871e42c7860fce28ffced39d276c2c15f6d5a29"
+    },
+    "pool/PoolTickBatch.java": {
+      "before": null,
+      "after": "535708b3d521155470b01edac990d6540df35c9e3bfadb1ec493b5a13fc4ad0e"
+    }
+  }
+}

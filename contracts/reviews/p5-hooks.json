@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "common/modifier/HookApiIndex.java": {
+      "before": null,
+      "after": "0b8988bd5ff4359f5b290700ff605d32a66e42a53d056029c09096d3e4c4cde0"
+    },
+    "common/modifier/HookBridgeCompiler.java": {
+      "before": null,
+      "after": "ee461f9de5ad7da98e59db51028f08ca140c0d937f188b9b42637496a98ad2f8"
+    },
+    "common/modifier/TprtAllInOneModifier.java": {
+      "before": "865d81372d41c507c52eeeaa072a541ceeef596ea4b759e31d4df8a6a3e98bf4",
+      "after": "cb8cfade7765e0e6a75059217025d6f722505c57519300bd893e21aa40702c35"
+    }
+  }
+}

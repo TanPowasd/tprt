@@ -1,0 +1,17 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "native/tprt_pool/src/jni_sys.rs": {
+      "before": "06eb3ce19c0e83385036b7ec03f90d26ed50f96619228cd69bb877283626cd59",
+      "after": "f3af89f47352ad01b04a5b8471257f69bad8b0d5da2b2dd960b79a8da96b220d"
+    },
+    "native/tprt_pool/src/lib.rs": {
+      "before": "95e4fbc1008e949cd70228e8ac2238931b48372544b276b9833e5c4b5156670b",
+      "after": "ce54071dc734e83d3a66ddf92cb0f095564d4b92a04482268544dd2f95284579"
+    },
+    "native/tprt_pool/src/tick_buffers.rs": {
+      "before": null,
+      "after": "19b2c4b2cdf95a2e4c3d8c62dc269372507efb069930073f0410254800174c98"
+    }
+  }
+}

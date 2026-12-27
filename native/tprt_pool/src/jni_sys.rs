@@ -355,43 +355,22 @@ pub unsafe fn get_array_len(env: *mut JNIEnv, arr: jarray) -> usize {
     (funcs.get_array_length)(env, arr).max(0) as usize
 }
 
-pub unsafe fn read_long_array(env: *mut JNIEnv, arr: jlongArray, len: usize) -> Vec<i64> {
-    if env.is_null() || arr.is_null() || len == 0 {
-        return Vec::new();
-    }
+/// Safety: env and arr must be valid for this thread, with 0 < out.len() <= GetArrayLength(arr).
+pub unsafe fn read_long_region(env: *mut JNIEnv, arr: jlongArray, out: &mut [jlong]) {
     let funcs = &*(*env).functions;
-    let actual = get_array_len(env, arr).min(len);
-    let mut buf = vec![0i64; actual];
-    if actual > 0 {
-        (funcs.get_long_array_region)(env, arr, 0, actual as jsize, buf.as_mut_ptr());
-    }
-    buf
+    (funcs.get_long_array_region)(env, arr, 0, out.len() as jsize, out.as_mut_ptr());
 }
 
-pub unsafe fn read_float_array(env: *mut JNIEnv, arr: jfloatArray, len: usize) -> Vec<f32> {
-    if env.is_null() || arr.is_null() || len == 0 {
-        return Vec::new();
-    }
+/// Safety: env and arr must be valid for this thread, with 0 < out.len() <= GetArrayLength(arr).
+pub unsafe fn read_float_region(env: *mut JNIEnv, arr: jfloatArray, out: &mut [jfloat]) {
     let funcs = &*(*env).functions;
-    let actual = get_array_len(env, arr).min(len);
-    let mut buf = vec![0.0f32; actual];
-    if actual > 0 {
-        (funcs.get_float_array_region)(env, arr, 0, actual as jsize, buf.as_mut_ptr());
-    }
-    buf
+    (funcs.get_float_array_region)(env, arr, 0, out.len() as jsize, out.as_mut_ptr());
 }
 
-pub unsafe fn read_boolean_array(env: *mut JNIEnv, arr: jbooleanArray, len: usize) -> Vec<bool> {
-    if env.is_null() || arr.is_null() || len == 0 {
-        return Vec::new();
-    }
+/// Safety: env and arr must be valid for this thread, with 0 < out.len() <= GetArrayLength(arr).
+pub unsafe fn read_boolean_region(env: *mut JNIEnv, arr: jbooleanArray, out: &mut [jboolean]) {
     let funcs = &*(*env).functions;
-    let actual = get_array_len(env, arr).min(len);
-    let mut raw = vec![0u8; actual];
-    if actual > 0 {
-        (funcs.get_boolean_array_region)(env, arr, 0, actual as jsize, raw.as_mut_ptr());
-    }
-    raw.into_iter().map(|b| b != 0).collect()
+    (funcs.get_boolean_array_region)(env, arr, 0, out.len() as jsize, out.as_mut_ptr());
 }
 
 pub unsafe fn read_double_array_into(env: *mut JNIEnv, arr: jdoubleArray, len: usize, out: &mut Vec<f64>) -> usize {

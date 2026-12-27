@@ -8,7 +8,7 @@
 
 **接入跨语言契约后**　默认环境的 `p0Check` 增至 49 个常规 JUnit 测试、18 个 Python 检查，另有纯 Java 和纯 Rust 的独立测试进程、C 内核对照及 Rust 单元测试。默认服复跑 16 个 GameTest。详见[接口契约、已知差异与实测记录](tprt-native-contracts.md)。强制材料和扩展服的数字仍来自初版 P0。
 
-[P3 的结构整理与验证](tprt-p3.md)新增最小依赖服、注册顺序、词条数值和状态边界检查。[P4 的装备与 HUD 验证](tprt-p4.md)增加逐件查询、饰品失效、网络收发和客户端状态清理检查。下文保留早期测试计数。
+[P3 的结构整理与验证](tprt-p3.md)新增最小依赖服、注册顺序、词条数值和状态边界检查。[P4 的装备与 HUD 验证](tprt-p4.md)增加逐件查询、饰品失效、网络收发和客户端状态清理检查。[P5 的 Hook、双池和原生验证](tprt-p5.md)增加发布包逐项比对、旧玩家记录回放与多人结算检查。[214 项对照表](tprt-p5-coverage.md)记录各组实测范围。下文保留早期测试计数。
 
 ## 记录了哪些行为
 
@@ -24,6 +24,7 @@
 | [存档和网络](../src/test/java/org/mylove/tprt/p0/PersistenceAndProtocolTest.java) | 4 种消息、字符串时间戳、旧键、容错和到期边界 | 比较固定字节序列、读完包体与再编码，检查中文、变长整数、64 字符截断和剩余秒数取整。游戏内另测玩家池数据写入、清理和恢复 |
 | [P4 装备查询](../src/p0GameTest/java/org/mylove/tprt/p0/HudEquipmentTests.java) | 三个挚爱词条，实际加载词条的装卸样本和 768 组额外输入 | 用原版完整解析对照查询结果与 NBT。检查换装、破损与修复、原地修改、20 tick 刷新、同 UUID 的不同实体与数据包重载 |
 | [P4 服务端发包](../src/p0GameTest/java/org/mylove/tprt/p0/HudSyncTests.java)与[客户端处理](../src/test/java/net/minecraftforge/network/HudPacketDeliveryTest.java) | 挚爱和双池两条下行消息 | 记录首包、节流、去重、清空、重连与复活等事件。单独调用两个实际处理器，检查工作排队、更新与清空时机 |
+| [P5 双池](../src/p0GameTest/java/org/mylove/tprt/p0/PoolLifecycleTests.java)和[索敌](../src/p0GameTest/java/org/mylove/tprt/p0/PriorityWorldTests.java) | 玩家、饰品、批量实体、实际世界目标与原生算子 | 检查重复结算、事件重入、克隆、重连、玩家间发包隔离、批次扩缩与同分优先级 |
 
 游戏内装卸通过匠魂 API 直接注入，方便覆盖隐藏项和没有常规获取途径的词条。它只证明该环境下能装卸、重建属性和存读。专属装备、特殊触发、获取流程和画面仍需相应场景的证据。实际测试用例数与词条数不可相加。
 

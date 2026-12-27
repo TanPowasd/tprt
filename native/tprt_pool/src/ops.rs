@@ -307,41 +307,62 @@ pub fn aim_cone_best(
 
     #[cfg(not(tprt_c_ops))]
     {
-        let max_range_sq = max_track_range * max_track_range;
-        let rad_to_deg = 180.0 / std::f64::consts::PI;
-        let mut best_idx = -1i32;
-        let mut best_score = f64::INFINITY;
-        for i in 0..n {
-            let ex = px[i] - eye_x;
-            let ey = mid_y[i] - eye_y;
-            let ez = pz[i] - eye_z;
-            let eye_sq = ex * ex + ey * ey + ez * ez;
-            if eye_sq < 1e-8 {
-                continue;
-            }
-            let eye_dot = ((ex * look_x + ey * look_y + ez * look_z) / eye_sq.sqrt()).clamp(-1.0, 1.0);
-            if eye_dot < cos_aim_cone {
-                continue;
-            }
-            let ax = px[i] - arrow_x;
-            let ay = mid_y[i] - arrow_y;
-            let az = pz[i] - arrow_z;
-            let arr_sq = ax * ax + ay * ay + az * az;
-            if arr_sq < 1e-8 || arr_sq > max_range_sq {
-                continue;
-            }
-            let arr_len = arr_sq.sqrt();
-            let arr_dot = ((ax * flight_x + ay * flight_y + az * flight_z) / arr_len).clamp(-1.0, 1.0);
-            if arr_dot < cos_flight_cone {
-                continue;
-            }
-            let score = eye_dot.acos() * rad_to_deg + arr_len * 0.25;
-            if score < best_score {
-                best_score = score;
-                best_idx = i as i32;
-            }
+        // Expand both loops here to keep the batch decision out of the per-point hot path.
+        // The short scan keeps the fixed range, with the same floating-point evaluation order.
+        macro_rules! scan {
+            ($tighten:literal) => {{
+                let mut max_range_sq = max_track_range * max_track_range;
+                let rad_to_deg = 180.0 / std::f64::consts::PI;
+                let mut best_idx = -1i32;
+                let mut best_score = f64::INFINITY;
+                for i in 0..n {
+                    let ex = px[i] - eye_x;
+                    let ey = mid_y[i] - eye_y;
+                    let ez = pz[i] - eye_z;
+                    let eye_sq = ex * ex + ey * ey + ez * ez;
+                    if eye_sq < 1e-8 {
+                        continue;
+                    }
+                    let eye_dot = ((ex * look_x + ey * look_y + ez * look_z) / eye_sq.sqrt())
+                        .clamp(-1.0, 1.0);
+                    if eye_dot < cos_aim_cone {
+                        continue;
+                    }
+                    let ax = px[i] - arrow_x;
+                    let ay = mid_y[i] - arrow_y;
+                    let az = pz[i] - arrow_z;
+                    let arr_sq = ax * ax + ay * ay + az * az;
+                    if arr_sq < 1e-8 || arr_sq > max_range_sq {
+                        continue;
+                    }
+                    let arr_len = arr_sq.sqrt();
+                    let arr_dot = ((ax * flight_x + ay * flight_y + az * flight_z) / arr_len)
+                        .clamp(-1.0, 1.0);
+                    if arr_dot < cos_flight_cone {
+                        continue;
+                    }
+                    let score = eye_dot.acos() * rad_to_deg + arr_len * 0.25;
+                    if score < best_score {
+                        best_score = score;
+                        best_idx = i as i32;
+                        // A smaller score requires distance < 4 * best_score. Keep equality eligible.
+                        if $tighten {
+                            let radius = best_score * 4.0;
+                            let bound = radius * radius;
+                            if bound < max_range_sq {
+                                max_range_sq = bound;
+                            }
+                        }
+                    }
+                }
+                best_idx
+            }};
         }
-        best_idx
+        if n < 128 {
+            scan!(false)
+        } else {
+            scan!(true)
+        }
     }
 }
 

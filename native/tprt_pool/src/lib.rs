@@ -2,13 +2,14 @@ mod jni_sys;
 pub mod ledger;
 pub mod ops;
 pub mod rules;
+mod tick_buffers;
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::{Mutex, OnceLock};
 
 use jni_sys::{
     get_array_len, jboolean, jbooleanArray, jclass, jfloat, jfloatArray, jint, jlong, jlongArray,
-    jstring, jstring_to_string, read_boolean_array, read_float_array, read_long_array,
+    jstring, jstring_to_string, read_boolean_region, read_float_region, read_long_region,
     write_float_array, write_long_array, JNIEnv, JNI_FALSE, JNI_TRUE,
 };
 use ledger::{EntityKey, LedgerState, PoolPolicy};
@@ -437,36 +438,37 @@ pub unsafe extern "system" fn Java_org_mylove_tprt_pool_NativePoolBridge_nativeT
         return;
     }
 
-    let hi_vec = read_long_array(env, uuid_hi, n);
-    let lo_vec = read_long_array(env, uuid_lo, n);
-    let hp_vec = read_float_array(env, hp, n);
-    let max_hp_vec = read_float_array(env, max_hp, n);
-    let player_vec = read_boolean_array(env, is_player, n);
+    tick_buffers::with_buffers(n, |b| {
+        // The five length checks above cover the entire input prefix. Copy before locking,
+        // so a Java caller may also reuse an input array as an output destination.
+        read_long_region(env, uuid_hi, &mut b.hi);
+        read_long_region(env, uuid_lo, &mut b.lo);
+        read_float_region(env, hp, &mut b.hp);
+        read_float_region(env, max_hp, &mut b.max_hp);
+        read_boolean_region(env, is_player, &mut b.flags);
+        b.decode_players();
 
-    let mut dmg_apply = vec![0.0f32; n];
-    let mut heal_apply = vec![0.0f32; n];
-    let mut dmg_pool = vec![0.0f32; n];
-    let mut heal_pool = vec![0.0f32; n];
+        with_ledger((), |state| {
+            state.tick_batch(
+                current_tick,
+                &b.hi,
+                &b.lo,
+                &b.hp,
+                &b.max_hp,
+                &b.players,
+                &mut b.damage,
+                &mut b.heal,
+                &mut b.damage_pool,
+                &mut b.heal_pool,
+            );
+        });
 
-    with_ledger((), |state| {
-        state.tick_batch(
-            current_tick,
-            &hi_vec,
-            &lo_vec,
-            &hp_vec,
-            &max_hp_vec,
-            &player_vec,
-            &mut dmg_apply,
-            &mut heal_apply,
-            &mut dmg_pool,
-            &mut heal_pool,
-        );
+        // v1 clips each output independently. A short destination never changes the transaction.
+        write_float_array(env, out_dmg_to_apply, &b.damage);
+        write_float_array(env, out_heal_to_apply, &b.heal);
+        write_float_array(env, out_dmg_pool, &b.damage_pool);
+        write_float_array(env, out_heal_pool, &b.heal_pool);
     });
-
-    write_float_array(env, out_dmg_to_apply, &dmg_apply);
-    write_float_array(env, out_heal_to_apply, &heal_apply);
-    write_float_array(env, out_dmg_pool, &dmg_pool);
-    write_float_array(env, out_heal_pool, &heal_pool);
 }
 
 #[no_mangle]

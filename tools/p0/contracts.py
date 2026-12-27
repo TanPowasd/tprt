@@ -173,7 +173,8 @@ def changes(before, after, path=''):
         yield f'{path} {str(before)[:180]} -> {str(after)[:180]}'
 
 
-REVIEWS = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json', 'p4-carriers.json')
+REVIEWS = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json', 'p4-carriers.json',
+           'p5-hooks.json', 'p5-pool.json', 'p5-rust.json', 'p5-priority.json', 'p5-homing.json')
 
 
 def trait_declarations(raw):
@@ -203,9 +204,23 @@ def reviewed_reference(ref, reviews=REVIEWS):
     return {**ref, 'implementation': code, 'events': events}
 
 
+def class_errors(names, compiled):
+    """Forge reobfuscates method and field names. The mod's class paths must survive packaging."""
+    if not compiled:
+        yield 'no compiled main classes to check'
+    for path in sorted(compiled):
+        if names[path] != 1:
+            yield f'{path} expected once, packaged {names[path]} times'
+    for path in sorted(names):
+        if path.endswith('.class') and path not in compiled:
+            yield 'unexpected class: ' + path
+
+
 def jar_errors(jar, expected, processed):
     with zipfile.ZipFile(jar) as z:
         names = collections.Counter(z.namelist())
+        classes = ROOT / 'build/classes/java/main'
+        yield from class_errors(names, {p.relative_to(classes).as_posix() for p in classes.rglob('*.class')})
         required = {'tprt.refmap.json', 'org/mylove/tprt/Tprt.class'}
         required.update('org/mylove/tprt/' + row['source'][:-5] + '.class'
                         for row in expected['modifiers'].values() if 'source' in row)

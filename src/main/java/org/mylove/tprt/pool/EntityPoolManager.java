@@ -7,10 +7,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -21,20 +19,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 import org.mylove.tprt.Modifiers.re.happiest_girl_in_the_world;
 import org.mylove.tprt.Modifiers.re.what_do_you_do_at_the_end_of_the_world;
-import org.mylove.tprt.hooks.PoolModifierHook;
-import org.mylove.tprt.hooks.TprtHooks;
-import org.mylove.tprt.perf.cache.TprtEntityStateCache;
 import org.mylove.tprt.registries.ModDamageSource;
-import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.tools.item.IModifiable;
-import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,11 +36,6 @@ public final class EntityPoolManager {
     private static final String NBT_DAMAGE_POOL = "tprt_pool_damage";
     private static final String NBT_HEAL_POOL = "tprt_pool_heal";
     private static final String NBT_CHECKSUM = "tprt_pool_checksum";
-
-    private static final EquipmentSlot[] POLICY_SLOTS = {
-            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
-            EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND
-    };
 
     private static final StackWalker STACK_WALKER = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final ThreadLocal<Boolean> APPLYING_POOL_HEAL = ThreadLocal.withInitial(() -> false);
@@ -85,17 +68,8 @@ public final class EntityPoolManager {
     private static final Map<SourceTuple, Integer> SOURCE_CACHE = new ConcurrentHashMap<>();
     private static final Map<String, Integer> CALLER_CACHE = new ConcurrentHashMap<>();
 
-    // Reusable batch tick buffers (server thread only)
-    private static long[] batchHi = new long[32];
-    private static long[] batchLo = new long[32];
-    private static float[] batchHp = new float[32];
-    private static float[] batchMaxHp = new float[32];
-    private static boolean[] batchIsPlayer = new boolean[32];
-    private static float[] batchDmgApply = new float[32];
-    private static float[] batchHealApply = new float[32];
-    private static float[] batchDmgPool = new float[32];
-    private static float[] batchHealPool = new float[32];
-    private static final List<LivingEntity> BATCH_ENTITIES = new ArrayList<>(32);
+    private static final PoolTickBatch BATCH = new PoolTickBatch();
+    private static boolean batchInUse;
 
     private EntityPoolManager() {
     }
@@ -185,7 +159,7 @@ public final class EntityPoolManager {
         TRACKED.clear();
         SOURCE_CACHE.clear();
         CALLER_CACHE.clear();
-        BATCH_ENTITIES.clear();
+        BATCH.clear();
         PoolEngine.backend().clearAll();
         PoolConfig.syncRulesToBackend();
     }
@@ -226,49 +200,8 @@ public final class EntityPoolManager {
     private static void aggregateAndPushPolicy(LivingEntity entity, EntityRuntimeMeta meta, long gameTime) {
         meta.lastPolicyTick = gameTime;
         meta.policyDirty = false;
-        PoolModifierHook.PoolAggregationContext ctx = new PoolModifierHook.PoolAggregationContext();
-
-        for (EquipmentSlot slot : POLICY_SLOTS) {
-            ItemStack stack = entity.getItemBySlot(slot);
-            if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-                continue;
-            }
-            ToolStack tool = ToolStack.from(stack);
-            if (tool.isBroken()) {
-                continue;
-            }
-            for (ModifierEntry mod : tool.getModifierList()) {
-                mod.getHook(TprtHooks.POOL_HOOK).contributePoolPolicy(tool, mod, entity, ctx);
-            }
-        }
-
-        List<TprtEntityStateCache.CurioSlotRecord> curioSlots = TprtEntityStateCache.getCurioSlots(entity, false);
-        for (int i = 0, size = curioSlots.size(); i < size; i++) {
-            TprtEntityStateCache.CurioSlotRecord rec = curioSlots.get(i);
-            if (rec.isCosmetic) {
-                continue;
-            }
-            ItemStack stack = rec.stack;
-            if (stack.isEmpty() || !(stack.getItem() instanceof IModifiable) || !ToolStack.isInitialized(stack)) {
-                continue;
-            }
-            ToolStack tool = ToolStack.from(stack);
-            if (tool.isBroken()) {
-                continue;
-            }
-            for (ModifierEntry mod : tool.getModifierList()) {
-                mod.getHook(TprtHooks.POOL_HOOK).contributePoolPolicy(tool, mod, entity, ctx);
-            }
-        }
-
+        var ctx = PoolPolicyCollector.collect(entity);
         boolean isPlayer = entity instanceof Player;
-        if (!ctx.hasPoolModifier && isPlayer && PoolConfig.isGlobalSanitizeForPlayers()) {
-            ctx.sanitizeEnabled = true;
-            ctx.deferRatio = PoolConfig.getGlobalDefaultDeferRatio();
-        }
-        if (ctx.blacklistCapPerHit <= 0.0f) {
-            ctx.blacklistCapPerHit = PoolConfig.getDefaultBlacklistCap();
-        }
 
         meta.protectedActive = ctx.sanitizeEnabled;
         meta.directHealToPoolRatio = Math.max(0.0f, Math.min(1.0f, ctx.directHealToPoolRatio));
@@ -519,7 +452,21 @@ public final class EntityPoolManager {
             return;
         }
 
-        BATCH_ENTITIES.clear();
+        // A synchronous mod callback may enter again while the outer batch is applying results.
+        PoolTickBatch batch = batchInUse ? new PoolTickBatch() : BATCH;
+        batchInUse = true;
+        try {
+            collectBatch(batch);
+            int count = batch.settle(serverGameTick);
+            applyBatch(batch, count);
+        } finally {
+            // Do not keep strong references until the next non-empty tick.
+            batch.clear();
+            if (batch == BATCH) batchInUse = false;
+        }
+    }
+
+    private static void collectBatch(PoolTickBatch batch) {
         Iterator<Map.Entry<UUID, EntityRuntimeMeta>> it = TRACKED.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<UUID, EntityRuntimeMeta> mapEntry = it.next();
@@ -540,46 +487,18 @@ public final class EntityPoolManager {
             // Secondary fallback for mods mutating SynchedEntityData DATA_HEALTH_ID directly without calling setHealth()
             detectDirectDataHealthTamper(entity, meta);
 
-            BATCH_ENTITIES.add(entity);
+            batch.add(entity);
         }
+    }
 
-        int count = BATCH_ENTITIES.size();
-        if (count == 0) {
-            return;
-        }
-        ensureBatchCapacity(count);
-
+    private static void applyBatch(PoolTickBatch batch, int count) {
         for (int i = 0; i < count; i++) {
-            LivingEntity e = BATCH_ENTITIES.get(i);
-            UUID id = e.getUUID();
-            batchHi[i] = id.getMostSignificantBits();
-            batchLo[i] = id.getLeastSignificantBits();
-            batchHp[i] = e.getHealth();
-            batchMaxHp[i] = e.getMaxHealth();
-            batchIsPlayer[i] = e instanceof Player;
-        }
-
-        PoolEngine.backend().tickBatch(
-                serverGameTick,
-                count,
-                batchHi,
-                batchLo,
-                batchHp,
-                batchMaxHp,
-                batchIsPlayer,
-                batchDmgApply,
-                batchHealApply,
-                batchDmgPool,
-                batchHealPool
-        );
-
-        for (int i = 0; i < count; i++) {
-            LivingEntity entity = BATCH_ENTITIES.get(i);
+            LivingEntity entity = batch.entity(i);
             if (!entity.isAlive() || entity.isRemoved()) {
                 continue;
             }
-            float dmg = batchDmgApply[i];
-            float heal = batchHealApply[i];
+            float dmg = batch.damage(i);
+            float heal = batch.heal(i);
             EntityRuntimeMeta meta = TRACKED.get(entity.getUUID());
 
             if (heal > 0.0f) {
@@ -813,21 +732,5 @@ public final class EntityPoolManager {
                         && !name.startsWith("net.minecraft.world.entity.LivingEntity.m_6667_"))
                 .findFirst()
                 .orElse(""));
-    }
-
-    private static void ensureBatchCapacity(int required) {
-        if (batchHi.length >= required) {
-            return;
-        }
-        int next = Math.max(required, batchHi.length * 2);
-        batchHi = new long[next];
-        batchLo = new long[next];
-        batchHp = new float[next];
-        batchMaxHp = new float[next];
-        batchIsPlayer = new boolean[next];
-        batchDmgApply = new float[next];
-        batchHealApply = new float[next];
-        batchDmgPool = new float[next];
-        batchHealPool = new float[next];
     }
 }

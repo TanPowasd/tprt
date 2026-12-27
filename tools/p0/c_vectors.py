@@ -71,10 +71,11 @@ def run(jdk):
         args = ', '.join(row['params']) or 'void'
         lines.append(f"{row['return']} {name}({args});")
     lines += ['#include "tprt_ops.c"',
+              '#include "priority_vectors.c"',
               '_Static_assert(sizeof(jint)==4 && sizeof(jlong)==8 && sizeof(jboolean)==1, "JNI integers");',
               '_Static_assert(sizeof(float)==4 && sizeof(double)==8 && sizeof(int32_t)==4, "ops widths");',
               '#define CHECK(ok, id, what) do { if (!(ok)) { fprintf(stderr, "case %d: %s (line %d)\\n", id, what, __LINE__); return 1; } } while(0)',
-              'int main(void) {']
+              'int main(void) {', 'if (priority_vectors()) return 1;']
     for idx, case in enumerate(cases, 1):
         lines.extend(case_lines(case, idx))
     lines += ['printf("P0 C scalar + dispatch: %d cases; flags=%d\\n", '
@@ -85,7 +86,7 @@ def run(jdk):
     executable = OUT / ('vectors.exe' if os.name == 'nt' else 'vectors')
     compiler = os.environ.get('CC') or ('gcc' if os.name == 'nt' else 'cc')
     platform = {'win32': 'win32', 'darwin': 'darwin', 'linux': 'linux'}[sys.platform]
-    subprocess.run([compiler, '-std=c11', '-O3', '-I', NATIVE / 'csrc', '-I', jdk / 'include',
+    subprocess.run([compiler, '-std=c11', '-O3', '-I', NATIVE / 'csrc', '-I', Path(__file__).parent, '-I', jdk / 'include',
                     '-I', jdk / 'include' / platform, driver, '-lm', '-o', executable], check=True)
     subprocess.run([executable], check=True)
 
