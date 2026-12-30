@@ -1,0 +1,13 @@
+{
+  "baseline": "236946ffc4daf53efbd027d62dd80304469366e3",
+  "implementation": {
+    "native/tprt_pool/src/ledger.rs": {
+      "before": "1127ba603ea81d5041f93b8ac19a67e0f37026670039e5c9cf546c9069e0fd8d",
+      "after": "3c22a01da15474374deddd576e779fa80dec988adc9a1ed4dbbe8061d22346b2"
+    },
+    "native/tprt_pool/src/lib.rs": {
+      "before": "ce54071dc734e83d3a66ddf92cb0f095564d4b92a04482268544dd2f95284579",
+      "after": "bc02313097deb88d9f313b2321cdd08231651a37133697fa99d51e84bb8a1cea"
+    }
+  }
+}

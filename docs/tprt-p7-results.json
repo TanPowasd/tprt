@@ -1,0 +1,367 @@
+{
+  "reference": "525432923ee1534e2f5f17721a4a3d5807d5497e",
+  "final": {
+    "jars": [
+      "7879c70779a22cba396fa76a560311a9331ae163bf750d1bd68831e7fd0ed813",
+      "7020d7cfcd6b49dc4e27c206fc679a95af4b3fe1e011b8ea3b380ae89a6aec87"
+    ],
+    "rustOnly": [
+      "0d260f1da9c301187383234f68c89e1ec686931faa13ab4911a8d6303501b197",
+      "cf122b4212181929b76df0392e8bf3029dc8cbee1b651f734aa69b37559d0b56"
+    ],
+    "artifacts": {
+      "classCount": 427,
+      "identicalClasses": 426,
+      "identicalResources": 1257,
+      "library": "natives/windows-x86_64/tprt_pool.dll",
+      "libraryHashes": [
+        "0b16d9e690abba2e5eb5b890cce76780d2decce74fff730eb58fc0816e20dbb4",
+        "bd6fa21c2b1121f78ebfcfdfb09ac72d8394bead4f3726298a819b1e6ab01a25"
+      ],
+      "changed": [
+        "META-INF/MANIFEST.MF",
+        "natives/windows-x86_64/tprt_pool.dll",
+        "org/mylove/tprt/pool/EntityPoolManager.class"
+      ],
+      "signatureMatch": "org.mylove.tprt.pool.EntityPoolManager"
+    },
+    "routes": {
+      "p5-java": {
+        "flags": 0,
+        "batchesOrOperations": 11776,
+        "bytes": 94208,
+        "sha256": "1c54858ab0e9a518f202404d6edef6e4acea6b73c26dc98daa6c931195f09a99",
+        "existingHomingDifferencesFromJava": 0
+      },
+      "p5-rust": {
+        "flags": 8,
+        "batchesOrOperations": 11776,
+        "bytes": 94208,
+        "sha256": "1c54858ab0e9a518f202404d6edef6e4acea6b73c26dc98daa6c931195f09a99",
+        "existingHomingDifferencesFromJava": 0
+      },
+      "p5-packaged": {
+        "flags": 15,
+        "batchesOrOperations": 11776,
+        "bytes": 94208,
+        "sha256": "e4d483ed7003ca49ec80605d51ccfee85ce62e5db0ee317ebc71a0b7327ddb80",
+        "existingHomingDifferencesFromJava": 1038
+      },
+      "aim-java": {
+        "flags": 0,
+        "batchesOrOperations": 65536,
+        "bytes": 262144,
+        "sha256": "53bfb877a7d79ebdd26dae89e5a023817bfc114b0d55a34cc8cb6bee1bf35cd2",
+        "existingHomingDifferencesFromJava": 0
+      },
+      "aim-rust": {
+        "flags": 8,
+        "batchesOrOperations": 65536,
+        "bytes": 262144,
+        "sha256": "53bfb877a7d79ebdd26dae89e5a023817bfc114b0d55a34cc8cb6bee1bf35cd2",
+        "existingHomingDifferencesFromJava": 0
+      },
+      "aim-packaged": {
+        "flags": 15,
+        "batchesOrOperations": 65536,
+        "bytes": 262144,
+        "sha256": "22d5b4b2c909f57c4aac6fdedcc28a8a4ee3dd59a4ea79cb1c92920df489c971",
+        "existingHomingDifferencesFromJava": 391
+      },
+      "wide-java": {
+        "flags": 0,
+        "batchesOrOperations": 262144,
+        "bytes": 1048576,
+        "sha256": "1e24b42b181f187e10ab5206ac0955d47ef4397386f78735df547c7f2df11817",
+        "existingHomingDifferencesFromJava": 0
+      },
+      "wide-rust": {
+        "flags": 8,
+        "batchesOrOperations": 262144,
+        "bytes": 1048576,
+        "sha256": "ab1d414bde167b660a42ffc469692a956b1cf4926be5096d64ac3e54dc8d60b0",
+        "existingHomingDifferencesFromJava": 4
+      },
+      "wide-packaged": {
+        "flags": 15,
+        "batchesOrOperations": 262144,
+        "bytes": 1048576,
+        "sha256": "24f72d77e5b3420f3508cf7cc1e829cd3da5d8a92947ce7074187abf1738c42e",
+        "existingHomingDifferencesFromJava": 12783
+      },
+      "pools-java": {
+        "flags": 0,
+        "batchesOrOperations": 65536,
+        "bytes": 6093037,
+        "sha256": "956cd566ce02d2aff84d53140023b874ff5eee96813cd4b6e60b1687f410d8fc"
+      },
+      "pools-rust": {
+        "flags": 8,
+        "batchesOrOperations": 65536,
+        "bytes": 9042246,
+        "sha256": "791860402a5666a9c31f4000e028c5581ae2afb8584d92c0545f6a5754d1a02e"
+      },
+      "pools-packaged": {
+        "flags": 15,
+        "batchesOrOperations": 65536,
+        "bytes": 9042246,
+        "sha256": "791860402a5666a9c31f4000e028c5581ae2afb8584d92c0545f6a5754d1a02e"
+      }
+    }
+  },
+  "p0": {
+    "junit": {
+      "test": {
+        "tests": 83,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "p9DrawingTest": {
+        "tests": 3,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "p0JavaOnly": {
+        "tests": 33,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "p0RustOnly": {
+        "tests": 40,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    },
+    "gameTests": 78,
+    "python": 33,
+    "rust": 10,
+    "cFixed": 12,
+    "cJunctions": 16414,
+    "cOriginal": 65536,
+    "abi": {
+      "jni": 30,
+      "jniSlots": 14,
+      "c": 5,
+      "differences": []
+    }
+  },
+  "fixedWideConeCases": [
+    88160,
+    93090,
+    116290,
+    153265,
+    179510
+  ],
+  "earlierPrototype": {
+    "jars": [
+      "7879c70779a22cba396fa76a560311a9331ae163bf750d1bd68831e7fd0ed813",
+      "84a3d0001dda0a5631bd89625b021783ddd6fd5855a2a78ec08259e69d19b914"
+    ],
+    "scope": "P7 prototype only. Not a final-build speed claim.",
+    "moving": {
+      "moving/12": {
+        "reference": [
+          685.15,
+          840.4
+        ],
+        "candidate": [
+          644.73,
+          815.99
+        ],
+        "changePct": [
+          -5.9,
+          -2.91
+        ],
+        "pairedChangePct": -6.55,
+        "fasterMedianRounds": 6,
+        "fasterPairs": 8
+      },
+      "moving/128": {
+        "reference": [
+          4473.24,
+          6192.19
+        ],
+        "candidate": [
+          3880.47,
+          5695.12
+        ],
+        "changePct": [
+          -13.25,
+          -8.03
+        ],
+        "pairedChangePct": -10.28,
+        "fasterMedianRounds": 8,
+        "fasterPairs": 8
+      },
+      "moving/256": {
+        "reference": [
+          8653.52,
+          12080.47
+        ],
+        "candidate": [
+          8738.67,
+          11076.56
+        ],
+        "changePct": [
+          0.98,
+          -8.31
+        ],
+        "pairedChangePct": -11.17,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 8
+      },
+      "moving/32": {
+        "reference": [
+          1323.73,
+          1788.57
+        ],
+        "candidate": [
+          1171.0,
+          1714.31
+        ],
+        "changePct": [
+          -11.54,
+          -4.15
+        ],
+        "pairedChangePct": -7.66,
+        "fasterMedianRounds": 7,
+        "fasterPairs": 8
+      },
+      "moving/512": {
+        "reference": [
+          22461.72,
+          25050.78
+        ],
+        "candidate": [
+          19874.22,
+          22793.75
+        ],
+        "changePct": [
+          -11.52,
+          -9.01
+        ],
+        "pairedChangePct": -11.82,
+        "fasterMedianRounds": 8,
+        "fasterPairs": 8
+      },
+      "moving/64": {
+        "reference": [
+          2705.66,
+          3382.81
+        ],
+        "candidate": [
+          2554.88,
+          3149.51
+        ],
+        "changePct": [
+          -5.57,
+          -6.9
+        ],
+        "pairedChangePct": -9.3,
+        "fasterMedianRounds": 8,
+        "fasterPairs": 8
+      }
+    },
+    "jvms": 8
+  },
+  "forge": {
+    "sha256": {
+      "p6": "7879c70779a22cba396fa76a560311a9331ae163bf750d1bd68831e7fd0ed813",
+      "candidate": "7020d7cfcd6b49dc4e27c206fc679a95af4b3fe1e011b8ea3b380ae89a6aec87"
+    },
+    "suite": "769c94bd9648ef7ace06a58fab553928932c43247b1efb6e3c77601d5dc4d4d4",
+    "profiles": {
+      "default": {
+        "passed": 80,
+        "backend": "rust-jni",
+        "saveReplay": true,
+        "worldReplay": true,
+        "methods": 52,
+        "flightDeadlines": true,
+        "slots": 3,
+        "builds": 27,
+        "modifiers": 130,
+        "materials": 19,
+        "recipes": 238
+      },
+      "minimal": {
+        "passed": 79,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 40,
+        "flightDeadlines": false,
+        "slots": 3,
+        "builds": 15,
+        "modifiers": 81,
+        "materials": 5,
+        "recipes": 119
+      },
+      "forced": {
+        "passed": 79,
+        "backend": "java-fallback",
+        "saveReplay": false,
+        "methods": 52,
+        "flightDeadlines": true,
+        "slots": 3,
+        "builds": 35,
+        "modifiers": 139,
+        "materials": 19,
+        "recipes": 239
+      },
+      "extended": {
+        "passed": 83,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 58,
+        "flightDeadlines": true,
+        "slots": 18,
+        "builds": 41,
+        "modifiers": 209,
+        "materials": 37,
+        "recipes": 352
+      },
+      "tagged": {
+        "passed": 83,
+        "backend": "rust-jni",
+        "saveReplay": false,
+        "methods": 58,
+        "flightDeadlines": true,
+        "slots": 18,
+        "builds": 41,
+        "modifiers": 209,
+        "materials": 37,
+        "recipes": 352
+      }
+    },
+    "active": 209,
+    "tracked": 214,
+    "scopes": {
+      "构建": 40,
+      "属性": 57,
+      "场景": 108,
+      "独立模块": 2,
+      "保留名称": 3,
+      "隔离标签": 2,
+      "规则": 1,
+      "需外部武器": 1
+    },
+    "sourceWorldUnchangedExcludingSessionLock": true,
+    "sourceFiles": 36,
+    "passesPerArtifactIncludingTagged": 404,
+    "legacyReplay": {
+      "originalRecords": 2,
+      "toolsInFirstRecord": 7,
+      "testPlayers": 2,
+      "readsPerTestPlayer": 2,
+      "importedFromP6": true,
+      "separateWorldCopies": true,
+      "nbtTags": 1270,
+      "nbtValuesIdentical": true,
+      "reorderedCompounds": 4
+    }
+  }
+}

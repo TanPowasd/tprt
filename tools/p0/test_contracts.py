@@ -236,6 +236,9 @@ class Baseline(unittest.TestCase):
         for row in self.mods.values():
             if 'source' in row:
                 self.assertNotIn(row['source'], edited)
+        # The P5 ownership check stops at its own review. Mutations, however, must
+        # diverge from today's approved source even when a later phase edits that file.
+        approved = c.reviewed_reference(self.ref)['implementation']
         for path, old, new in [
             ('pool/PoolPolicyCollector.java', b'HEAD, EquipmentSlot.CHEST', b'CHEST, EquipmentSlot.HEAD'),
             ('pool/PoolTickBatch.java', b'batchHealApply[index]', b'batchDmgApply[index]'),
@@ -245,8 +248,9 @@ class Baseline(unittest.TestCase):
         ]:
             file = path if path.startswith('native/') else c.JAVA + path
             self.assertIn(old, self.files[file])
+            self.assertEqual(approved[path], self.got['implementation'][path])
             modified = c.inventory({file: self.files[file].replace(old, new, 1)})
-            self.assertNotEqual(current['implementation'][path], modified['implementation'][path])
+            self.assertNotEqual(approved[path], modified['implementation'][path])
 
     def test_resource_mutations(self):
         for k, old, new in [

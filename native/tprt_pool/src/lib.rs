@@ -449,6 +449,11 @@ pub unsafe extern "system" fn Java_org_mylove_tprt_pool_NativePoolBridge_nativeT
         b.decode_players();
 
         with_ledger((), |state| {
+            // prepare() has already cleared all four output columns. An empty ledger cannot
+            // create rows during settlement. Still copy every requested output prefix below.
+            if state.entities.is_empty() {
+                return;
+            }
             state.tick_batch(
                 current_tick,
                 &b.hi,

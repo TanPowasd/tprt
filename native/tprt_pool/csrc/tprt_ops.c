@@ -1,3 +1,4 @@
+#include <float.h>
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -332,9 +333,9 @@ static int32_t cone_best_prioritized_avx2(
     return best_idx;
 }
 
-__attribute__((target("avx2,fma"), always_inline))
-static inline int32_t aim_cone_best_groups(
-        int tighten_range, int32_t count,
+__attribute__((target("avx2,fma")))
+static int32_t aim_cone_best_avx2(
+        int32_t count,
         const double* px, const double* mid_y, const double* pz,
         double eye_x, double eye_y, double eye_z,
         double look_x, double look_y, double look_z,
@@ -350,7 +351,8 @@ static inline int32_t aim_cone_best_groups(
     __m256d v_look_x = _mm256_set1_pd(look_x);
     __m256d v_look_y = _mm256_set1_pd(look_y);
     __m256d v_look_z = _mm256_set1_pd(look_z);
-    __m256d v_cos_aim = _mm256_set1_pd(cos_aim_cone);
+    const __m256d min_aim = _mm256_set1_pd(cos_aim_cone);
+    __m256d v_cos_aim = min_aim;
 
     __m256d v_arr_x = _mm256_set1_pd(arrow_x);
     __m256d v_arr_y = _mm256_set1_pd(arrow_y);
@@ -363,6 +365,7 @@ static inline int32_t aim_cone_best_groups(
     __m256d v_eps_sq = _mm256_set1_pd(1e-8);
     __m256d v_max_range_sq = _mm256_set1_pd(max_track_range * max_track_range);
     const double rad_to_deg = 180.0 / M_PI;
+    const double degree_bound_sq = 6400.0;
 
     int32_t best_idx = -1;
     double best_score = INFINITY;
@@ -378,19 +381,16 @@ static inline int32_t aim_cone_best_groups(
         __m256d az = _mm256_sub_pd(vz, v_arr_z);
         __m256d arr_sq = _mm256_fmadd_pd(ax, ax, _mm256_fmadd_pd(ay, ay, _mm256_mul_pd(az, az)));
 
+        __m256d arr_ok = _mm256_and_pd(_mm256_cmp_pd(arr_sq, v_eps_sq, _CMP_GE_OQ),
+                                        _mm256_cmp_pd(arr_sq, v_max_range_sq, _CMP_LE_OQ));
+        if (!_mm256_movemask_pd(arr_ok)) continue;
+
         __m256d ex = _mm256_sub_pd(vx, v_eye_x);
         __m256d ey = _mm256_sub_pd(vy, v_eye_y);
         __m256d ez = _mm256_sub_pd(vz, v_eye_z);
         __m256d eye_sq = _mm256_fmadd_pd(ex, ex, _mm256_fmadd_pd(ey, ey, _mm256_mul_pd(ez, ez)));
 
-        __m256d dist_ok = _mm256_and_pd(
-                _mm256_and_pd(_mm256_cmp_pd(arr_sq, v_eps_sq, _CMP_GE_OQ),
-                              _mm256_cmp_pd(arr_sq, v_max_range_sq, _CMP_LE_OQ)),
-                _mm256_cmp_pd(eye_sq, v_eps_sq, _CMP_GE_OQ)
-        );
-        if (_mm256_movemask_pd(dist_ok) == 0) {
-            continue;
-        }
+        __m256d dist_ok = _mm256_and_pd(arr_ok, _mm256_cmp_pd(eye_sq, v_eps_sq, _CMP_GE_OQ));
 
         __m256d eye_len = _mm256_sqrt_pd(eye_sq);
         __m256d arr_len = _mm256_sqrt_pd(arr_sq);
@@ -415,19 +415,31 @@ static inline int32_t aim_cone_best_groups(
         _mm256_storeu_pd(arr_len_arr, arr_len);
         while (mask != 0) {
             int bit = __builtin_ctz(mask);
+            mask &= mask - 1;  /* Preserve lane order for equal scores. */
             double norm_dot = clamp_unit(eye_dot_arr[bit] / eye_len_arr[bit]);
-            double score = acos(norm_dot) * rad_to_deg + arr_len_arr[bit] * 0.25;
+            const double distance = arr_len_arr[bit] * 0.25;
+            const double budget = best_score - distance;
+            /* 1 - cos(t) <= t*t/2. In degrees the squared angle is at least
+               2*(180/pi)^2*(1-norm_dot). As in the Rust kernel, round that
+               coefficient down to 6400. Only the rejection test uses this bound. */
+            if (budget <= 0.0 || (1.0 - norm_dot) * degree_bound_sq > budget * budget) continue;
+            double score = acos(norm_dot) * rad_to_deg + distance;
             if (score < best_score) {
                 best_score = score;
                 best_idx = i + bit;
-                if (tighten_range) {
-                    /* acos is nonnegative, so a strict win requires arrow_len < 4 * best_score.
-                       Keep equality eligible, including rounding on the squared boundary. */
-                    const double radius = best_score * 4.0;
-                    v_max_range_sq = _mm256_min_pd(v_max_range_sq, _mm256_set1_pd(radius * radius));
-                }
+                const double floor_dot = 1.0 - (best_score * best_score) / degree_bound_sq
+                                         - 16.0 * DBL_EPSILON;
+                /* The cone compares a raw projection, while acos uses a clamped value.
+                   A non-unit direction can give a raw cosine below -1 and still win
+                   on distance at 180 degrees. Only tighten into the forward half. */
+                v_cos_aim = floor_dot > 0.0
+                        ? _mm256_max_pd(_mm256_set1_pd(floor_dot), min_aim)
+                        : min_aim;
+                /* Nonnegative angle: a strict win requires arrow_len < 4 * best_score.
+                   Keep equality eligible, including rounding on the squared boundary. */
+                const double radius = best_score * 4.0;
+                v_max_range_sq = _mm256_min_pd(v_max_range_sq, _mm256_set1_pd(radius * radius));
             }
-            mask &= mask - 1;
         }
     }
 
@@ -458,29 +470,6 @@ static inline int32_t aim_cone_best_groups(
         }
     }
     return best_idx;
-}
-
-/* Two specializations keep the small-batch loop free of dynamic range checks. */
-__attribute__((target("avx2,fma")))
-static int32_t aim_cone_best_avx2(
-        int32_t count,
-        const double* px, const double* mid_y, const double* pz,
-        double eye_x, double eye_y, double eye_z,
-        double look_x, double look_y, double look_z,
-        double cos_aim_cone,
-        double arrow_x, double arrow_y, double arrow_z,
-        double flight_x, double flight_y, double flight_z,
-        double cos_flight_cone,
-        double max_track_range
-) {
-    if (count < 128) {
-        return aim_cone_best_groups(0, count, px, mid_y, pz, eye_x, eye_y, eye_z,
-                look_x, look_y, look_z, cos_aim_cone, arrow_x, arrow_y, arrow_z,
-                flight_x, flight_y, flight_z, cos_flight_cone, max_track_range);
-    }
-    return aim_cone_best_groups(1, count, px, mid_y, pz, eye_x, eye_y, eye_z,
-            look_x, look_y, look_z, cos_aim_cone, arrow_x, arrow_y, arrow_z,
-            flight_x, flight_y, flight_z, cos_flight_cone, max_track_range);
 }
 
 __attribute__((target("avx2,fma")))

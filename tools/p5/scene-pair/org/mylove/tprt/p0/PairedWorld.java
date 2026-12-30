@@ -34,7 +34,7 @@ public class PairedWorld {
 
     // Both JARs contain byte-identical Soul_puncture classes. Use a second copy of the mapped class
     // to resolve the other build's JNI bridge, while keeping the same Minecraft entities and queries.
-    private static final class Other extends URLClassLoader {
+    static final class Other extends URLClassLoader {
         Other(Path jar) throws IOException {
             super(new URL[]{jar.toUri().toURL()}, PairedWorld.class.getClassLoader());
         }
@@ -65,7 +65,7 @@ public class PairedWorld {
         }
     }
 
-    private static final class Target {
+    static final class Target {
         final MethodHandle find;
         final Object metric;
 
@@ -98,15 +98,21 @@ public class PairedWorld {
     public static void paired(GameTestHelper h) throws Throwable {
         boolean candidate = PairedWorld.class.getResource("/org/mylove/tprt/pool/PoolTickBatch.class") != null;
         h.assertTrue(candidate == Boolean.getBoolean("tprt.p5.candidate"), "wrong host");
+        // P6 and P7 both contain the P5 batch class. The P7 driver verifies the two native
+        // library hashes independently before comparing them under alternating hosts.
+        if (System.getProperty("tprt.p7.host") != null) candidate = Boolean.getBoolean("tprt.p7.host");
         Player player = h.makeMockPlayer();
         var at = h.absolutePos(new BlockPos(2, 1, 2));
         player.moveTo(at.getX() + .5, at.getY() + 64, at.getZ() + .5, 0, 0);
+        boolean p7 = System.getProperty("tprt.p7.host") != null;
+        if (p7) PriorityWorldTests.positionObserver(h, player, 96);
         var eye = player.getEyePosition();
         var flight = new Vec3(0, 0, 1);
         Set<UUID> hits = Set.of();
         var entities = new ArrayList<Husk>();
         var rows = new ArrayList<long[]>();
         try (var other = new Other(Path.of(System.getProperty("tprt.p5.other")))) {
+            if (System.getProperty("tprt.p7.host") != null) MovingArrowProfile.movingQueries(h, other);
             var host = new Target(PairedWorld.class.getClassLoader());
             var peer = new Target(other);
             h.assertTrue(host.metric != peer.metric, "JNI operations not isolated");
@@ -118,11 +124,14 @@ public class PairedWorld {
                     mob.setUUID(new UUID(0x545052545035L, i));
                     mob.setNoAi(true);
                     mob.setSilent(true);
-                    double z = i == 0 ? 2 : i % 4 == 0 ? -3 : (5 + i % 10);
+                    // Keep the P7 samples in a single ticking chunk even at the edge of a test area.
+                    double z = i == 0 ? 2 : i % 4 == 0 ? (p7 ? -1 : -3) : 5 + i % (p7 ? 8 : 10);
                     mob.moveTo(player.getX() + (i == 0 ? 0 : (i % 9 - 4) * .2),
                             eye.y - mob.getBbHeight() * .5, player.getZ() + z, 0, 0);
                     h.assertTrue(h.getLevel().addFreshEntity(mob), "spawn " + i);
                     entities.add(mob);
+                    if (p7) h.assertTrue(mob.chunkPosition().equals(player.chunkPosition())
+                            && h.getLevel().getEntity(mob.getUUID()) == mob, "target not visible " + i);
                 }
                 int calls = 32768 / n;
                 long beforeA = a.value("nativeCalls"), beforeB = b.value("nativeCalls");
@@ -134,8 +143,10 @@ public class PairedWorld {
                     if (r >= 0) rows.add(new long[]{n, r, calls, oldFirst ? first : second, oldFirst ? second : first});
                 }
                 int total = (WARM + SAMPLES) * calls;
-                h.assertTrue(a.value("nativeCalls") - beforeA == total && b.value("nativeCalls") - beforeB == total
-                        && a.value("lastBatchSize") == n && b.value("lastBatchSize") == n, "wrong path or size");
+                long callsA = a.value("nativeCalls") - beforeA, callsB = b.value("nativeCalls") - beforeB;
+                long countA = a.value("lastBatchSize"), countB = b.value("lastBatchSize");
+                h.assertTrue(callsA == total && callsB == total, "expected calls " + total + " got " + callsA + "/" + callsB);
+                h.assertTrue(countA == n && countB == n, "expected candidates " + n + " got " + countA + "/" + countB);
             }
         } finally {
             entities.forEach(Husk::discard);

@@ -105,6 +105,8 @@ public class SceneProfile {
         Player p = h.makeMockPlayer();
         var pos = h.absolutePos(new BlockPos(2, 1, 2));
         p.moveTo(pos.getX() + .5, pos.getY() + 64, pos.getZ() + .5, 0, 0);
+        boolean p7 = System.getProperty("tprt.p7.host") != null;
+        if (p7) PriorityWorldTests.positionObserver(h, p, 96);
         var eye = p.getEyePosition();
         var flight = new Vec3(0, 0, 1);
         Set<UUID> hits = Set.of();
@@ -118,11 +120,14 @@ public class SceneProfile {
                     mob.setUUID(new UUID(PREFIX, i));
                     mob.setNoAi(true);
                     mob.setSilent(true);
-                    double z = i == 0 ? 2 : i % 4 == 0 ? -3 : (5 + i % 10);
+                    // Keep the P7 samples in a single ticking chunk even at the edge of a test area.
+                    double z = i == 0 ? 2 : i % 4 == 0 ? (p7 ? -1 : -3) : 5 + i % (p7 ? 8 : 10);
                     mob.moveTo(p.getX() + (i == 0 ? 0 : (i % 9 - 4) * .2),
                             eye.y - mob.getBbHeight() * .5, p.getZ() + z, 0, 0);
                     h.assertTrue(h.getLevel().addFreshEntity(mob), "spawn " + i);
                     mobs.add(mob);
+                    if (p7) h.assertTrue(mob.chunkPosition().equals(p.chunkPosition())
+                            && h.getLevel().getEntity(mob.getUUID()) == mob, "target not visible " + i);
                 }
                 var first = mobs.get(0);
                 long before = metric.nativeCalls();
@@ -145,11 +150,12 @@ public class SceneProfile {
         var test = new SceneProfile();
         boolean candidate = SceneProfile.class.getResource("/org/mylove/tprt/pool/PoolTickBatch.class") != null;
         h.assertTrue(candidate == Boolean.getBoolean("tprt.p5.candidate"), "wrong build");
+        if (System.getProperty("tprt.p7.host") != null) candidate = Boolean.getBoolean("tprt.p7.host");
         h.assertTrue(PoolEngine.isNativeActive() && NativeOpsBridge.getCapabilityFlags() == 15
                 && TprtNativeOps.getMode() == TprtNativeOps.ExecutionMode.AUTO, "wrong backend");
         if (!test.memory.isThreadAllocatedMemoryEnabled()) test.memory.setThreadAllocatedMemoryEnabled(true);
         test.probe(h);
-        Files.writeString(Path.of(System.getProperty("tprt.p5.scene")), new Gson().toJson(
+        Files.writeString(Path.of(System.getProperty("tprt.p7.pools", System.getProperty("tprt.p5.scene"))), new Gson().toJson(
                 Map.of("candidate", candidate, "warmup", WARM, "samples", test.samples, "drains", test.events)));
         h.succeed();
     }

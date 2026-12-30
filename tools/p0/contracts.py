@@ -176,7 +176,8 @@ def changes(before, after, path=''):
 REVIEWS = ('p2-targeting.json', 'p3-registration.json', 'p3-traits.json', 'p4-carriers.json',
            'p5-hooks.json', 'p5-pool.json', 'p5-rust.json', 'p5-priority.json', 'p5-homing.json',
            'p8-projectiles.json', 'p8-curios.json', 'p8-elegy.json', 'p8-anchor.json',
-           'p9-hud.json', 'p9-queue.json', 'p9-streams.json')
+           'p9-hud.json', 'p9-queue.json', 'p9-streams.json',
+           'p7-tracking.json', 'p7-ledger.json', 'p7-batch.json')
 
 
 def trait_declarations(raw):

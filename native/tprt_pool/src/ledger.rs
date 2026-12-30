@@ -147,16 +147,7 @@ impl LedgerState {
     }
 
     pub fn get_pools(&self, key: EntityKey) -> (f32, f32, f32) {
-        self.entities
-            .get(&key)
-            .map(|e| {
-                (
-                    e.damage_pool as f32,
-                    e.heal_pool as f32,
-                    e.external_bridge_pool as f32,
-                )
-            })
-            .unwrap_or((0.0, 0.0, 0.0))
+        pool_levels(self.entities.get(&key))
     }
 
     pub fn add_damage_pool(&mut self, key: EntityKey, is_player: bool, amount: f32) -> (f32, f32, f32) {
@@ -262,15 +253,14 @@ impl LedgerState {
             };
         }
 
-        let is_active = self
-            .entities
-            .get(&key)
-            .map(|e| e.policy.sanitize_enabled)
-            .unwrap_or(false)
+        // Read the balance and policy from the same lookup that will receive the damage.
+        // A rejected event must never create a previously absent entry.
+        let existing = self.entities.get_mut(&key);
+        let is_active = existing.as_ref().is_some_and(|e| e.policy.sanitize_enabled)
             || (is_player && self.global_sanitize_for_players);
 
-        if tier == TIER_BLACKLIST_IMMUNE && (is_active || !self.entities.contains_key(&key)) {
-            let (d, h, _) = self.get_pools(key);
+        if tier == TIER_BLACKLIST_IMMUNE && (is_active || existing.is_none()) {
+            let (d, h, _) = pool_levels(existing.as_deref());
             return DamageOutcome {
                 flags: FLAG_CANCEL_ORIGINAL | FLAG_SANITIZED_DROP,
                 passthrough: 0.0,
@@ -282,7 +272,7 @@ impl LedgerState {
         }
 
         if !is_active && tier == TIER_NORMAL {
-            let (d, h, _) = self.get_pools(key);
+            let (d, h, _) = pool_levels(existing.as_deref());
             return DamageOutcome {
                 flags: FLAG_PASSTHROUGH,
                 passthrough: raw_amount,
@@ -293,7 +283,10 @@ impl LedgerState {
             };
         }
 
-        let entry = self.entities.entry(key).or_default();
+        let entry = match existing {
+            Some(entry) => entry,
+            None => self.entities.entry(key).or_default(),
+        };
         entry.is_player = entry.is_player || is_player;
         let policy = entry.policy;
         let safe_max_hp = sanitize_non_negative(max_hp, 20.0).max(1.0);
@@ -366,9 +359,9 @@ impl LedgerState {
         is_player: bool,
     ) -> SetHealthOutcome {
         let safe_old = sanitize_non_negative(old_hp, 0.0);
-        let entry_token = self.entities.get(&key).map(|e| e.token_depth).unwrap_or(0);
-        if entry_token > 0 {
-            let (d, h, _) = self.get_pools(key);
+        let existing = self.entities.get_mut(&key);
+        let (d, h, _) = pool_levels(existing.as_deref());
+        if existing.as_ref().is_some_and(|e| e.token_depth > 0) {
             return SetHealthOutcome {
                 action: GUARD_ALLOW,
                 target_hp: new_hp,
@@ -380,7 +373,6 @@ impl LedgerState {
         }
 
         if !new_hp.is_finite() {
-            let (d, h, _) = self.get_pools(key);
             return SetHealthOutcome {
                 action: GUARD_REVERT_ONLY,
                 target_hp: safe_old,
@@ -392,7 +384,6 @@ impl LedgerState {
         }
 
         if new_hp >= safe_old {
-            let (d, h, _) = self.get_pools(key);
             return SetHealthOutcome {
                 action: GUARD_ALLOW,
                 target_hp: new_hp,
@@ -403,16 +394,11 @@ impl LedgerState {
             };
         }
 
-        let is_active = self
-            .entities
-            .get(&key)
-            .map(|e| e.policy.sanitize_enabled)
-            .unwrap_or(false)
+        let is_active = existing.as_ref().is_some_and(|e| e.policy.sanitize_enabled)
             || (is_player && self.global_sanitize_for_players);
 
         let tier = self.rules.classify_source(caller_source_id);
         if tier == TIER_WHITELIST || (!is_active && tier == TIER_NORMAL) {
-            let (d, h, _) = self.get_pools(key);
             return SetHealthOutcome {
                 action: GUARD_ALLOW,
                 target_hp: new_hp,
@@ -424,7 +410,6 @@ impl LedgerState {
         }
 
         if tier == TIER_BLACKLIST_IMMUNE {
-            let (d, h, _) = self.get_pools(key);
             return SetHealthOutcome {
                 action: GUARD_REVERT_ONLY,
                 target_hp: safe_old,
@@ -436,7 +421,10 @@ impl LedgerState {
         }
 
         let raw_drop = (safe_old - new_hp.max(0.0)) as f64;
-        let entry = self.entities.entry(key).or_default();
+        let entry = match existing {
+            Some(entry) => entry,
+            None => self.entities.entry(key).or_default(),
+        };
         entry.is_player = entry.is_player || is_player;
         let policy = entry.policy;
         let safe_max_hp = sanitize_non_negative(max_hp, 20.0).max(1.0) as f64;
@@ -501,17 +489,22 @@ impl LedgerState {
         let passthrough_heal = (direct_heal - overflow_stored).max(0.0);
         let total_stored = direct_to_pool + overflow_stored;
 
-        if total_stored <= 0.0 && !self.entities.contains_key(&key) {
-            return HealOutcome {
-                passthrough_heal: passthrough_heal as f32,
-                stored_to_pool: 0.0,
-                neutralized: 0.0,
-                damage_pool: 0.0,
-                heal_pool: 0.0,
+        let entry = if total_stored <= 0.0 {
+            // No deposit: a lookup can stop immediately on an empty ledger. An existing
+            // balance still has to run through the usual neutralization and player update.
+            let Some(existing) = self.entities.get_mut(&key) else {
+                return HealOutcome {
+                    passthrough_heal: passthrough_heal as f32,
+                    stored_to_pool: 0.0,
+                    neutralized: 0.0,
+                    damage_pool: 0.0,
+                    heal_pool: 0.0,
+                };
             };
-        }
-
-        let entry = self.entities.entry(key).or_default();
+            existing
+        } else {
+            self.entities.entry(key).or_default()
+        };
         entry.is_player = entry.is_player || is_player;
         entry.heal_pool += total_stored;
         let neutralized = neutralize_entry(entry);
@@ -670,6 +663,13 @@ impl LedgerState {
         entry.heal_pool = safe_heal as f64;
         let _ = neutralize_entry(entry);
         true
+    }
+}
+
+fn pool_levels(entry: Option<&PoolEntry>) -> (f32, f32, f32) {
+    match entry {
+        Some(e) => (e.damage_pool as f32, e.heal_pool as f32, e.external_bridge_pool as f32),
+        None => (0.0, 0.0, 0.0),
     }
 }
 

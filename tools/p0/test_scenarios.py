@@ -150,7 +150,7 @@ class ActionContracts(unittest.TestCase):
 
     def test_p8_p9_keep_the_p5_registry_protocol_and_game_data(self):
         base = c.reviewed_reference(self.ref, c.REVIEWS[:c.REVIEWS.index('p8-projectiles.json')])
-        now = c.reviewed_reference(self.ref)
+        now = c.reviewed_reference(self.ref, c.REVIEWS[:c.REVIEWS.index('p9-streams.json') + 1])
         for key in base.keys() - {'implementation'}:
             self.assertEqual(base[key], now[key], key)
         prior = base['implementation']

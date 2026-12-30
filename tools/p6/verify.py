@@ -53,7 +53,7 @@ def save_hash(root):
     return digest.hexdigest()
 
 
-def launch(args, name, arm, jar, digest, suite):
+def launch(args, name, arm, jar, digest, suite, *, reference_arm=LABELS[0]):
     profile = 'extended' if name == 'tagged' else name
     run = argparse.Namespace(**vars(args))
     run.work = args.work / 'controls' if name == 'tagged' else args.work
@@ -69,7 +69,7 @@ def launch(args, name, arm, jar, digest, suite):
     actions = ROOT / f'build/p0/{profile}-actions.json'
     actions.unlink(missing_ok=True)
     other = ['-I', 'tools/p6/charm.gradle'] if name == 'tagged' else []
-    packed.execute(run, profile, arm, jar, digest, reference_arm='p5', extra_args=other)
+    packed.execute(run, profile, arm, jar, digest, reference_arm=reference_arm, extra_args=other)
     if replay and info['inputSave'] != save_hash(args.save):
         raise ValueError('The input save changed during the replay')
     if suite != suite_hash():
@@ -167,7 +167,7 @@ def definition(key, label, entry):
     return ' · '.join(links)
 
 
-def report(work, hashes, suite):
+def report(work, hashes, suite, *, labels=LABELS):
     cases = read(INDEX)
     inventory = read(c.FIXTURE)['modifiers']
     if set(cases) != set(inventory):
@@ -175,9 +175,9 @@ def report(work, hashes, suite):
     results = {}
     observations = {}
     for name in PROFILES:
-        a, b = (contents(work, name, arm, hashes[arm], suite, cases) for arm in LABELS)
+        a, b = (contents(work, name, arm, hashes[arm], suite, cases) for arm in labels)
         if name == 'default' and a['marker']['saveReplay']:
-            inputs = {read(work / name / arm / 'tests.json').get('inputSave') for arm in LABELS}
+            inputs = {read(work / name / arm / 'tests.json').get('inputSave') for arm in labels}
             if len(inputs) != 1 or None in inputs:
                 raise ValueError('Replay inputs differ or lack a source checksum. Rerun with --run --resume.')
         if a != b:
@@ -191,7 +191,7 @@ def report(work, hashes, suite):
     if union != cases.keys() - excluded:
         raise ValueError('Unexplained missing or extra IDs')
     names = read(ROOT / c.RES / (c.LANG + 'zh_cn.json'))
-    md = ['# P6 逐词条场景索引', '', '同一列内的 P5 与候选包通过相同的必测套件。✓ 表示该环境加载了此 ID，横线表示未加载。最后一列列出实际检查的范围。每行至少覆盖列出的分支，不能推断所有搭配都已穷举。', '',
+    md = ['# P6 逐词条场景索引', '', f'同一列内的 {labels[0].upper()} 与候选包通过相同的必测套件。✓ 表示该环境加载了此 ID，横线表示未加载。最后一列列出实际检查的范围。每行至少覆盖列出的分支，不能推断所有搭配都已穷举。', '',
           '点击名称查看实现或数据。双重定义附有 JSON 链接，只保留名称的条目指向语言键。名称列的横线表示原本没有基础名称键。点击方法名查看测试断言。', '',
           '独立模块使用原公式和测试替身。隔离标签的正例只在额外测试服生效。精准刺击在 Forge 中检查伤害记录与未触发路径，'
           '另用[独立武器替身](../tools/p6/PrecisionProbe.java)验证保底比例和时间边界。参见[实施与验证报告](tprt-p6-p8-p9.md)。', '',
@@ -216,6 +216,7 @@ def report(work, hashes, suite):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--reference', choices=('p5', 'p6'), default='p5', help='Label of the earlier build')
     cli.add_argument('--old', type=Path, default=STAGE / 'base/p5.jar')
     cli.add_argument('--new', type=Path, default=STAGE / 'release/tprt-1.0.4.6.jar')
     cli.add_argument('--work', type=Path, default=STAGE / 'verified')
@@ -227,13 +228,14 @@ if __name__ == '__main__':
     args = cli.parse_args()
     if args.open_copy and not args.save:
         cli.error('--open-copy needs --save')
-    jars = dict(zip(LABELS, (args.old, args.new)))
+    labels = (args.reference, 'candidate')
+    jars = dict(zip(labels, (args.old, args.new)))
     digests = {key: packed.check_artifact(jar) for key, jar in jars.items()}
     if len(set(digests.values())) != 2:
         cli.error('Select two distinct JARs')
     suite = suite_hash()
     if args.run:
         for name in PROFILES:
-            for arm in LABELS:
-                launch(args, name, arm, jars[arm], digests[arm], suite)
-    print(json.dumps(report(args.work, digests, suite), indent=2, ensure_ascii=False))
+            for arm in labels:
+                launch(args, name, arm, jars[arm], digests[arm], suite, reference_arm=args.reference)
+    print(json.dumps(report(args.work, digests, suite, labels=labels), indent=2, ensure_ascii=False))

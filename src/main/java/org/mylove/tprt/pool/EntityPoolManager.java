@@ -467,10 +467,11 @@ public final class EntityPoolManager {
     }
 
     private static void collectBatch(PoolTickBatch batch) {
-        Iterator<Map.Entry<UUID, EntityRuntimeMeta>> it = TRACKED.entrySet().iterator();
+        // ConcurrentHashMap's values iterator keeps the same traversal/removal order without
+        // allocating a Map.Entry wrapper per tracked entity.
+        Iterator<EntityRuntimeMeta> it = TRACKED.values().iterator();
         while (it.hasNext()) {
-            Map.Entry<UUID, EntityRuntimeMeta> mapEntry = it.next();
-            EntityRuntimeMeta meta = mapEntry.getValue();
+            EntityRuntimeMeta meta = it.next();
             LivingEntity entity = meta.ref.get();
             if (entity == null || entity.isRemoved() || !entity.isAlive()) {
                 if (!meta.isPlayer) {
@@ -499,6 +500,10 @@ public final class EntityPoolManager {
             }
             float dmg = batch.damage(i);
             float heal = batch.heal(i);
+            if (!(dmg > 0.0f || heal > 0.0f)) {
+                continue;
+            }
+            // Resolve the live entry after earlier callbacks, only for rows with an effect.
             EntityRuntimeMeta meta = TRACKED.get(entity.getUUID());
 
             if (heal > 0.0f) {
@@ -533,9 +538,7 @@ public final class EntityPoolManager {
                 }
             }
 
-            if (dmg > 0.0f || heal > 0.0f) {
-                MinecraftForge.EVENT_BUS.post(new PoolEvents.PoolDrainEvent(entity, dmg, heal));
-            }
+            MinecraftForge.EVENT_BUS.post(new PoolEvents.PoolDrainEvent(entity, dmg, heal));
         }
     }
 

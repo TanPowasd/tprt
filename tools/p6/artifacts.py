@@ -33,8 +33,9 @@ def classes(jar):
 def check(previous, release):
     reference = c.parse(c.FIXTURE.read_bytes())
     p5 = c.reviewed_reference(reference, c.REVIEWS[:c.REVIEWS.index('p8-projectiles.json')])
-    approved = c.reviewed_reference(reference)
-    if approved != c.inventory(c.working()):
+    # This historical comparison stops at P6 even after later native work is registered.
+    approved = c.reviewed_reference(reference, c.REVIEWS[:c.REVIEWS.index('p9-streams.json') + 1])
+    if c.reviewed_reference(reference) != c.inventory(c.working()):
         raise ValueError('Run P0 to diagnose an unreviewed source change')
     for key in p5.keys() - {'implementation'}:
         if approved[key] != p5[key]:

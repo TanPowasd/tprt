@@ -72,10 +72,11 @@ def run(jdk):
         lines.append(f"{row['return']} {name}({args});")
     lines += ['#include "tprt_ops.c"',
               '#include "priority_vectors.c"',
+              '#include "tracking_bound_vectors.c"',
               '_Static_assert(sizeof(jint)==4 && sizeof(jlong)==8 && sizeof(jboolean)==1, "JNI integers");',
               '_Static_assert(sizeof(float)==4 && sizeof(double)==8 && sizeof(int32_t)==4, "ops widths");',
               '#define CHECK(ok, id, what) do { if (!(ok)) { fprintf(stderr, "case %d: %s (line %d)\\n", id, what, __LINE__); return 1; } } while(0)',
-              'int main(void) {', 'if (priority_vectors()) return 1;']
+              'int main(void) {', 'if (priority_vectors() || tracking_bound_vectors()) return 1;']
     for idx, case in enumerate(cases, 1):
         lines.extend(case_lines(case, idx))
     lines += ['printf("P0 C scalar + dispatch: %d cases; flags=%d\\n", '

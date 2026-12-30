@@ -1,0 +1,32 @@
+// Run the existing packaged probes alongside the moving-arrow comparison in one Forge process.
+allprojects { p ->
+    p.afterEvaluate {
+        def out = p.file(p.property('p7Work'))
+        def mixed = new File(out, 'moving.json')
+        def pools = new File(out, 'pools.json')
+        def front = new File(out, 'front.json')
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p5/scene'))
+        p.sourceSets.p0GameTest.java.srcDir(p.file('tools/p5/scene-pair'))
+        p.tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+            minHeapSize = '2G'
+            maxHeapSize = '2G'
+            // Both jars descend from P5. The identity check for this pair uses their native hashes.
+            systemProperty 'tprt.p5.candidate', 'true'
+            systemProperty 'tprt.p5.other', p.file(p.property('p5Other')).absolutePath
+            systemProperty 'tprt.p5.scene', front.absolutePath
+            systemProperty 'tprt.p7.host', p.property('p7Candidate')
+            systemProperty 'tprt.p7.moving', mixed.absolutePath
+            systemProperty 'tprt.p7.pools', pools.absolutePath
+            systemProperty 'tprt.p7.library', p.property('p7Library')
+            systemProperty 'tprt.p7.hostHash', p.property('p7HostHash')
+            systemProperty 'tprt.p7.peerHash', p.property('p7PeerHash')
+            doFirst {
+                out.mkdirs()
+                [front, mixed, pools].each { java.nio.file.Files.deleteIfExists(it.toPath()) }
+            }
+            doLast {
+                if (!front.length() || !mixed.length() || !pools.length()) throw new GradleException('Missing P7 scene output')
+            }
+        }
+    }
+}
